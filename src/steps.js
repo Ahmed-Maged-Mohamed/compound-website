@@ -1,58 +1,48 @@
-// Side panels with several blocks (headline, filters, figures, notes…) are gone through one block at a time:
-// scrolling inside the section opens the next block, keeps the earlier ones dimmed, and hides the ones to come.
-const panels = {}; // section id -> { side, steps: [[el, …], …], dots, label, at }
+// Sections whose panel has a row of options (disciplines, light, filters, finish level…) go through the options
+// as you scroll: each stretch of scroll presses the next button. Clicking a button yourself still works; it holds
+// until the scroll reaches the next stretch.
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const isIntro = (el) => el.matches('.kicker, h2, h1');
-const sticksToPrev = (el) => el.matches('.note, .film-note');          // small print belongs to the block above it
-const sticksToNext = (el) => el.matches('p.muted.small, small');        // a label belongs to the block below it
+// section id -> which buttons, in which order. `at`: where each step starts (scroll progress 0..1); default = equal parts.
+// `height`: section height in vh, so every option gets its own stretch of scroll.
+const PLAN = {
+  units: { chips: '#unitFilters .chip' },
+  // street view by day, golden hour, night; then the garden side by day, golden hour, night (the view changes at 0.5)
+  villa: { chips: '[data-tod]', order: [0, 1, 2, 0, 1, 2], height: 560 },
+  // the villa comes apart first (whole villa), then each discipline on its own
+  engineering: { chips: '#discChips .chip', at: [0, 0.56, 0.71, 0.86], height: 600 },
+  d4: { chips: '#d4 [data-mode]' },
+  d5: { chips: '#finishChips .chip' },
+  fm: { chips: '#fmChips .chip' },
+};
+const state = {}; // section id -> { btns, order, at, ind, now }
 
 export function stepsInit() {
-  if (calm) return; // everything stays visible
-  document.querySelectorAll('.sec').forEach((sec) => {
-    const side = sec.querySelector('.side'); if (!side) return;
-    const kids = [...side.children];
-    const steps = []; let i = 0, carry = [];
-    // block 1: kicker + headline + the sentence under it
-    const intro = [];
-    while (i < kids.length && isIntro(kids[i])) intro.push(kids[i++]);
-    if (i < kids.length && kids[i].matches('p.muted:not(.small), p.lead')) intro.push(kids[i++]);
-    if (intro.length) steps.push(intro);
-    for (; i < kids.length; i++) {
-      const el = kids[i];
-      if (sticksToPrev(el) && steps.length) { steps[steps.length - 1].push(el); continue; }
-      if (sticksToNext(el)) { carry.push(el); continue; }
-      steps.push([...carry, el]); carry = [];
-    }
-    if (carry.length && steps.length) steps[steps.length - 1].push(...carry);
-    if (steps.length < 2) return;
-    steps.forEach((group, k) => group.forEach((el) => { el.classList.add('st'); el.dataset.st = k; }));
-    side.classList.add('stepped');
+  if (calm) return;
+  Object.entries(PLAN).forEach(([id, plan]) => {
+    const sec = document.getElementById(id); if (!sec) return;
+    const btns = [...document.querySelectorAll(plan.chips)]; if (btns.length < 2) return;
+    const order = plan.order || btns.map((_, i) => i), n = order.length;
+    const at = plan.at || order.map((_, i) => (i / n) * 0.94);
+    const side = sec.querySelector('.side');
     const ind = document.createElement('div'); ind.className = 'side-steps'; ind.setAttribute('aria-hidden', 'true');
-    ind.innerHTML = `<b></b><span>${steps.map(() => '<i></i>').join('')}</span>`;
-    side.appendChild(ind);
-    // room to scroll through the blocks: pinned sections get taller with the number of blocks
-    if (sec.classList.contains('pin')) sec.style.height = `calc(${110 + steps.length * 42}vh)`;
-    // keyboard users: focusing something inside opens every block
-    side.addEventListener('focusin', (e) => { if (e.target.closest('.st-next')) side.classList.add('all'); });
-    panels[sec.id] = { side, steps, ind, at: -1 };
+    ind.innerHTML = `<b></b><span>${order.map(() => '<i></i>').join('')}</span>`;
+    side.classList.add('stepped'); side.appendChild(ind);
+    const h = plan.height || 120 + n * 55;
+    if (sec.classList.contains('pin')) sec.style.height = `${h}vh`; else sec.style.setProperty('--h', `${h}vh`);
+    state[id] = { btns, order, at, ind, now: -1 };
   });
 }
 
 // p = scroll progress of the section, 0..1
 export function stepsUpdate(id, p) {
-  const P = panels[id]; if (!P) return;
-  const n = P.steps.length;
-  const at = Math.min(n - 1, Math.floor(Math.min(0.999, p / 0.86) * n)); // the last block is open before the section ends
-  if (at === P.at) return;
-  P.at = at;
-  P.steps.forEach((group, k) => group.forEach((el) => {
-    el.classList.toggle('st-now', k === at); el.classList.toggle('st-past', k < at); el.classList.toggle('st-next', k > at);
-  }));
-  P.ind.querySelector('b').textContent = `${String(at + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
-  P.ind.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k <= at));
-  if (P.side.scrollHeight > P.side.clientHeight + 4) { // phone sheet: keep the open block in view
-    const first = P.steps[at][0]; P.side.scrollTo({ top: Math.max(0, first.offsetTop - 14), behavior: 'smooth' });
-  }
+  const S = state[id]; if (!S) return;
+  let k = 0; while (k + 1 < S.at.length && p >= S.at[k + 1]) k++;
+  if (k === S.now) return;
+  S.now = k;
+  const btn = S.btns[S.order[k]];
+  if (!btn.classList.contains('on')) btn.click();
+  S.ind.querySelector('b').textContent = `${String(k + 1).padStart(2, '0')} / ${String(S.order.length).padStart(2, '0')}`;
+  S.ind.querySelectorAll('i').forEach((d, i) => d.classList.toggle('on', i <= k));
 }
-export function stepsReset(id) { const P = panels[id]; if (P) { P.side.classList.remove('all'); } }
+export function stepsReset(id) { const S = state[id]; if (S) S.now = -1; }

@@ -51,7 +51,7 @@ export const SEQ = {
   // one room: drawing -> concrete shell (m1), shell -> finished home (m2). m1 ends on the frame m2 starts on.
   morph: [{ clip: 'm1', from: 0.08, to: 0.44 }, { clip: 'm2', from: 0.52, to: 0.9 }],
   // the villa coming apart
-  eng: [{ clip: 'e', from: 0.1, to: 0.72 }],
+  eng: [{ clip: 'e', from: 0.06, to: 0.5 }],
 };
 
 let dirty = true, cur = { seq: 'film1', p: 0 }, shown = 0, lastKey = '';
@@ -66,6 +66,24 @@ function size() {
 }
 addEventListener('resize', size); size();
 
+// Phones: a 16:9 picture that must be seen whole (the villa coming apart) is not cropped to fill the tall screen.
+// show = share of the picture's width that fits across the screen, cx = which part is centred, cy = where its
+// centre sits on the screen (0 top .. 1 bottom); the panel covers the bottom of the screen.
+const PHONE = { eng: { show: 0.74, cx: 0.55, cy: 0.33 } };
+function framed(img, alpha, f) {
+  const cw = canvas.width, ch = canvas.height;
+  const w = cw / f.show, h = w * img.naturalHeight / img.naturalWidth;
+  const x = cw / 2 - f.cx * w, y = ch * f.cy - h / 2;
+  ctx.globalAlpha = alpha; ctx.drawImage(img, x, y, w, h); ctx.globalAlpha = 1;
+  return { y, h };
+}
+function soften({ y, h }) { // fade the picture's top and bottom edges into the page
+  const cw = canvas.width, band = h * 0.2;
+  let g = ctx.createLinearGradient(0, y, 0, y + band); g.addColorStop(0, '#0c0a08'); g.addColorStop(1, 'rgba(12,10,8,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, y - 1, cw, band + 1);
+  g = ctx.createLinearGradient(0, y + h - band, 0, y + h); g.addColorStop(0, 'rgba(12,10,8,0)'); g.addColorStop(1, '#0c0a08');
+  ctx.fillStyle = g; ctx.fillRect(0, y + h - band, cw, band + 1);
+}
 function cover(img, alpha = 1, zoom = 1) {
   const cw = canvas.width, ch = canvas.height;
   const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight) * zoom;
@@ -106,6 +124,12 @@ export function drawFilm() {
   if (key === lastKey && !dirty) return;
   lastKey = key; dirty = false;
   if (!a) { ctx.fillStyle = '#0c0a08'; ctx.fillRect(0, 0, canvas.width, canvas.height); return; }
+  const f = mobile && PHONE[cur.seq];
+  if (f) {
+    ctx.fillStyle = '#0c0a08'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const box = framed(a, 1, f); if (b && mix > 0.001) framed(b, mix, f);
+    soften(box); return;
+  }
   cover(a);
   if (b && mix > 0.001) cover(b, mix);
 }

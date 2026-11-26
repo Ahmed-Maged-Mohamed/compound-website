@@ -65,7 +65,7 @@ function applyView() {
   const W = innerWidth, H = innerHeight, nar = narrow();
   // base framing. Wide: cover the screen. Narrow: fit the compound to the width and sit it in the upper part.
   const s = nar ? W / (COMPOUND.w * 1.12 * SHOT.aspect) : Math.max(W / SHOT.aspect, H); // picture height, px
-  const px = W / 2, py = nar ? H * 0.3 : H / 2, u0 = nar ? COMPOUND.cx : 0.5, v0 = nar ? COMPOUND.cy : 0.5;
+  const px = W / 2, py = nar ? H * 0.34 : H / 2, u0 = nar ? COMPOUND.cx : 0.5, v0 = nar ? COMPOUND.cy : 0.5;
   const mix = Math.min(1, (view.k - 1) / 0.6);
   const u = u0 + (view.u - u0) * mix, v = v0 + (view.v - v0) * mix;
   const h = s * view.k, w = h * SHOT.aspect;

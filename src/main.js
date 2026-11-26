@@ -9,18 +9,16 @@ import '@fontsource/ibm-plex-sans-arabic/600.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { world, loadWorld, start } from './world.js';
 import { applyLang, getLang, t, onLang, fmtNum } from './i18n.js';
 import { clips, seqClips, setFilm, drawFilm, film, filmMobile } from './film.js';
-import * as S from './sale.js';
 import * as E from './engineering.js';
-import * as TL from './timeline.js';
-import * as FM from './fm.js';
 import * as V from './villa.js';
 import * as Nav from './nav.js';
 import * as G from './gallery.js';
 import * as W from './works.js';
 import { stepsInit, stepsUpdate, stepsReset } from './steps.js';
+import * as J from './journey.js';
+import * as Auto from './autoplay.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = (id) => document.getElementById(id);
@@ -46,27 +44,52 @@ document.addEventListener('click', (e) => {
 const SECTIONS = {
   film1: { ch: 1, layer: 'film', seq: 'film1' },
   morph: { ch: 1, layer: 'film', seq: 'morph', progress: morph },
-  units: { ch: 1, layer: 'live', enter: S.unitsEnter, leave: S.unitsLeave },
-  villa: { ch: 1, layer: 'still', enter: V.villaEnter, progress: V.villaProgress, leave: V.villaLeave },
-  gallery: { ch: 1, layer: 'still', enter: G.galleryEnter, progress: G.galleryProgress, leave: G.galleryLeave },
+  units: { ch: 1, layer: 'live', enter: () => S.unitsEnter(), leave: () => S.unitsLeave() },
+  villa: { ch: 1, layer: 'still', warm: ['/villa/a_dusk.jpg', '/villa/d_dusk.jpg'], enter: V.villaEnter, progress: V.villaProgress, leave: V.villaLeave },
+  gallery: { ch: 1, layer: 'still', warm: ['/gallery/air.jpg', '/villa/a_dusk.jpg'], enter: G.galleryEnter, progress: G.galleryProgress, leave: G.galleryLeave },
   engineering: { ch: 2, layer: 'film', seq: 'eng', enter: E.engEnter, leave: E.engLeave },
-  qs: { ch: 2, layer: 'still', enter: W.qsEnter, progress: W.qsProgress },
-  coord: { ch: 2, layer: 'still', enter: W.clEnter, progress: W.clProgress },
+  qs: { ch: 2, layer: 'still', warm: ['/work/qs/s0.webp'], enter: W.qsEnter, progress: W.qsProgress },
+  coord: { ch: 2, layer: 'still', warm: ['/work/clash/v0_all.webp'], enter: W.clEnter, progress: W.clProgress },
   films: { ch: 2, layer: 'still', enter: W.filmsEnter, leave: W.filmsLeave },
   d4: { ch: 3, layer: 'live', enter: () => TL.tlEnter('d4') },
   d5: { ch: 4, layer: 'live', enter: () => TL.tlEnter('d5') },
-  ipc: { ch: 4, layer: 'still', enter: W.ipcEnter, leave: W.ipcLeave },
+  ipc: { ch: 4, layer: 'still', warm: ['/work/site_pour.jpg'], enter: W.ipcEnter, leave: W.ipcLeave },
   film2: { ch: 5, layer: 'film', seq: 'film2' },
-  fm: { ch: 5, layer: 'live', enter: FM.fmEnter, leave: FM.fmLeave },
+  fm: { ch: 5, layer: 'live', enter: () => FM.fmEnter(), leave: () => FM.fmLeave() },
   contact: { ch: 5, layer: 'film', seq: 'film2', hold: 1 },
 };
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
 let current = null, shown = null, worldReady = false, pendingEnter = null, cardTimer = null, jumping = false;
-const ORDER = Object.keys(SECTIONS);
+let ORDER = Object.keys(SECTIONS); // the visitor's path (journey.js); every section until one is chosen
+let triggers = [];
+
+// The map layer (three.js, the model, unit picker, timeline, FM) is its own chunk (live.js). It loads behind the
+// film, and only when the visitor's path has a map screen.
+let world = { paused: true }, S = null, TL = null, FM = null, liveLoading = null;
+function loadLive() {
+  return liveLoading ??= import('./live.js').then(async (m) => {
+    ({ S, TL, FM } = m);
+    m.world.paused = world.paused; world = m.world;
+    if (import.meta.env.DEV) window.__w = world;
+    m.start();
+    await m.loadWorld();
+    await S.unitsInit();
+    TL.tlInit(); FM.fmInit();
+    worldReady = true;
+    pendingEnter?.(); pendingEnter = null;
+  }).catch((err) => { console.error(err); $('modelWait').querySelector('span').textContent = t('modelFail'); });
+}
+// Get the next screen ready while the visitor is still on this one: the first frames of its film, its first pictures.
+function warm(id) {
+  const s = SECTIONS[id]; if (!s || s.warmed) return; s.warmed = true;
+  if (s.seq && s.hold == null) seqClips(s.seq).forEach((c) => c.prime());
+  (s.warm || []).forEach((u) => { new Image().src = u; });
+  if (s.layer === 'live') loadLive();
+}
 
 function setChapter(ch, announce) {
-  $('chNum').textContent = ROMAN[ch]; $('chName').textContent = t('ch' + ch);
   document.body.dataset.ch = ch;
+  if (J.role) J.setStep(shown); else { $('chNum').textContent = ROMAN[ch]; $('chName').textContent = t('ch' + ch); }
   if (!announce) return;
   $('vcNum').textContent = ROMAN[ch]; $('vcTitle').textContent = t('ch' + ch); $('vcSub').textContent = t('sub' + ch);
 }
@@ -77,15 +100,23 @@ onLang(() => { if (shown) setChapter(SECTIONS[shown].ch, false); });
 function activate(id) {
   if (current === id) return;
   const next = SECTIONS[id], from = SECTIONS[shown], prevId = shown, prev = from;
-  const newChapter = from && from.ch !== next.ch;
+  const newChapter = from && from.ch !== next.ch && J.role === 'all'; // paths use the quick wipe only
   current = id; pendingEnter = null;
   if (shown === id) { // came back before the cover closed: nothing to change
     clearTimeout(cardTimer); $('wipe').className = ''; $('veil').classList.remove('on', 'titled', 'lift'); Nav.setActive(id); return;
   }
-  if (next.seq) seqClips(next.seq).reduce((p, c) => p.then(() => c.rest()), Promise.resolve());
+  if (next.seq) {
+    const cs = seqClips(next.seq), last = cs[cs.length - 1];
+    if (next.hold != null) last.one(last.n - 1); // a held frame (contact): one picture, not the whole clip
+    else cs.reduce((p, c) => p.then(() => c.rest()), Promise.resolve());
+  }
+  if (next.layer === 'live') loadLive();
+  warm(ORDER[ORDER.indexOf(id) + 1]);
 
-  const swap = () => {
+  // cut = the screen is covered (wipe, card): switch instantly, so the cover opens on the new section already in place
+  const swap = (cut) => {
     if (current !== id || shown === id) return;
+    if (cut) { document.body.classList.add('cut'); requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('cut'))); }
     const old = SECTIONS[shown];
     if ((shown === 'd4' || shown === 'd5') && id !== 'd4' && id !== 'd5' && worldReady) TL.tlLeave();
     if (old && (old.layer !== 'live' || worldReady)) old.leave?.();
@@ -107,23 +138,24 @@ function activate(id) {
   clearTimeout(cardTimer);
   // the picture settles in (a small push-out) every time the section changes
   const settle = () => { if (calm || id === 'film1') return; document.body.classList.remove('settle'); void document.body.offsetWidth; document.body.classList.add('settle'); };
-  if (jumping || !prev) { swap(); return; } // a menu jump brings its own cover
+  if (jumping || !prev) { swap(!!prev); return; } // a menu jump brings its own cover
   if (newChapter && !calm) { // chapter card covers the switch, then lifts like a curtain
     wipe.className = ''; veil.classList.remove('lift'); veil.classList.add('on', 'titled');
     cardTimer = setTimeout(() => {
-      swap(); settle();
+      swap(true); settle();
       cardTimer = setTimeout(() => { veil.classList.add('lift'); cardTimer = setTimeout(() => veil.classList.remove('on', 'titled', 'lift'), 760); }, 560);
     }, 560);
   } else if (!calm) { // same chapter: a quick wipe in the direction of travel
     veil.classList.remove('on', 'titled', 'lift');
     wipe.className = ''; wipe.dataset.dir = ORDER.indexOf(id) > ORDER.indexOf(prevId) ? 'down' : 'up'; void wipe.offsetWidth; wipe.classList.add('in');
-    cardTimer = setTimeout(() => { swap(); settle(); wipe.className = 'out'; cardTimer = setTimeout(() => { wipe.className = ''; }, 620); }, 400);
+    cardTimer = setTimeout(() => { swap(true); settle(); wipe.className = 'out'; cardTimer = setTimeout(() => { wipe.className = ''; }, 460); }, 300);
   } else { veil.classList.remove('on', 'titled', 'lift'); swap(); }
 }
 
 // Go to a section from the rail, the menu or a link. Next door: scroll there. Further: cover, jump, uncover,
 // so the sections in between do not flash past.
 function goTo(id) {
+  if (!ORDER.includes(id)) return;
   const el = $(id), y = el.offsetTop + (id === 'film1' ? 0 : 2);
   const gap = Math.abs(ORDER.indexOf(id) - ORDER.indexOf(current));
   if (id === current) { lenis.scrollTo(y, { duration: calm ? 0 : 1.2, immediate: calm }); return; }
@@ -131,7 +163,8 @@ function goTo(id) {
   if (gap === 1 && Math.abs(y - lenis.scroll) < innerHeight * 3) { lenis.scrollTo(y, { duration: 1.5 }); return; }
   const veil = $('veil'), ch = SECTIONS[id].ch;
   clearTimeout(cardTimer); $('wipe').className = '';
-  $('vcNum').textContent = ROMAN[ch]; $('vcTitle').textContent = t('nav_' + id); $('vcSub').textContent = t('ch' + ch);
+  if (J.role && J.role !== 'all') { $('vcNum').textContent = fmtNum(ORDER.indexOf(id) + 1); $('vcTitle').textContent = J.title(id); $('vcSub').textContent = J.goal(id); }
+  else { $('vcNum').textContent = ROMAN[ch]; $('vcTitle').textContent = t('nav_' + id); $('vcSub').textContent = t('ch' + ch); }
   veil.classList.remove('lift'); veil.classList.add('on', 'titled');
   jumping = true;
   cardTimer = setTimeout(() => {
@@ -147,11 +180,58 @@ const progressOf = (id) => {
   return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
 };
 
-function setupScroll() {
-  Object.keys(SECTIONS).forEach((id) => {
-    ScrollTrigger.create({ trigger: $(id), start: 'top 55%', end: 'bottom 45%', onToggle: (self) => self.isActive && !jumping && activate(id) });
-  });
+// Lay the page out for the current path: the path's sections in its order, the others taken out of the page.
+function layout() {
+  const main = document.querySelector('main');
+  Object.keys(SECTIONS).forEach((id) => $(id).classList.toggle('off', !ORDER.includes(id)));
+  ORDER.forEach((id) => main.appendChild($(id)));
+  document.body.dataset.path = ORDER.join(' '); // CSS hides links to sections that are not on the path
+  triggers.forEach((tr) => tr.kill());
+  triggers = ORDER.map((id) => ScrollTrigger.create({ trigger: $(id), start: 'top 55%', end: 'bottom 45%', onToggle: (self) => self.isActive && !jumping && activate(id) }));
+  lenis.resize?.(); ScrollTrigger.refresh();
 }
+
+// ---------- journeys: who is visiting decides the path ----------
+// Contact speaks to buyers about a visit, and to professionals about their own project.
+function contactCopy() {
+  const pro = J.isPro();
+  document.querySelector('#contact h2').dataset.i18nHtml = pro ? 'cTitlePro' : 'cTitle';
+  document.querySelector('#contact .muted').dataset.i18n = pro ? 'cLeadPro' : 'cLead';
+  document.querySelector('label[for=leadUnit]').dataset.i18n = pro ? 'cUnitPro' : 'cUnit';
+  $('leadUnit').dataset.i18nPh = pro ? 'cUnitPhPro' : 'cUnitPh';
+  document.querySelectorAll('a.btn[href="#contact"]').forEach((a) => { a.dataset.i18n = pro ? 'ctaPro' : 'cta'; });
+  applyLang(getLang());
+}
+let journeyNo = 0;
+function startJourney(r) {
+  const my = ++journeyNo;
+  Auto.pause(false);
+  jumping = true; // the scroll triggers stay quiet while the page is rebuilt under the cover
+  J.setRole(r); ORDER = J.steps;
+  Object.values(SECTIONS).forEach((s) => { s.warmed = false; });
+  layout(); contactCopy();
+  Nav.setOrder(ORDER, r === 'all');
+  J.closePaths();
+  if (ORDER.some((id) => SECTIONS[id].layer === 'live')) primed.then(loadLive);
+  // cover with the path's card (role, number of screens, the route), go to its start, uncover, then play by itself
+  const veil = $('veil');
+  clearTimeout(cardTimer); $('wipe').className = '';
+  $('vcNum').textContent = fmtNum(ORDER.length); $('vcTitle').textContent = J.roleName(); $('vcSub').textContent = J.route();
+  veil.classList.remove('lift'); veil.classList.add('on', 'titled', 'route');
+  cardTimer = setTimeout(() => {
+    const t0 = performance.now();
+    lenis.start(); lenis.scrollTo(0, { immediate: true, force: true }); ScrollTrigger.update();
+    if (current === ORDER[0]) J.setStep(current); else activate(ORDER[0]);
+    primed.then(() => { // the card stays until the first film frames are in
+      if (my !== journeyNo) return;
+      cardTimer = setTimeout(() => {
+        jumping = false; veil.classList.add('lift');
+        cardTimer = setTimeout(() => { veil.classList.remove('on', 'titled', 'lift', 'route'); if (!calm) Auto.play(); }, 760);
+      }, Math.max(0, 1300 - (performance.now() - t0)));
+    });
+  }, calm ? 0 : 560);
+}
+function choosePath() { Auto.pause(false); lenis.stop(); J.openPaths(); }
 
 // ---------- transformation: drawing -> structure -> home (text follows the film) ----------
 let moStage = -1;
@@ -194,9 +274,11 @@ let slateTxt = '';
 gsap.ticker.add(() => {
   const s = SECTIONS[shown]; if (!s) return;
   const L = document.body.dataset.layer;
-  stepsUpdate(shown, progressOf(shown)); // side panels open one block at a time
+  const sp = progressOf(shown);
+  stepsUpdate(shown, sp); // side panels open one block at a time
+  if (J.role) J.setBar(shown, sp);
   if (s.layer === 'film') {
-    const p = s.hold ?? progressOf(shown);
+    const p = s.hold ?? sp;
     setFilm(s.seq, p); drawFilm(); s.progress?.(p);
     portal(shown === 'film1' ? p : 1);
     (caps[shown] || []).forEach((c) => {
@@ -205,7 +287,7 @@ gsap.ticker.add(() => {
       c.el.style.pointerEvents = o > 0.5 ? '' : 'none';
     });
   }
-  if (s.layer === 'still' && s.progress) s.progress(progressOf(shown));
+  if (s.layer === 'still' && s.progress) s.progress(sp);
   const txt = L === 'film' ? `${String(film.frame).padStart(3, '0')} / ${String(film.total).padStart(3, '0')}` : L === 'live' ? t('slModel') : '';
   const mode = t(L === 'film' ? 'slFilm' : L === 'live' ? 'slLive' : 'slStill');
   if (txt + mode !== slateTxt) { slateTxt = txt + mode; $('slInfo').textContent = txt; $('slMode').textContent = mode; }
@@ -216,38 +298,36 @@ const WHATSAPP = ''; // e.g. '2010XXXXXXXX'
 $('leadForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
-  const msg = `MASAR 1 — ${t('cMsg')}\n${f.get('name')}\n${f.get('phone')}\n${f.get('unit') || ''}`;
+  const msg = `MASAR 1 — ${t('cMsg')}${J.role ? ` · ${J.roleName()}` : ''}\n${f.get('name')}\n${f.get('phone')}\n${f.get('unit') || ''}`;
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
 });
 
 // ---------- boot: film first, 3D in the background ----------
-if (import.meta.env.DEV) window.__w = world;
 const num = { v: 0 };
 const setLoad = (f) => gsap.to(num, { v: f * 100, duration: 0.4, overwrite: true, onUpdate: () => { $('loadnum').textContent = Math.round(num.v); $('loadbar').style.transform = `scaleX(${num.v / 100})`; } });
 
 V.villaInit(); E.engInit(); G.galleryInit(); W.worksInit(); stepsInit();
-Nav.navInit({ sections: SECTIONS, goTo, onMenu: (open) => (open ? lenis.stop() : lenis.start()) });
+Nav.navInit({ sections: SECTIONS, goTo: (id) => { Auto.pause(false); goTo(id); }, onMenu: (open) => { if (open) { Auto.pause(false); lenis.stop(); } else lenis.start(); }, onPaths: choosePath, titleOf: (id) => J.title(id) });
+J.journeyInit({ ids: Object.keys(SECTIONS), estimateOf: (id) => Auto.estimate(id), pick: startJourney, close: () => lenis.start() });
+Auto.autoInit({ lenis, order: () => ORDER, current: () => current || ORDER[0], layer: (id) => SECTIONS[id].layer, onState: (on, byUser) => J.setAuto(on, byUser) });
+$('jhPlay').addEventListener('click', Auto.toggle);
+$('jhPrev').addEventListener('click', () => Auto.skip(() => Nav.step(-1)));
+$('jhNext').addEventListener('click', () => Auto.skip(() => Nav.step(1)));
+$('contactPaths').addEventListener('click', choosePath);
 const nums = () => document.querySelectorAll('[data-num]').forEach((el) => { el.textContent = fmtNum(+el.dataset.num); });
 nums(); onLang(nums);
-world.paused = true;
-start();
 lenis.stop();
-clips.s.prime((f) => setLoad(f * 0.9)).then(async () => {
-  await clips.a.one(0);
-  await clips.b.one(0);
-  setLoad(1);
-  setupScroll(); ScrollTrigger.refresh();
+// `primed`: enough of the opening film to start (every 8th frame of the dive, the first frame of the next two clips).
+// The chooser does not wait for it: the visitor picks a path while the film loads behind, and the path's card
+// stays up until `primed` is done. The rest of the opening film follows; other clips load when their screen is near.
+let revealed = false;
+const primed = clips.s.prime((f) => { if (!revealed) setLoad(f * 0.9); }).then(() => Promise.all([clips.a.one(0), clips.b.one(0)]));
+const reveal = () => { revealed = true; setLoad(1); return new Promise((res) => gsap.delayedCall(0.5, () => { $('loader').classList.add('done'); document.body.classList.add('ready'); res(); })); };
+clips.s.one(0).then(() => {
+  layout();
   if (!current) activate('film1');
-  gsap.delayedCall(0.55, () => { $('loader').classList.add('done'); document.body.classList.add('ready'); lenis.start(); });
-  clips.s.rest().then(() => clips.a.rest()).then(() => clips.b.rest()).then(() => clips.c.rest());
-
-  // the 3D world loads behind the film
-  loadWorld()
-    .then(async () => {
-      await S.unitsInit();
-      TL.tlInit(); FM.fmInit();
-      worldReady = true;
-      pendingEnter?.(); pendingEnter = null;
-    })
-    .catch((err) => { console.error(err); $('modelWait').querySelector('span').textContent = t('modelFail'); });
+  const r = J.savedRole(); // a shared link (?for=owner) goes straight into that path
+  if (r) primed.then(reveal).then(() => startJourney(r));
+  else { J.openPaths(); reveal(); }
 });
+primed.then(() => clips.s.rest()).then(() => clips.a.rest()).then(() => clips.b.rest());

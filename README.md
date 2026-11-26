@@ -62,6 +62,35 @@ so hover, click, status colours, construction progress and asset pins land exact
   site and dusk versions are edits of the day picture, so all three line up.
 - Villa buildings are not in `batches.glb` for most batches, so the timeline draws one box per plot from `units.json`.
 
+## Journeys and auto-play
+
+The site opens on "Who are you?". Each role gets its own path through the sections, and only those sections are in the page:
+
+| Role (`?for=`) | Path |
+|---|---|
+| `buyer` | film1 → morph → units → villa → gallery → film2 → contact |
+| `owner` | film1 → units → d4 → d5 → ipc → fm → contact |
+| `consultant` | film1 → engineering → coord → d4 → ipc → films → contact |
+| `designer` | film1 → morph → engineering → coord → films → contact |
+| `cost` | film1 → qs → d5 → ipc → films → contact |
+| `contractor` | film1 → qs → coord → d4 → ipc → contact |
+| `fm` | film1 → film2 → fm → engineering → contact |
+| `all` | every section, with the chapter cards |
+
+- `src/journey.js` — the paths (`ROLES`), the chooser, the screen header (step, title, goal) and the step bar at the top.
+- `src/autoplay.js` — the path plays by itself on phone and desktop. Any wheel, touch, key or click pauses it; the round button in the header resumes. Pace and hold times are `PACE`, `HOLD`, `HOLD_ID`.
+- Text: `r_<role>` (name, line), `g_<section>` (goal of a screen), `g_<role>_<section>` (goal for one role), in `src/i18n.js`.
+- A link with `?for=owner` skips the chooser. The role button in the top bar changes path at any time, and so does the link under the contact form.
+- The header also has previous / next. Pressing play on the last screen plays the path again from the start.
+
+### What loads when
+
+- The chooser opens as soon as the first film frame is in; the visitor picks while the opening film loads behind (`primed` in `src/main.js`). The path's card stays up until that is done.
+- The map layer (three.js, the model, unit picker, timeline, FM) is a separate chunk, `src/live.js`. It is fetched only when the path has a map screen (`loadLive`), so the first script is about 80 kB gzipped instead of 233 kB.
+- Film clips other than the opening load when their screen is next (`warm`), not all up front. Contact loads one frame of the dusk clip, not the clip.
+- A section change under a wipe or card is a cut (`body.cut`), so the cover opens on the new section already in place.
+- Contact speaks to buyers about a visit and to everyone else about their own project (`cTitlePro`, `cLeadPro`).
+
 ## Navigation and transitions
 
 - `src/nav.js` draws the section rail on the right (one dot per section, previous / next arrows), the full-screen menu and the progress line. PageDown / PageUp move one section; Esc closes the menu.

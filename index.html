@@ -55,13 +55,40 @@
   <!-- top bar -->
   <header id="top">
     <a class="brand" href="#film1">MASAR<sup>1</sup></a>
-    <div class="top-ch" aria-live="polite"><span id="chNum">I</span><b id="chName"></b></div>
+    <button class="top-ch" id="roleBtn" type="button" data-auto-safe data-i18n-title="pathsChange"><span id="chNum">I</span><b id="chName"></b><i class="caret" aria-hidden="true"></i></button>
     <div class="top-actions">
       <button id="langBtn" class="link" aria-label="Language">العربية</button>
       <a href="#contact" class="btn small" data-i18n="cta">Book a visit</a>
       <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span data-i18n="menu">Menu</span><i></i></button>
     </div>
   </header>
+
+  <!-- journey: step bar, screen header (step · title · goal), auto-play -->
+  <div id="jbar" aria-hidden="true"></div>
+  <div id="jh" aria-live="polite">
+    <button id="jhPlay" class="play" type="button" data-auto-safe aria-label="Auto-play"><svg class="ic ic-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 2.3v11.4L13.6 8z" fill="currentColor"/></svg><svg class="ic ic-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z" fill="currentColor"/></svg></button>
+    <div class="jh-txt">
+      <div class="jh-row">
+        <small id="jhStep"></small>
+        <span class="jh-nav">
+          <button id="jhPrev" type="button" data-auto-safe data-i18n-label="prev"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <button id="jhNext" type="button" data-auto-safe data-i18n-label="next"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </span>
+      </div>
+      <p id="jhGoal"></p><small id="jhNote"></small>
+    </div>
+  </div>
+
+  <!-- who are you? one path per role -->
+  <div id="paths" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pathsTitle" data-auto-safe>
+    <div class="pt-head">
+      <p class="kicker" data-i18n="pathsKicker">MASAR 1 · Choose your path</p>
+      <h2 id="pathsTitle" data-i18n-html="pathsTitle">Who are<br/><em>you?</em></h2>
+      <p class="muted" data-i18n="pathsLead"></p>
+    </div>
+    <ol class="pt-grid" id="pathsGrid"></ol>
+    <div class="pt-foot"><button type="button" class="link pt-all" id="pathsAll" data-role="all"></button><button type="button" class="link" id="pathsClose" data-i18n="close">Close</button></div>
+  </div>
 
   <!-- chapter index -->
   <nav id="index" aria-label="Sections"></nav>
@@ -72,6 +99,7 @@
   <div id="menu" aria-hidden="true" role="dialog" aria-modal="true">
     <ol id="menuList"></ol>
     <div class="mn-foot">
+      <button id="menuPaths" class="link" type="button" data-i18n="pathsChange">Change path</button>
       <button id="menuLang" class="link" type="button">العربية</button>
       <a href="#contact" class="btn small" data-i18n="cta">Book a visit</a>
     </div>
@@ -82,7 +110,7 @@
 
   <main>
     <!-- I · FILM: fly in -->
-    <section id="film1" class="sec film-sec" style="--h:800vh">
+    <section id="film1" class="sec film-sec" style="--h:520vh">
       <div class="sticky">
         <div class="cap hero" data-in="-1" data-out="0.04">
           <p class="kicker" data-i18n="heroKicker">MASAR 1 · A new city</p>
@@ -100,7 +128,7 @@
     </section>
 
     <!-- I · TRANSFORMATION: drawing -> structure -> home, a scroll film -->
-    <section id="morph" class="sec" style="--h:460vh">
+    <section id="morph" class="sec" style="--h:320vh">
       <div class="sticky">
         <ol class="mo-steps" id="moSteps">
           <li data-i18n="mo1">Drawing</li><li data-i18n="mo2">Structure</li><li data-i18n="mo3">Home</li>
@@ -134,7 +162,7 @@
     </section>
 
     <!-- I · HERO VILLA (renders: two views x three lights) -->
-    <section id="villa" class="sec" style="--h:300vh">
+    <section id="villa" class="sec" style="--h:240vh">
       <div class="sticky">
         <div class="stills" id="vs"></div>
         <div class="sheet side">
@@ -153,7 +181,7 @@
     </section>
 
     <!-- I · GALLERY: renders on a strip that travels sideways with the scroll -->
-    <section id="gallery" class="sec" style="--h:340vh">
+    <section id="gallery" class="sec" style="--h:270vh">
       <div class="sticky">
         <div class="g-head">
           <p class="kicker" data-i18n="gKicker">Gallery</p>
@@ -165,7 +193,7 @@
     </section>
 
     <!-- II · ENGINEERING (scroll film of the villa coming apart + one render per discipline) -->
-    <section id="engineering" class="sec" style="--h:340vh">
+    <section id="engineering" class="sec" style="--h:260vh">
       <div class="sticky">
         <div class="stills" id="es"></div>
         <div class="sheet side">
@@ -199,7 +227,7 @@
     </section>
 
     <!-- II · QUANTITY SURVEY (real: the Revit model drawn in three states, BOQ read from it) -->
-    <section id="qs" class="sec work" style="--h:360vh">
+    <section id="qs" class="sec work" style="--h:280vh">
       <div class="sticky">
         <div class="stills" id="qsStills"></div>
         <div class="sheet side">
@@ -231,7 +259,7 @@
     </section>
 
     <!-- II · COORDINATION (real: Navisworks Manage 2026 clash views) -->
-    <section id="coord" class="sec work" style="--h:340vh">
+    <section id="coord" class="sec work" style="--h:260vh">
       <div class="sticky">
         <div class="stills" id="clStills"></div>
         <div class="sheet side">
@@ -262,7 +290,7 @@
     </section>
 
     <!-- II · FILMS (screen recordings of the MCP at work, with AI site shots) -->
-    <section id="films" class="sec work" style="--h:260vh">
+    <section id="films" class="sec work" style="--h:200vh">
       <div class="sticky">
         <img class="fm-amb" id="fmAmb" alt="" />
         <div class="sheet side">
@@ -329,7 +357,7 @@
     </section>
 
     <!-- IV · CONTRACTOR INVOICING (calculation real, rates and programme demo) -->
-    <section id="ipc" class="sec work" style="--h:320vh">
+    <section id="ipc" class="sec work" style="--h:250vh">
       <div class="sticky">
         <div class="stills on-video"><video id="ipcBg" muted loop playsinline preload="none" poster="/work/site_pour.jpg"></video></div>
         <div class="sheet side">
@@ -371,7 +399,7 @@
     </div>
 
     <!-- V · FILM: day to night -->
-    <section id="film2" class="sec film-sec" style="--h:300vh">
+    <section id="film2" class="sec film-sec" style="--h:230vh">
       <div class="sticky">
         <div class="cap" data-in="-1" data-out="0.4" data-i18n-html="capN1"></div>
         <div class="cap" data-in="0.55" data-out="2" data-i18n-html="capN2"></div>
@@ -423,6 +451,7 @@
           </div>
           <button class="btn" type="submit" data-i18n="cSend">Send on WhatsApp</button>
         </form>
+        <button type="button" class="link" id="contactPaths" data-i18n="pathsOther">See the project through another role</button>
       </div>
       <footer>© MASAR 1 · BIM by FirstOption</footer>
     </section>

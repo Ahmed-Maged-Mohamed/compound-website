@@ -61,6 +61,7 @@ world.matPhoto = new THREE.ShaderMaterial({
 });
 world.matHidden = new THREE.MeshBasicMaterial({ colorWrite: false });
 
+let lastClip = '';
 function applyView() {
   const W = innerWidth, H = innerHeight, nar = narrow();
   // base framing. Wide: cover the screen. Narrow: fit the compound to the width and sit it in the upper part.
@@ -74,6 +75,11 @@ function applyView() {
   backdrop.style.setProperty('--bw', w + 'px'); backdrop.style.setProperty('--bh', h + 'px');
   backdrop.style.setProperty('--bx', -fit.x + 'px'); backdrop.style.setProperty('--by', -fit.y + 'px');
   camera.setViewOffset(w, h, fit.x, fit.y, W, H);
+  // Never draw the model outside the picture: on narrow screens the picture does not fill the screen, and the
+  // plots beyond the photo's frame would show as loose coloured boxes on the dark area around it.
+  const cut = [-fit.y, W - (w - fit.x), H - (h - fit.y), -fit.x].map((v) => Math.max(0, Math.round(v)));
+  const clip = cut.some(Boolean) ? `inset(${cut.map((v) => v + 'px').join(' ')})` : '';
+  if (clip !== lastClip) { lastClip = clip; canvas.style.clipPath = clip; }
   world.matPhoto.uniforms.fit.value.set(fit.x, fit.y, w, h);
   world.matPhoto.uniforms.vp.value.set(renderer.getPixelRatio(), H);
 }

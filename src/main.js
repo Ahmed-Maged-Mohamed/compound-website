@@ -56,7 +56,7 @@ const SECTIONS = {
   contact: { ch: 5, layer: 'film', seq: 'film2', hold: 1 },
 };
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
-let current = null, worldReady = false, pendingEnter = null, cardTimer = null, jumping = false;
+let current = null, shown = null, worldReady = false, pendingEnter = null, cardTimer = null, jumping = false;
 const ORDER = Object.keys(SECTIONS);
 
 function setChapter(ch, announce) {
@@ -65,28 +65,36 @@ function setChapter(ch, announce) {
   if (!announce) return;
   $('vcNum').textContent = ROMAN[ch]; $('vcTitle').textContent = t('ch' + ch); $('vcSub').textContent = t('sub' + ch);
 }
-onLang(() => { if (current) setChapter(SECTIONS[current].ch, false); });
+onLang(() => { if (shown) setChapter(SECTIONS[shown].ch, false); });
 
+// `current` is the section the scroll position is in; `shown` is the one on screen. They differ while a wipe or
+// chapter card is closing: the old section stays exactly as it was until it is covered, then swap() changes everything.
 function activate(id) {
   if (current === id) return;
-  const prevId = current, prev = SECTIONS[current], next = SECTIONS[id];
-  if ((current === 'd4' || current === 'd5') && id !== 'd4' && id !== 'd5' && worldReady) TL.tlLeave();
-  if (prev && (prev.layer !== 'live' || worldReady)) prev.leave?.();
-  const newChapter = prev && prev.ch !== next.ch;
+  const next = SECTIONS[id], from = SECTIONS[shown], prevId = shown, prev = from;
+  const newChapter = from && from.ch !== next.ch;
   current = id; pendingEnter = null;
-  document.querySelectorAll('.sec').forEach((el) => el.classList.remove('active'));
-  setChapter(next.ch, newChapter);
+  if (shown === id) { // came back before the cover closed: nothing to change
+    clearTimeout(cardTimer); $('wipe').className = ''; $('veil').classList.remove('on', 'titled', 'lift'); Nav.setActive(id); return;
+  }
   if (next.seq) seqClips(next.seq).reduce((p, c) => p.then(() => c.rest()), Promise.resolve());
 
   const swap = () => {
-    if (current !== id) return;
+    if (current !== id || shown === id) return;
+    const old = SECTIONS[shown];
+    if ((shown === 'd4' || shown === 'd5') && id !== 'd4' && id !== 'd5' && worldReady) TL.tlLeave();
+    if (old && (old.layer !== 'live' || worldReady)) old.leave?.();
+    shown = id;
+    document.querySelectorAll('.sec').forEach((el) => el.classList.remove('active'));
+    setChapter(next.ch, false);
     document.body.dataset.layer = next.layer;
     $(id).classList.add('active');
     world.paused = next.layer !== 'live';
     if (next.layer !== 'live') { next.enter?.(); $('modelWait').classList.add('hidden'); return; }
-    const go = () => { if (current !== id) return; $('modelWait').classList.add('hidden'); next.enter?.(); };
+    const go = () => { if (shown !== id) return; $('modelWait').classList.add('hidden'); next.enter?.(); };
     if (worldReady) go(); else { $('modelWait').classList.remove('hidden'); pendingEnter = go; }
   };
+  if (newChapter) { $('vcNum').textContent = ROMAN[next.ch]; $('vcTitle').textContent = t('ch' + next.ch); $('vcSub').textContent = t('sub' + next.ch); }
 
   if (id !== 'film1' && lastG !== 1) portal(1);
   Nav.setActive(id); stepsReset(id);
@@ -179,20 +187,20 @@ const caps = {};
 document.querySelectorAll('.film-sec').forEach((sec) => { caps[sec.id] = [...sec.querySelectorAll('.cap')].map((el) => ({ el, a: +el.dataset.in, b: +el.dataset.out })); });
 let slateTxt = '';
 gsap.ticker.add(() => {
-  const s = SECTIONS[current]; if (!s) return;
+  const s = SECTIONS[shown]; if (!s) return;
   const L = document.body.dataset.layer;
-  stepsUpdate(current, progressOf(current)); // side panels open one block at a time
+  stepsUpdate(shown, progressOf(shown)); // side panels open one block at a time
   if (s.layer === 'film') {
-    const p = s.hold ?? progressOf(current);
+    const p = s.hold ?? progressOf(shown);
     setFilm(s.seq, p); drawFilm(); s.progress?.(p);
-    portal(current === 'film1' ? p : 1);
-    (caps[current] || []).forEach((c) => {
+    portal(shown === 'film1' ? p : 1);
+    (caps[shown] || []).forEach((c) => {
       const o = Math.min(1, Math.max(0, (p - c.a) / 0.035), Math.max(0, (c.b - p) / 0.035));
       c.el.style.opacity = o; c.el.style.transform = calm ? '' : `translate3d(0,${(1 - o) * 26}px,0)`;
       c.el.style.pointerEvents = o > 0.5 ? '' : 'none';
     });
   }
-  if (s.layer === 'still' && s.progress) s.progress(progressOf(current));
+  if (s.layer === 'still' && s.progress) s.progress(progressOf(shown));
   const txt = L === 'film' ? `${String(film.frame).padStart(3, '0')} / ${String(film.total).padStart(3, '0')}` : L === 'live' ? t('slModel') : '';
   const mode = t(L === 'film' ? 'slFilm' : L === 'live' ? 'slLive' : 'slStill');
   if (txt + mode !== slateTxt) { slateTxt = txt + mode; $('slInfo').textContent = txt; $('slMode').textContent = mode; }

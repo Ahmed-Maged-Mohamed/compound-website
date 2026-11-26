@@ -75,7 +75,7 @@ function cover(img, alpha = 1, zoom = 1) {
   ctx.globalAlpha = 1;
 }
 
-export function setFilm(seq, p) { cur.seq = seq; cur.p = p; }
+export function setFilm(seq, p) { if (seq !== cur.seq) shown = p; cur.seq = seq; cur.p = p; } // a new film starts where it is, it does not glide in from the last one
 
 // called every animation frame while the film layer is visible
 export function drawFilm() {

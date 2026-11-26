@@ -44,7 +44,7 @@ The scale dive and the render/BIM lens of the earlier version were removed.
 - `src/film.js` — frame loader (coarse to fine) and the scroll-to-frame mapping (`SEQ`).
 - `src/world.js` — the city layer (see below). `src/sale.js`, `timeline.js`, `fm.js` — what is drawn on it.
 - `src/villa.js`, `src/engineering.js` — the render sections.
-- `public/film/<id>/` — film frames, 1280×720 WebP. `public/film/<id>-m/` — 768×432 for phones.
+- `public/film/<id>/` — film frames, 1920×1080 WebP. `public/film/<id>-m/` — 960×540 for phones.
 - `film-src/` — the source videos (not part of the built site). `tools/film_frames.sh` — turns a video into frames.
 - `tools/hf.sh` — runs one Higgsfield job and downloads the result to `gen/`. `gen/` and `captures/` are working folders.
 

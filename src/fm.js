@@ -1,7 +1,7 @@
 // Section 5: facility management — live asset pins, asset cards, KPI dashboard, ticket flow (demo data).
 import * as THREE from 'three';
 import gsap from 'gsap';
-import { world, flyTo, pick, setTimeOfDay, isMobile } from './world.js';
+import { world, pick, focus, unfocus, setBackdrop, isMobile } from './world.js';
 import { t, fmtNum, getLang, onLang } from './i18n.js';
 import { rng, START } from './data/project.js';
 import { overUI } from './sale.js';
@@ -98,8 +98,7 @@ function onClick(e) {
   const a = assets[hit.instanceId];
   if (a && (filter === 'all' || filter === a.type)) {
     openCard(a);
-    const c = a.pos.clone().add(world.cityInner.position);
-    flyTo(c.clone().add(new THREE.Vector3(60, 55, 60)), c, 1.5);
+    focus(a.pos.clone().add(world.cityInner.position), 2.4);
   }
 }
 const dstr = (d) => d.toLocaleDateString(getLang() === 'ar' ? 'ar-EG' : 'en-GB', { month: 'short', year: 'numeric' });
@@ -119,7 +118,7 @@ function openCard(a) {
     <div class="flow">${flow.map((f, i) => `<span data-s="${i}">${f}</span>`).join('')}</div>
     <div class="actions"><button class="btn small" id="reportBtn">${t('report')}</button></div>`;
   card.classList.remove('hidden');
-  card.querySelector('.close').onclick = () => { card.classList.add('hidden'); selected = null; };
+  card.querySelector('.close').onclick = () => { card.classList.add('hidden'); selected = null; unfocus(); };
   card.querySelector('#reportBtn').onclick = () => report(a);
 }
 function report(a) {
@@ -164,12 +163,10 @@ function spark(id, d, col) {
 export function fmEnter() {
   on = true; pins.visible = true; kpis(); tick();
   kTimer = setInterval(tick, 1000);
-  setTimeOfDay('dusk');
-  const sz = world.cityBox.getSize(new THREE.Vector3()); const R = Math.max(sz.x, sz.z);
-  flyTo(new THREE.Vector3(R * 0.05, R * (isMobile ? 0.9 : 0.5), R * 0.55), new THREE.Vector3(0, 0, -R * 0.02), 2);
+  setBackdrop('night');
 }
 export function fmLeave() {
   on = false; if (pins) pins.visible = false; clearInterval(kTimer); card.classList.add('hidden'); selected = null;
   document.body.style.cursor = '';
-  if (world.tod !== 'day') setTimeOfDay('day');
+  setBackdrop('day'); unfocus(0.6);
 }

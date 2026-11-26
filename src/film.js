@@ -41,18 +41,23 @@ class Clip {
   }
 }
 
-export const clips = { s: new Clip('s', 61), a: new Clip('a', 80), b: new Clip('b', 61), c: new Clip('c', 80) };
+export const clips = { s: new Clip('s', 61), a: new Clip('a', 80), b: new Clip('b', 61), c: new Clip('c', 80), m1: new Clip('m1', 61), m2: new Clip('m2', 61), e: new Clip('e', 61) };
 
 // A sequence maps a section's scroll progress to a frame. Between two segments the first one's last frame
 // dissolves into the next one's first frame.
 export const SEQ = {
   film1: [{ clip: 's', from: 0.02, to: 0.2 }, { clip: 'a', from: 0.25, to: 0.64 }, { clip: 'b', from: 0.73, to: 0.95 }],
   film2: [{ clip: 'c', from: 0.04, to: 0.92 }],
+  // one room: drawing -> concrete shell (m1), shell -> finished home (m2). m1 ends on the frame m2 starts on.
+  morph: [{ clip: 'm1', from: 0.08, to: 0.44 }, { clip: 'm2', from: 0.52, to: 0.9 }],
+  // the villa coming apart
+  eng: [{ clip: 'e', from: 0.1, to: 0.72 }],
 };
 
 let dirty = true, cur = { seq: 'film1', p: 0 }, shown = 0, lastKey = '';
 export const filmMobile = mobile;
 export const film = { frame: 0, total: 0, scene: 1 };
+export const seqClips = (seq) => SEQ[seq].map((s) => clips[s.clip]);
 
 function size() {
   const dpr = Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.5);
@@ -83,7 +88,9 @@ export function drawFilm() {
     const s = segs[k], c = clips[s.clip];
     if (p <= s.to || k === segs.length - 1) {
       const f = Math.min(1, Math.max(0, (p - s.from) / (s.to - s.from)));
-      idx = Math.round(f * (c.n - 1)); a = c.get(idx); si = k;
+      // between two frames: blend them, so slow scrolling does not step from frame to frame
+      const x = f * (c.n - 1); idx = Math.floor(x); a = c.get(idx); si = k;
+      if (c.imgs[idx] && c.imgs[idx + 1]) { b = c.imgs[idx + 1]; mix = x - idx; }
       break;
     }
     const nx = segs[k + 1];

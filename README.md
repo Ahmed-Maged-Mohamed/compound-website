@@ -19,42 +19,47 @@ node node_modules/vite/bin/vite.js
 node node_modules/vite/bin/vite.js build
 ```
 
-The built site is in `dist/` (about 36 MB with all film frames and models). Host it on any static host.
+The built site is in `dist/`. Host it on any static host.
 
 ## Chapters
 
 | # | Section id | Layer | What it shows |
 |---|---|---|---|
 | I | `film1` | Film | Opens on a window over space; click or scroll to dive from orbit to the compound, then street → garden (clips `s`, `a`, `b`) |
-| I | `morph` | Still images | One living room wiped by scroll: drawing → concrete shell → finished home (`public/morph/plan.jpg`, `raw.jpg`, `home.jpg`) |
-| I | `xray` | Still images | Lens that shows the BIM frame under the photoreal render |
-| I | `units`, `villa` | Live 3D | Unit picker (396 villas), hero villa with day / dusk / night |
-| II | `dive` | Shader | Scroll-zoom through 7 scales, ×10 each: compound → street → villa → room → steel → sensor → data → back to the compound |
-| II | `engineering` | Live 3D | Exploded villa by discipline, FirstOption Revit MCP terminal |
-| III | `d4` | Live 3D | Construction timeline |
-| IV | `d5` | Live 3D | Cost on the timeline, S-curve |
-| V | `film2`, `fm` | Film, then Live 3D | Day to dusk (clip `c`), then FM asset pins and KPIs |
+| I | `morph` | Film | One living room: drawing → concrete shell → finished home (clips `m1`, `m2`) |
+| I | `units` | Aerial render + model | Unit picker: 396 villas, status colours on the roofs, click to zoom and open the card |
+| I | `villa` | Renders | Villa 150 B, two views × day / golden hour / night (`public/villa/`) |
+| II | `engineering` | Film + renders | The villa coming apart (clip `e`), one render per discipline (`public/eng/`), FirstOption Revit MCP terminal |
+| III | `d4` | Aerial render + model | Construction timeline: built plots show the finished picture over the empty site |
+| IV | `d5` | Aerial render + model | Cost on the timeline, S-curve |
+| V | `film2`, `fm` | Film, then aerial render + model | Day to dusk (clip `c`), then FM asset pins and KPIs over the dusk aerial |
+
+The scale dive and the render/BIM lens of the earlier version were removed.
 
 ## Files
 
 - `index.html` — all sections. `src/style.css` — the whole design. `src/i18n.js` — all text, English and Arabic.
-- `src/main.js` — section registry, layer switching, chapter cards, boot order (film first, 3D loads behind it).
+- `src/main.js` — section registry, layer switching, chapter cards, boot order (film first, the map loads behind it).
 - `src/film.js` — frame loader (coarse to fine) and the scroll-to-frame mapping (`SEQ`).
-- `src/xray.js` — the lens. `src/world.js` — Three.js world. `src/sale.js`, `engineering.js`, `timeline.js`, `fm.js` — the live sections.
+- `src/world.js` — the city layer (see below). `src/sale.js`, `timeline.js`, `fm.js` — what is drawn on it.
+- `src/villa.js`, `src/engineering.js` — the render sections.
 - `public/film/<id>/` — film frames, 1280×720 WebP. `public/film/<id>-m/` — 768×432 for phones.
 - `film-src/` — the source videos (not part of the built site). `tools/film_frames.sh` — turns a video into frames.
+- `tools/hf.sh` — runs one Higgsfield job and downloads the result to `gen/`. `gen/` and `captures/` are working folders.
 
-## The dive
+## The city layer (aerial render + model)
 
-`src/dive.js` draws it in one WebGL fragment shader. Each scale is one 1920×1080 image in `public/dive/`:
-`compound.jpg`, `street.jpg`, `villa.jpg`, `room.jpg`, `joint.jpg`, `sensor.jpg`. The last scale (data) is drawn in code.
-A scale whose image is missing shows a line-drawing plate instead. Full-size originals are in `dive-src/`.
-`focus` in `LEVELS` is the point of each image that the next scale opens from (0–1 from the top left). Restart the dev server after adding images.
+The picture is an AI render (`public/aerial/day.jpg`, `empty.jpg`, `night.jpg`) made from one capture of the model.
+The model itself (`site.glb`, `batches.glb`) is loaded but never drawn: it is rendered invisibly from the same camera,
+so hover, click, status colours, construction progress and asset pins land exactly on the picture.
 
-## Furniture
-
-`src/furniture.js` adds simple furniture and exterior detail (parked cars, door lanterns, pergola, shrubs and flowers, path lights, AC units, bench, bins) to the four villas of the villa stage (living room, dining, bedrooms, balcony, pool loungers, garden dining).
-It is hand-placed dressing, not from the Revit model. Edit `LAYOUT` to move pieces.
+- The camera is `SHOT` in `src/world.js`. **If you change it, make the three pictures again.**
+- To re-capture: run the dev server, load the page, and in the browser console render the city at 1920×1080 from `SHOT`
+  with every villa shown as a roof-coloured box, then `POST` the PNG to `/__save?name=aerial_c.png` (dev-only endpoint in
+  `vite.config.js`; files land in `captures/`). The capture used is `captures/aerial_c.png`.
+- Pictures were made with Nano Banana Pro (image-to-image, "retexture only, keep every building in place"); the empty
+  site and dusk versions are edits of the day picture, so all three line up.
+- Villa buildings are not in `batches.glb` for most batches, so the timeline draws one box per plot from `units.json`.
 
 ## Replace or add a film clip
 
@@ -71,12 +76,16 @@ Current clips:
 | `a` | Gemini Omni 1.2 Flash, 1080p, 8 s | `city_lagoon` render → `villa_a` render | |
 | `b` | Kling 4.0, 720p, 5 s | last frame of `a` → `villa_d` render | Cropped 9% to remove the Kling watermark |
 | `c` | Gemini Omni 1.2 Flash, 1080p, 8 s | `city_lagoon` render | Day to dusk |
+| `m1` | Seedance 2.5, 720p, 5 s | room drawing → concrete shell (first + last frame) | Kept at 12 frames per second |
+| `m2` | Seedance 2.5, 720p, 5 s | concrete shell → finished room (first + last frame) | Starts on the frame `m1` ends on |
+| `e` | Kling 3.0, 5 s | assembled villa render → exploded render (first + last frame) | Both renders made from captures of the step model |
 
 `film-src/a_empty.mp4` is an unused first take of clip `a` without people or cars.
 
 ## Real data and sample data
 
-- **Real:** villa list, areas, plots, batches and positions (from the Revit model), all 3D geometry.
+- **Real:** villa list, areas, plots, batches and positions (from the Revit model), and the geometry behind the map.
+- **Artist's impression:** every render and film. They start from the model, but planting, finishes, furniture, MEP and buried services are drawn by AI.
 - **Sample:** prices, sold / reserved status, the construction programme, cost rates, FM asset states, MCP timings.
 - **Artist's impression:** the film and the photoreal renders. People, cars, cafés and shops are invented by the AI and are not in the model.
 

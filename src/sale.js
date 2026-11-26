@@ -1,12 +1,13 @@
-// Chapter I (live 3D): unit picker and the hero villa.
+// Chapter I: the unit picker (markers from the model over the aerial render) .
 import * as THREE from 'three';
 import gsap from 'gsap';
-import { world, fromBlender, flyTo, makePath, pick, setTimeOfDay, isMobile } from './world.js';
+import { world, fromBlender, pick, focus, unfocus, setBackdrop } from './world.js';
 import { t, fmtNum, getLang, onLang } from './i18n.js';
 import { BATCHES, fmtMonth } from './data/project.js';
 
 const STATUS_COL = { available: new THREE.Color('#5fd08a'), reserved: new THREE.Color('#f0b44c'), sold: new THREE.Color('#e8615a') };
 export const sale = { units: [] };
+const PLATE = 0.46; // how strongly the status colour tints each roof
 
 // ---------- unit picker ----------
 let plates, hoverBox, pickMesh, units = [], filter = 'all', pickerOn = false, selected = null;
@@ -20,7 +21,7 @@ export async function unitsInit() {
   sale.units = units;
   document.getElementById('statVillas').textContent = fmtNum(units.length);
   const geo = new THREE.BoxGeometry(1, 1, 1);
-  const mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.85, depthWrite: false, toneMapped: false });
+  const mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: PLATE, depthWrite: false, toneMapped: false });
   plates = new THREE.InstancedMesh(geo, mat, units.length);
   pickMesh = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ visible: false }), units.length);
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
@@ -34,8 +35,8 @@ export async function unitsInit() {
   });
   plates.visible = false; pickMesh.visible = false;
   hoverBox = new THREE.Group();
-  const hb = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xffe2a8, transparent: true, opacity: 0.18, depthWrite: false }));
-  const he = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0xffe2a8 }));
+  const hb = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xffe2a8, transparent: true, opacity: 0.28, depthWrite: false, depthTest: false }));
+  const he = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0xfff1cf, depthTest: false }));
   hoverBox.add(hb, he); hoverBox.visible = false;
   world.cityInner.add(plates, pickMesh, hoverBox);
   renderCounts();
@@ -113,45 +114,14 @@ export function openCard(u, fly) {
   card.classList.remove('hidden');
   card.querySelector('.close').onclick = () => closeCard();
   card.querySelector('[data-book]')?.addEventListener('click', () => { document.getElementById('leadUnit').value = u.mark + ' · ' + u.type; });
-  if (fly) {
-    const c = fromBlender(u.x, u.y, u.top ?? 8).add(world.cityInner.position);
-    const off = new THREE.Vector3(55, 48, 70);
-    flyTo(c.clone().add(off), c, 1.6);
-  }
+  if (fly) focus(fromBlender(u.x, u.y, u.top ?? 8).add(world.cityInner.position), 2.2);
 }
-function closeCard() { card.classList.add('hidden'); selected = null; hoverBox.visible = false; }
+function closeCard() { card.classList.add('hidden'); selected = null; hoverBox.visible = false; unfocus(); }
 export function unitsEnter() {
-  pickerOn = true; plates.visible = true; pickMesh.visible = true;
-  plates.material.opacity = 0; gsap.to(plates.material, { opacity: 0.85, duration: 0.8 });
-  const sz = world.cityBox.getSize(new THREE.Vector3());
-  flyTo(new THREE.Vector3(sz.x * 0.15, Math.max(sz.x, sz.z) * (isMobile ? 1.15 : 0.62), sz.z * 0.42), new THREE.Vector3(0, 0, -sz.z * 0.04), 1.8);
+  pickerOn = true; plates.visible = true; pickMesh.visible = true; setBackdrop('day');
+  plates.material.opacity = 0; gsap.to(plates.material, { opacity: PLATE, duration: 1.2, delay: 0.5 });
 }
 export function unitsLeave() {
   pickerOn = false; plates.visible = false; pickMesh.visible = false; hoverBox.visible = false;
-  tip.classList.add('hidden'); card.classList.add('hidden'); selected = null; document.body.style.cursor = '';
-}
-
-// ---------- hero villa (scroll orbit through the Blender cameras) ----------
-let villaPath = null;
-export function villaInit() {
-  const order = ['d', 'a', 'f', 'c', 'b', 'e'].map((k) => world.villaCams[k]).filter(Boolean);
-  if (order.length >= 2) villaPath = makePath(order);
-  else {
-    const b = world.villaBox.getSize(new THREE.Vector3()).length();
-    villaPath = (p) => { const a = p * Math.PI * 1.4 + 0.6; return { pos: new THREE.Vector3(Math.cos(a) * b, b * 0.35, Math.sin(a) * b), target: new THREE.Vector3(0, 3, 0) }; };
-  }
-  document.querySelectorAll('[data-tod]').forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('[data-tod]').forEach((x) => x.classList.toggle('on', x === b));
-    setTimeOfDay(b.dataset.tod);
-  }));
-}
-export function villaEnter() { const s = villaPath(0); flyTo(s.pos, s.target, 0); }
-export function villaProgress(p) {
-  if (!villaPath || world.controls.enabled) return;
-  const s = villaPath(p);
-  world.rig.pos.lerp(s.pos, 0.15); world.rig.target.lerp(s.target, 0.15);
-}
-export function villaLeave() {
-  if (world.tod !== 'day') setTimeOfDay('day');
-  document.querySelectorAll('[data-tod]').forEach((x) => x.classList.toggle('on', x.dataset.tod === 'day'));
+  tip.classList.add('hidden'); card.classList.add('hidden'); selected = null; document.body.style.cursor = ''; unfocus(0.6);
 }

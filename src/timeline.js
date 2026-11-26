@@ -1,31 +1,34 @@
 // Sections 3 + 4: 4D construction simulation and 5D cost, sharing one timeline.
 import * as THREE from 'three';
 import gsap from 'gsap';
-import { world, flyTo, pick, isMobile } from './world.js';
+import { world, pick, setBackdrop, fromBlender } from './world.js';
 import { t, fmtNum, getLang, onLang } from './i18n.js';
 import { BATCHES, TOTAL_MONTHS, RATES, STEPS, fmtMonth } from './data/project.js';
 import { sale, overUI } from './sale.js';
 
-const groups = {}; // batch id -> [{node, base, mats}]
+// One box per villa plot, drawn in one of four ways: the finished picture (built), orange (under construction),
+// red (behind plan), gold (selected batch). Plots not started draw nothing, so the empty site shows.
+const layers = {}; let hit = null;
 let month = 0, mode = 'planned', finishK = 1, playing = false, active = null; // active: 'd4' | 'd5' | null
 let trees = null, lamps = [];
-const mProg = new THREE.MeshStandardMaterial({ color: 0xff9a3d, roughness: 0.6, transparent: true, opacity: 0.92 });
-const mLate = new THREE.MeshStandardMaterial({ color: 0xe8615a, roughness: 0.6, transparent: true, opacity: 0.92 });
-const mSel = new THREE.MeshStandardMaterial({ color: 0xe7b46a, emissive: 0x6a4a18, roughness: 0.5 });
+const mProg = new THREE.MeshBasicMaterial({ color: 0xff9a3d, transparent: true, opacity: 0.82, toneMapped: false });
+const mLate = new THREE.MeshBasicMaterial({ color: 0xe8615a, transparent: true, opacity: 0.85, toneMapped: false });
+const mSel = new THREE.MeshBasicMaterial({ color: 0xf2c57c, transparent: true, opacity: 0.8, toneMapped: false });
 let selBatch = null;
 
 const el = (id) => document.getElementById(id);
 const smooth = (p) => p * p * (3 - 2 * p);
 
 export function tlInit() {
-  world.batchesRoot.traverse((o) => {
-    if (!o.isMesh) return;
-    let n = o; while (n && !n.userData.batch && n.parent) n = n.parent;
-    const id = n.userData.batch || (o.name.match(/^(B\d\d|SVC)/) || [])[1];
-    if (!id) return;
-    o.geometry.computeBoundingBox();
-    (groups[id] ||= []).push({ node: o, base: o.geometry.boundingBox.min.y, mat: o.material, pos: o.position.clone() });
+  const geo = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0); // grows up from its base
+  const n = Math.max(1, sale.units.length);
+  Object.entries({ photo: world.matPhoto, prog: mProg, late: mLate, sel: mSel }).forEach(([k, mat]) => {
+    const im = new THREE.InstancedMesh(geo, mat, n); im.frustumCulled = false; im.visible = false; im.renderOrder = k === 'photo' ? 0 : 2;
+    layers[k] = im; world.cityInner.add(im);
   });
+  hit = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ visible: false }), n); hit.frustumCulled = false; hit.visible = false;
+  sale.units.forEach((u, i) => { place(hit, i, u, 1, true); });
+  world.cityInner.add(hit);
   world.site.traverse((o) => {
     if (o.name === 'TREES') trees = o;
     if (/Lamp/i.test(o.name) && o.isMesh) lamps.push(o);
@@ -64,25 +67,33 @@ const bp = (b, m, which = mode) => {
   return THREE.MathUtils.clamp((m - s) / d, 0, 1);
 };
 
+const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), s4 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+function place(im, i, u, grow, show) {
+  const top = u.top ?? 8;
+  q4.setFromAxisAngle(UP, u.rot);
+  if (show) s4.set(u.w, 11 * grow, u.d); else s4.set(0, 0, 0);
+  m4.compose(fromBlender(u.x, u.y, top - 10.5), q4, s4); im.setMatrixAt(i, m4);
+}
+
 export function setMonth(m) {
   month = m; el('tl').value = m;
-  let building = 0, done = 0, late = 0;
+  let building = 0, done = 0, late = 0; const prog = {};
   BATCHES.forEach((b) => {
     const p = bp(b, m), pPlan = bp(b, m, 'planned');
     const isLate = mode === 'actual' && p < pPlan - 0.04;
     if (p > 0 && p < 1) building++; if (p >= 1) done++; if (isLate) late++;
     const bar = document.querySelector(`#gantt [data-b="${b.id}"]`);
     if (bar) bar.className = isLate ? 'late' : p >= 1 ? 'done' : p > 0 ? 'prog' : '';
-    (groups[b.id] || []).forEach((g) => {
-      const n = g.node;
-      if (p <= 0) { n.visible = false; return; }
-      n.visible = true;
-      // grow from the base: structure rises during the first 70%, finishes the rest
-      const s = Math.max(0.02, smooth(Math.min(1, p / 0.7)));
-      n.scale.y = s; n.position.y = g.pos.y + g.base * (1 - s);
-      n.material = selBatch === b.id ? mSel : p >= 1 ? g.mat : isLate ? mLate : mProg;
-    });
+    prog[b.id] = { p, isLate };
   });
+  sale.units.forEach((u, i) => {
+    const st = prog[u.batch] || { p: 1 };
+    // structure rises during the first 70% of the batch, finishes take the rest
+    const grow = Math.max(0.03, smooth(Math.min(1, st.p / 0.7)));
+    const kind = !active || st.p <= 0 ? null : selBatch === u.batch ? 'sel' : st.p >= 1 ? 'photo' : st.isLate ? 'late' : 'prog';
+    Object.keys(layers).forEach((k) => place(layers[k], i, u, k === 'photo' ? 1 : grow, k === kind));
+  });
+  Object.values(layers).forEach((im) => { im.instanceMatrix.needsUpdate = true; im.visible = !!active; });
   const svcDone = bp(BATCHES[0], m) >= 1;
   lamps.forEach((l) => { l.visible = svcDone; });
   if (trees) trees.visible = m > TOTAL_MONTHS * 0.55;
@@ -132,11 +143,9 @@ function drawCurve() {
 // ----- picking a batch -----
 function onClick(e) {
   if (!active || overUI(e)) return;
-  const meshes = Object.values(groups).flat().map((g) => g.node).filter((n) => n.visible);
-  const hit = pick(e.clientX, e.clientY, meshes);
-  if (!hit) return;
-  const id = Object.keys(groups).find((k) => groups[k].some((g) => g.node === hit.object));
-  if (id) { selBatch = id; setMonth(month); showBatch(id); }
+  const h = pick(e.clientX, e.clientY, [hit]);
+  const id = h && sale.units[h.instanceId]?.batch;
+  if (id && BATCHES.some((b) => b.id === id)) { selBatch = id; setMonth(month); showBatch(id); }
 }
 function showBatch(id, quiet) {
   const b = BATCHES.find((x) => x.id === id); const card = el('batchCard');
@@ -161,12 +170,12 @@ function showBatch(id, quiet) {
 // ----- play -----
 let playTween = null;
 function play() {
-  playing = true; el('play').textContent = '❚❚';
+  playing = true; el('play').classList.add('playing'); el('play').setAttribute('aria-label', t('pause'));
   if (month >= TOTAL_MONTHS - 0.1) setMonth(0);
   const o = { m: month };
   playTween = gsap.to(o, { m: TOTAL_MONTHS, duration: (TOTAL_MONTHS - month) * 0.32, ease: 'none', onUpdate: () => setMonth(o.m), onComplete: stop });
 }
-function stop() { playing = false; playTween?.kill(); el('play').textContent = '▶'; }
+function stop() { playing = false; playTween?.kill(); el('play').classList.remove('playing'); el('play').setAttribute('aria-label', t('play')); }
 
 // ----- enter / leave -----
 export function tlEnter(which) {
@@ -174,13 +183,11 @@ export function tlEnter(which) {
   active = which;
   el('timeline').classList.remove('hidden');
   el('batchCard').classList.add('hidden');
-  const sz = world.cityBox.getSize(new THREE.Vector3());
-  const R = Math.max(sz.x, sz.z);
-  if (which === 'd4') flyTo(new THREE.Vector3(-R * 0.42, R * (isMobile ? 0.75 : 0.42), R * 0.5), new THREE.Vector3(0, 0, 0), 2);
-  else flyTo(new THREE.Vector3(R * 0.5, R * (isMobile ? 0.8 : 0.48), R * 0.36), new THREE.Vector3(0, 0, -R * 0.05), 2);
+  setBackdrop('empty'); hit.visible = true;
+  if (!first) setMonth(month);
   if (first && which === 'd4') { setMonth(0); gsap.delayedCall(1.2, () => { if (active) play(); }); }
 }
 export function tlLeave() {
   active = null; stop(); el('timeline').classList.add('hidden'); el('batchCard').classList.add('hidden');
-  selBatch = null; setMonth(TOTAL_MONTHS);
+  selBatch = null; setMonth(TOTAL_MONTHS); setBackdrop('day'); hit.visible = false;
 }

@@ -1,0 +1,104 @@
+// Scroll film: AI-video clips stored as frame sequences and drawn on a canvas, scrubbed by scroll.
+// Frames load coarse-to-fine, so the film is usable after the first few frames arrive.
+const mobile = matchMedia('(max-width: 820px)').matches;
+const canvas = document.getElementById('film');
+const ctx = canvas.getContext('2d', { alpha: false });
+
+class Clip {
+  constructor(id, n) { this.id = id; this.n = n; this.imgs = new Array(n).fill(null); this.started = false; }
+  url(i) { return `/film/${this.id}${mobile ? '-m' : ''}/${String(i + 1).padStart(3, '0')}.webp`; }
+  one(i) {
+    return new Promise((res) => {
+      if (this.imgs[i]) return res();
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => { this.imgs[i] = im; dirty = true; res(); };
+      im.onerror = () => res();
+      im.src = this.url(i);
+    });
+  }
+  // every `step`-th frame, a few at a time
+  async pass(step, onProgress) {
+    const idx = [];
+    for (let i = 0; i < this.n; i += step) if (!this.imgs[i]) idx.push(i);
+    if (!idx.includes(this.n - 1) && !this.imgs[this.n - 1]) idx.push(this.n - 1);
+    let done = 0;
+    const next = async () => { while (idx.length) { await this.one(idx.shift()); onProgress?.(++done / (done + idx.length)); } };
+    await Promise.all(Array.from({ length: 6 }, next));
+  }
+  prime(onProgress) { return this.pass(8, onProgress); }
+  async rest() {
+    if (this.started) return; this.started = true;
+    await this.pass(8); await this.pass(4); await this.pass(2); await this.pass(1);
+  }
+  // nearest loaded frame to i
+  get(i) {
+    for (let d = 0; d < this.n; d++) {
+      if (this.imgs[i - d]) return this.imgs[i - d];
+      if (this.imgs[i + d]) return this.imgs[i + d];
+    }
+    return null;
+  }
+}
+
+export const clips = { s: new Clip('s', 61), a: new Clip('a', 80), b: new Clip('b', 61), c: new Clip('c', 80) };
+
+// A sequence maps a section's scroll progress to a frame. Between two segments the first one's last frame
+// dissolves into the next one's first frame.
+export const SEQ = {
+  film1: [{ clip: 's', from: 0.02, to: 0.2 }, { clip: 'a', from: 0.25, to: 0.64 }, { clip: 'b', from: 0.73, to: 0.95 }],
+  film2: [{ clip: 'c', from: 0.04, to: 0.92 }],
+};
+
+let dirty = true, cur = { seq: 'film1', p: 0 }, shown = 0, lastKey = '';
+export const filmMobile = mobile;
+export const film = { frame: 0, total: 0, scene: 1 };
+
+function size() {
+  const dpr = Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.5);
+  canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr);
+  dirty = true; lastKey = '';
+}
+addEventListener('resize', size); size();
+
+function cover(img, alpha = 1, zoom = 1) {
+  const cw = canvas.width, ch = canvas.height;
+  const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight) * zoom;
+  const w = img.naturalWidth * s, h = img.naturalHeight * s;
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+  ctx.globalAlpha = 1;
+}
+
+export function setFilm(seq, p) { cur.seq = seq; cur.p = p; }
+
+// called every animation frame while the film layer is visible
+export function drawFilm() {
+  shown += (cur.p - shown) * 0.18; // ease toward the scroll position
+  if (Math.abs(cur.p - shown) < 0.0002) shown = cur.p;
+  const segs = SEQ[cur.seq];
+  const p = shown;
+  let a = null, b = null, mix = 0, idx = 0, si = 0;
+  for (let k = 0; k < segs.length; k++) {
+    const s = segs[k], c = clips[s.clip];
+    if (p <= s.to || k === segs.length - 1) {
+      const f = Math.min(1, Math.max(0, (p - s.from) / (s.to - s.from)));
+      idx = Math.round(f * (c.n - 1)); a = c.get(idx); si = k;
+      break;
+    }
+    const nx = segs[k + 1];
+    if (p < nx.from) { // hold: dissolve into the next clip's first frame
+      idx = c.n - 1; a = c.get(idx); b = clips[nx.clip].get(0); si = k;
+      mix = Math.min(1, Math.max(0, (p - s.to) / (nx.from - s.to)));
+      mix = mix * mix * (3 - 2 * mix);
+      break;
+    }
+  }
+  film.scene = si + 1; film.frame = idx + 1; film.total = clips[segs[si].clip].n;
+  const key = `${cur.seq}:${si}:${idx}:${mix.toFixed(3)}:${a ? 1 : 0}`;
+  if (key === lastKey && !dirty) return;
+  lastKey = key; dirty = false;
+  if (!a) { ctx.fillStyle = '#0c0a08'; ctx.fillRect(0, 0, canvas.width, canvas.height); return; }
+  cover(a);
+  if (b && mix > 0.001) cover(b, mix);
+}

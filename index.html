@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MASAR 1 — Arrive before it's built</title>
+  <meta name="description" content="MASAR 1: fly into the compound, pick your villa, and see how it is engineered, built, costed and run." />
+  <meta name="theme-color" content="#0c0a08" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body data-layer="film">
+  <img id="space" alt="" aria-hidden="true" />
+  <canvas id="film" aria-hidden="true"></canvas>
+  <canvas id="gl"></canvas>
+  <canvas id="diveGl" aria-hidden="true"></canvas>
+  <div id="shade" aria-hidden="true"></div>
+  <div id="grain" aria-hidden="true"></div>
+
+  <!-- chapter card / stage veil -->
+  <div id="veil" aria-hidden="true">
+    <div class="vc"><span id="vcNum">I</span><b id="vcTitle"></b><small id="vcSub"></small></div>
+  </div>
+
+  <!-- loader -->
+  <div id="loader">
+    <div class="ld-brand">MASAR<sup>1</sup></div>
+    <div class="ld-count"><span id="loadnum">0</span><i>%</i></div>
+    <div class="ld-line"><i id="loadbar"></i></div>
+    <div class="ld-txt" id="loadtxt" data-i18n="loading">Loading the film</div>
+  </div>
+
+  <!-- top bar -->
+  <header id="top">
+    <a class="brand" href="#film1">MASAR<sup>1</sup></a>
+    <div class="top-ch" aria-live="polite"><span id="chNum">I</span><b id="chName"></b></div>
+    <div class="top-actions">
+      <button id="langBtn" class="link" aria-label="Language">العربية</button>
+      <a href="#contact" class="btn small" data-i18n="cta">Book a visit</a>
+    </div>
+  </header>
+
+  <!-- chapter index -->
+  <nav id="index" aria-label="Chapters">
+    <a href="#film1" data-ch="1"><span>I</span><b data-i18n="ch1">Residences</b></a>
+    <a href="#engineering" data-ch="2"><span>II</span><b data-i18n="ch2">Engineering</b></a>
+    <a href="#d4" data-ch="3"><span>III</span><b data-i18n="ch3">Time · 4D</b></a>
+    <a href="#d5" data-ch="4"><span>IV</span><b data-i18n="ch4">Cost · 5D</b></a>
+    <a href="#film2" data-ch="5"><span>V</span><b data-i18n="ch5">Operations</b></a>
+  </nav>
+
+  <!-- film slate -->
+  <div id="slate" aria-hidden="true"><i></i><span id="slMode">FILM</span><span id="slInfo">SC 01</span></div>
+
+  <main>
+    <!-- I · FILM: fly in -->
+    <section id="film1" class="sec film-sec" style="--h:800vh">
+      <div class="sticky">
+        <div class="cap hero" data-in="-1" data-out="0.04">
+          <p class="kicker" data-i18n="heroKicker">MASAR 1 · A new city</p>
+          <h1 data-i18n-html="heroTitle">Arrive<br/><em>before it's built.</em></h1>
+          <p class="lead" data-i18n="heroLead">Scroll to fly in. Every frame starts from the real BIM model.</p>
+          <div class="facts">
+            <div><b id="statVillas">396</b><span data-i18n="statVillas">villas</span></div>
+            <div><b>916</b><span data-i18n="statLamps">street lamps</span></div>
+            <div><b>44</b><span data-i18n="statPhases">construction batches</span></div>
+          </div>
+        </div>
+        <button id="portalBtn" type="button"><i></i><span data-i18n="diveIn">Dive in</span></button>
+        <div class="cap" data-in="0.27" data-out="0.4" data-i18n-html="cap2"></div>
+        <div class="cap" data-in="0.44" data-out="0.57" data-i18n-html="cap3"></div>
+        <div class="cap" data-in="0.61" data-out="0.74" data-i18n-html="cap4"></div>
+        <div class="cap" data-in="0.87" data-out="2" data-i18n-html="cap5"></div>
+        <div class="scroll-hint"><i></i><span data-i18n="scroll">Scroll</span></div>
+        <p class="film-note" data-i18n="filmNote">Film: AI video generated from renders of the BIM model. People, cars and shops are artist's impressions.</p>
+      </div>
+    </section>
+
+    <!-- I · X-RAY: render over model -->
+    <section id="xray" class="sec pin">
+      <div class="xr" id="xr">
+        <img id="xrAfter" alt="" decoding="async" />
+        <img id="xrBefore" alt="" decoding="async" />
+        <div id="xrRing"><span data-i18n="xrBim">BIM model</span></div>
+      </div>
+      <div class="sheet side">
+        <p class="kicker" data-i18n="xrKicker">The model beneath the image</p>
+        <h2 data-i18n-html="xrTitle">Every image<br/><em>is the model.</em></h2>
+        <p class="muted" data-i18n="xrLead">Move over the picture to look through the render into the BIM model. Click to hold it open.</p>
+        <div class="chips" id="xrTabs"></div>
+      </div>
+    </section>
+
+    <!-- I · TRANSFORMATION: drawing -> structure -> home, wiped by scroll -->
+    <section id="morph" class="sec" style="--h:420vh">
+      <div class="sticky">
+        <div class="mo" id="mo">
+          <img id="mo0" alt="" decoding="async" /><img id="mo1" alt="" decoding="async" /><img id="mo2" alt="" decoding="async" />
+          <i id="moEdge"></i>
+        </div>
+        <ol class="mo-steps" id="moSteps">
+          <li data-i18n="mo1">Drawing</li><li data-i18n="mo2">Structure</li><li data-i18n="mo3">Home</li>
+        </ol>
+        <div class="cap mo-cap" style="opacity:1">
+          <p class="kicker" data-i18n="moKicker">One room, three stages</p>
+          <h2 id="moTitle"></h2>
+          <p class="lead" id="moLine"></p>
+        </div>
+        <p class="film-note" data-i18n="moNote"></p>
+      </div>
+    </section>
+
+    <!-- I · UNIT PICKER (live 3D) -->
+    <section id="units" class="sec pin">
+      <div class="sheet side">
+        <p class="kicker" data-i18n="unitsEyebrow">Availability</p>
+        <h2 data-i18n-html="unitsTitle">Choose<br/><em>your villa.</em></h2>
+        <p class="muted" data-i18n="unitsLead">Hover the map, click a villa to open its card.</p>
+        <div class="chips" id="unitFilters">
+          <button class="chip on" data-f="all" data-i18n="fAll">All</button>
+          <button class="chip" data-f="available"><i class="dot available"></i><span data-i18n="fAvail">Available</span></button>
+          <button class="chip" data-f="reserved"><i class="dot reserved"></i><span data-i18n="fRes">Reserved</span></button>
+          <button class="chip" data-f="sold"><i class="dot sold"></i><span data-i18n="fSold">Sold</span></button>
+        </div>
+        <div class="counts" id="unitCounts"></div>
+        <p class="note" id="unitNote"></p>
+      </div>
+      <div id="unitCard" class="sheet card hidden"></div>
+      <div id="hoverTip" class="tip hidden"></div>
+    </section>
+
+    <!-- I · HERO VILLA (live 3D) -->
+    <section id="villa" class="sec" style="--h:260vh">
+      <div class="sticky">
+        <div class="sheet side">
+          <p class="kicker" data-i18n="villaEyebrow">Villa 150 B</p>
+          <h2 data-i18n-html="villaTitle">Your home,<br/><em>in every light.</em></h2>
+          <p class="muted" data-i18n="villaLead">Scroll to walk around. Switch the light to see it at golden hour or night.</p>
+          <div class="chips">
+            <button class="chip on" data-tod="day" data-i18n="day">Day</button>
+            <button class="chip" data-tod="dusk" data-i18n="dusk">Golden hour</button>
+            <button class="chip" data-tod="night" data-i18n="night">Night</button>
+          </div>
+          <button class="btn small ghost" id="villaFree" data-i18n="explore">Explore freely</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- II · THE DIVE: seven scales, x10 each -->
+    <section id="dive" class="sec" style="--h:840vh">
+      <div class="sticky">
+        <nav class="dv-list" id="dvList" aria-label="Scales"></nav>
+        <div class="dv-cap">
+          <p class="kicker" id="dvPow"></p>
+          <h2 id="dvName"></h2>
+          <p class="lead" id="dvLine"></p>
+          <a class="btn small ghost" id="dvGo" href="#units"></a>
+        </div>
+        <div class="dv-dial" aria-hidden="true">
+          <svg viewBox="-60 -60 120 120">
+            <circle r="52" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="272 55" transform="rotate(120)"/>
+            <g id="dvNeedle" style="transform:rotate(-150deg)"><line y2="-46" stroke="#d9b171" stroke-width="1.5"/><circle r="2.5" fill="#d9b171"/></g>
+          </svg>
+          <b id="dvDialTxt">10³</b><small data-i18n="diveUnit">metres · ×10 per step</small>
+        </div>
+        <p class="film-note" data-i18n="diveNote"></p>
+      </div>
+    </section>
+
+    <!-- II · ENGINEERING (live 3D) -->
+    <section id="engineering" class="sec" style="--h:320vh">
+      <div class="sticky">
+        <div class="sheet side">
+          <p class="kicker" data-i18n="engEyebrow">Engineered, not just drawn</p>
+          <h2 data-i18n-html="engTitle">One model.<br/><em>Every discipline.</em></h2>
+          <p class="muted" data-i18n="engLead">Scroll to take the villa apart. Toggle a discipline to isolate it.</p>
+          <div class="chips" id="discChips">
+            <button class="chip on" data-d="structure" data-i18n="dStr">Structure</button>
+            <button class="chip on" data-d="architecture" data-i18n="dArc">Architecture</button>
+            <button class="chip on" data-d="openings" data-i18n="dOpen">Doors & windows</button>
+            <button class="chip" data-d="mep" data-i18n="dMep">Mechanical (MEP)</button>
+            <button class="chip" data-d="infra" data-i18n="dInf">Infrastructure</button>
+          </div>
+          <p class="note" id="discNote"></p>
+          <details class="pro">
+            <summary data-i18n="proSum">For developers & investors</summary>
+            <p data-i18n="engPro"></p>
+          </details>
+        </div>
+        <div class="sheet terminal" id="mcp">
+          <div class="term-head"><span>FirstOption · Revit MCP</span><i></i></div>
+          <div class="term-cmds" id="mcpCmds"></div>
+          <pre class="term-body" id="mcpOut"></pre>
+          <div class="term-foot">
+            <div><small data-i18n="manual">Manual</small><b id="tManual">—</b></div>
+            <div><small data-i18n="withMcp">With FO MCP</small><b id="tMcp">—</b></div>
+            <div><small data-i18n="saved">Saved</small><b id="tSaved">—</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- III · 4D (live 3D) -->
+    <section id="d4" class="sec pin">
+      <div class="sheet side">
+        <p class="kicker" data-i18n="d4Eyebrow">4D · model + time</p>
+        <h2 data-i18n-html="d4Title">Watch the city<br/><em>rise.</em></h2>
+        <p class="muted" data-i18n="d4Lead">Every villa is linked to its place in the programme. Drag the timeline or press play.</p>
+        <div class="legend">
+          <span><i class="sw done"></i><span data-i18n="lgDone">Complete</span></span>
+          <span><i class="sw prog"></i><span data-i18n="lgProg">Under construction</span></span>
+          <span><i class="sw late"></i><span data-i18n="lgLate">Behind plan</span></span>
+        </div>
+        <div class="chips">
+          <button class="chip on" data-mode="planned" data-i18n="planned">Planned</button>
+          <button class="chip" data-mode="actual" data-i18n="actual">Actual (demo)</button>
+        </div>
+        <div class="villa4d">
+          <small data-i18n="villaSteps">Villa construction steps</small>
+          <b id="stepName">—</b>
+          <div class="steps" id="stepDots"></div>
+        </div>
+        <details class="pro">
+          <summary data-i18n="proSum">For developers & investors</summary>
+          <p data-i18n="d4Pro"></p>
+        </details>
+      </div>
+    </section>
+
+    <!-- IV · 5D (live 3D) -->
+    <section id="d5" class="sec pin">
+      <div class="sheet side">
+        <p class="kicker" data-i18n="d5Eyebrow">5D · model + time + cost</p>
+        <h2 data-i18n-html="d5Title">Every pound,<br/><em>on the timeline.</em></h2>
+        <div class="money"><small data-i18n="spent">Spent to date</small><b id="costNow">0</b><small id="costOf"></small></div>
+        <canvas id="scurve" width="640" height="260"></canvas>
+        <p class="muted small" data-i18n="finish">Finish level</p>
+        <div class="chips" id="finishChips">
+          <button class="chip on" data-k="1" data-i18n="fStd">Standard</button>
+          <button class="chip" data-k="1.25" data-i18n="fPrem">Premium</button>
+          <button class="chip" data-k="1.6" data-i18n="fLux">Luxury</button>
+        </div>
+        <p class="note" data-i18n="d5Note">Sample rates — replace with the project BOQ.</p>
+      </div>
+      <div id="batchCard" class="sheet card hidden"></div>
+    </section>
+
+    <!-- shared timeline for 4D + 5D -->
+    <div id="timeline" class="sheet hidden">
+      <button id="play" class="play" aria-label="Play">▶</button>
+      <div class="tl-main">
+        <div class="tl-top"><b id="tlDate">—</b><small id="tlInfo"></small></div>
+        <div id="gantt"></div>
+        <input id="tl" type="range" min="0" max="60" step="0.05" value="0" aria-label="Timeline" />
+      </div>
+    </div>
+
+    <!-- V · FILM: day to night -->
+    <section id="film2" class="sec film-sec" style="--h:300vh">
+      <div class="sticky">
+        <div class="cap" data-in="-1" data-out="0.4" data-i18n-html="capN1"></div>
+        <div class="cap" data-in="0.55" data-out="2" data-i18n-html="capN2"></div>
+        <p class="film-note" data-i18n="filmNote"></p>
+      </div>
+    </section>
+
+    <!-- V · FM (live 3D) -->
+    <section id="fm" class="sec pin">
+      <div class="sheet side">
+        <p class="kicker" data-i18n="fmEyebrow">Life after handover</p>
+        <h2 data-i18n-html="fmTitle">A compound that<br/><em>looks after itself.</em></h2>
+        <p class="muted" data-i18n="fmLead">Every lamp, pump and pool is a live asset. Click a pin.</p>
+        <div class="chips" id="fmChips">
+          <button class="chip on" data-a="all" data-i18n="aAll">All</button>
+          <button class="chip" data-a="lamp" data-i18n="aLamp">Lighting</button>
+          <button class="chip" data-a="pump" data-i18n="aPump">Pumps</button>
+          <button class="chip" data-a="pool" data-i18n="aPool">Pools</button>
+        </div>
+        <div class="kpis">
+          <div><small data-i18n="kEnergy">Energy now</small><b id="kEnergy">—</b><canvas class="spark" id="sEnergy" width="160" height="36"></canvas></div>
+          <div><small data-i18n="kWater">Water today</small><b id="kWater">—</b><canvas class="spark" id="sWater" width="160" height="36"></canvas></div>
+          <div><small data-i18n="kTickets">Open tickets</small><b id="kTickets">—</b></div>
+          <div><small data-i18n="kHealth">Asset health</small><b id="kHealth">—</b></div>
+        </div>
+        <p class="note" data-i18n="fmNote">Demo data — connect to the FM system for live values.</p>
+      </div>
+      <div id="assetCard" class="sheet card hidden"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="sec contact">
+      <div class="contact-box">
+        <p class="kicker" data-i18n="cKicker">The next step</p>
+        <h2 data-i18n-html="cTitle">Come and<br/><em>walk it.</em></h2>
+        <p class="muted" data-i18n="cLead">Tell us which villa you liked — we'll prepare the walkthrough.</p>
+        <form id="leadForm">
+          <input name="name" required data-i18n-ph="cName" placeholder="Your name" />
+          <input name="phone" required type="tel" data-i18n-ph="cPhone" placeholder="Phone / WhatsApp" />
+          <input name="unit" id="leadUnit" data-i18n-ph="cUnit" placeholder="Villa (optional)" />
+          <button class="btn" type="submit" data-i18n="cSend">Send on WhatsApp</button>
+        </form>
+      </div>
+      <footer>© MASAR 1 · BIM by FirstOption</footer>
+    </section>
+  </main>
+
+  <div id="modelWait" class="hidden"><i></i><span data-i18n="modelWait">Loading the 3D model…</span></div>
+  <button id="exitFree" class="btn hidden" data-i18n="exit">Back to scroll</button>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

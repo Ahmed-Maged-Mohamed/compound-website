@@ -1,0 +1,173 @@
+// All site copy, English + Arabic. Edit text here only.
+const cap = (k, h, p) => `<p class="kicker">${k}</p><h2>${h}</h2><p class="lead">${p}</p>`;
+
+export const STR = {
+  en: {
+    loading: 'Loading the film', modelWait: 'Loading the 3D model…',
+    ch1: 'Residences', ch2: 'Engineering', ch3: 'Time · 4D', ch4: 'Cost · 5D', ch5: 'Operations', cta: 'Book a visit',
+    sub1: 'Renders, architecture and your villa', sub2: 'Structure, architecture, MEP — and FO MCP', sub3: 'The model on the programme',
+    sub4: 'The model on the budget', sub5: 'Facility management for the compound',
+    slFilm: 'FILM', slLive: 'LIVE 3D', slStill: 'RENDER', slDive: 'DIVE',
+    diveScale: 'Scale', diveUnit: 'metres · ×10 per step',
+    diveNote: 'Scroll to fall. Keys 1–7 jump between scales. The interior, steel and sensor images are an artist’s impression.',
+    // [index label, headline, one line, button]
+    dive: [
+      ['The compound', 'One lagoon,<br/><em>396 villas.</em>', 'A kilometre across. 44 construction batches around one stretch of water.', 'Pick a villa'],
+      ['The street', 'A hundred metres<br/><em>of neighbours.</em>', 'Gardens back to back, pavements under 916 lamps.', 'Open the map'],
+      ['The villa', 'Ten metres:<br/><em>your home.</em>', 'Villa 150 B. Built in 15 modelled steps, from footings to roof tiles.', 'Walk around it'],
+      ['The living room', 'One metre:<br/><em>where you sit.</em>', 'Furnished, lit, lived in. And behind the plaster, a column.', 'See it in every light'],
+      ['The steel', 'Ten centimetres:<br/><em>what holds it up.</em>', 'Bars and stirrups, placed, scheduled and clash-checked through FO MCP.', 'Take the villa apart'],
+      ['The sensor', 'One centimetre:<br/><em>it keeps listening.</em>', 'After handover the building reports its own health.', 'Open operations'],
+      ['The data', 'One millimetre:<br/><em>one value in the model.</em>', 'Follow a single parameter back up and you get the whole city again.', 'Put it on the timeline'],
+    ],
+    diveIn: 'Dive in',
+    moKicker: 'One room, three stages', mo1: 'Drawing', mo2: 'Structure', mo3: 'Home',
+    moNote: 'Artist’s impression: the same living room as a drawing, as a concrete shell and finished. Images made with AI.',
+    mo: [
+      ['It starts<br/><em>as a line.</em>', 'Every wall, column and opening is drawn in the model first. Keep scrolling.'],
+      ['Then it becomes<br/><em>concrete.</em>', 'Columns, beams and slabs, built exactly where the model says.'],
+      ['Then it becomes<br/><em>yours.</em>', 'Plaster, stone, light and furniture. The same room, finished.'],
+    ],
+    heroKicker: 'MASAR 1 · A new city',
+    heroTitle: 'Arrive<br/><em>before it’s built.</em>',
+    heroLead: 'From orbit to your front gate. Click the window, or scroll, to dive in.',
+    statVillas: 'villas', statLamps: 'street lamps', statPhases: 'construction batches', scroll: 'Scroll',
+    cap2: cap('The masterplan', 'A city drawn<br/><em>around water.</em>', 'Villas, parks and a central lagoon, with cafés and shops along the promenade.'),
+    cap3: cap('The streets', 'Streets with<br/><em>life in them.</em>', 'Shaded pavements, slow traffic and 916 street lamps. Made for walking, not for cutting through.'),
+    cap4: cap('Your gate', 'This is where<br/><em>you come home.</em>', 'Villa 150 B, on its own plot with a garden and parking.'),
+    cap5: cap('The garden side', 'A garden behind<br/><em>every door.</em>', 'Keep scrolling: the picture you are looking at is a real model underneath.'),
+    filmNote: 'Film: AI video generated from renders of the BIM model. People, cars and shops are an artist’s impression.',
+    xrKicker: 'The model beneath the image', xrTitle: 'Every image<br/><em>is the model.</em>',
+    xrLead: 'Move over the picture to look through the render into the BIM model. Click to hold it open.',
+    xrBim: 'BIM model',
+    unitsEyebrow: 'Availability', unitsTitle: 'Choose<br/><em>your villa.</em>', unitsLead: 'Hover the map, click a villa to open its card.',
+    fAll: 'All', fAvail: 'Available', fRes: 'Reserved', fSold: 'Sold',
+    available: 'Available', reserved: 'Reserved', sold: 'Sold',
+    villaEyebrow: 'Villa 150 B', villaTitle: 'Your home,<br/><em>in every light.</em>', villaLead: 'Scroll to walk around. Switch the light to see it at golden hour or night.',
+    day: 'Day', dusk: 'Golden hour', night: 'Night', explore: 'Explore freely', exit: 'Back to scroll',
+    engEyebrow: 'Engineered, not just drawn', engTitle: 'One model.<br/><em>Every discipline.</em>', engLead: 'Scroll to take the villa apart. Toggle a discipline to isolate it.',
+    dStr: 'Structure', dArc: 'Architecture', dOpen: 'Doors & windows', dMep: 'Mechanical (MEP)', dInf: 'Infrastructure',
+    mepNote: 'The MEP model is not in this package yet — it will appear here once linked.',
+    infNote: 'Roads, water and the 916 street lamps are part of the city model (see the 4D chapter).',
+    proSum: 'For developers & investors',
+    engPro: 'The same Revit model drives drawings, quantities and the construction schedule. FirstOption MCP lets Claude run Revit directly: sheets, rebar, tags, QA — in minutes.',
+    manual: 'Manual', withMcp: 'With FO MCP', saved: 'Saved',
+    d4Eyebrow: '4D · model + time', d4Title: 'Watch the city<br/><em>rise.</em>', d4Lead: 'Every villa is linked to its place in the programme. Drag the timeline or press play.',
+    lgDone: 'Complete', lgProg: 'Under construction', lgLate: 'Behind plan', planned: 'Planned', actual: 'Actual (demo)',
+    d4Pro: '44 batches + infrastructure linked to programme activities. Phases shown are the proposed sequence, not the contractor programme.',
+    villaSteps: 'Villa construction steps',
+    d5Eyebrow: '5D · model + time + cost', d5Title: 'Every pound,<br/><em>on the timeline.</em>', spent: 'Spent to date', of: 'of', finish: 'Finish level',
+    fStd: 'Standard', fPrem: 'Premium', fLux: 'Luxury', d5Note: 'Sample rates — replace with the project BOQ.',
+    capN1: cap('After handover', 'When the sun goes down,<br/><em>the city keeps working.</em>', 'Scroll through the evening.'),
+    capN2: cap('Operations', '916 lamps.<br/><em>Each one reports in.</em>', 'Next: the same city as a live facility-management model.'),
+    fmEyebrow: 'Life after handover', fmTitle: 'A compound that<br/><em>looks after itself.</em>', fmLead: 'Every lamp, pump and pool is a live asset. Click a pin.',
+    aAll: 'All', aLamp: 'Lighting', aPump: 'Pumps', aPool: 'Pools',
+    kEnergy: 'Energy now', kWater: 'Water today', kTickets: 'Open tickets', kHealth: 'Asset health',
+    fmNote: 'Demo data — connect to the FM system for live values.',
+    cKicker: 'The next step', cTitle: 'Come and<br/><em>walk it.</em>', cLead: 'Tell us which villa you liked — we\'ll prepare the walkthrough.',
+    cMsg: 'Visit MASAR 1',
+    cName: 'Your name', cPhone: 'Phone / WhatsApp', cUnit: 'Villa (optional)', cSend: 'Send on WhatsApp',
+    // dynamic
+    villa: 'Villa', type: 'Type', plot: 'Plot', area: 'Built-up area', floors: 'Floors', batch: 'Batch', handover: 'Handover', price: 'Price',
+    book: 'Book this villa', see3d: 'See it in 3D', month: 'Month', units: 'villas',
+    sampleData: 'Prices and status are sample data.',
+    cost: 'Cost', start: 'Start', end: 'End', progress: 'Progress',
+    asset: 'Asset', health: 'Health', installed: 'Installed', warranty: 'Warranty to', lastSvc: 'Last service', nextSvc: 'Next service', report: 'Report a fault',
+    flow: ['Reported', 'Assigned', 'On site', 'Resolved'], lamp: 'Street lamp', pump: 'Lagoon pump', pool: 'Pool system',
+    ok: 'OK', warn: 'Attention', fault: 'Fault',
+    xr1: 'Street view', xr2: 'Garden, from above', xr3: 'The lagoon',
+  },
+  ar: {
+    loading: 'جاري تحميل الفيلم', modelWait: 'جاري تحميل النموذج ثلاثي الأبعاد…',
+    ch1: 'الوحدات', ch2: 'الهندسة', ch3: 'الزمن · 4D', ch4: 'التكلفة · 5D', ch5: 'التشغيل', cta: 'احجز زيارة',
+    sub1: 'الريندر والمعمار وفيلتك', sub2: 'إنشائي، معماري، ميكانيكا — و FO MCP', sub3: 'النموذج على البرنامج الزمني',
+    sub4: 'النموذج على الميزانية', sub5: 'إدارة مرافق الكمبوند',
+    slFilm: 'فيلم', slLive: 'ثلاثي الأبعاد حي', slStill: 'ريندر', slDive: 'الغوص',
+    diveScale: 'المقياس', diveUnit: 'متر · ×١٠ في كل خطوة',
+    diveNote: 'مرّر لتهبط. المفاتيح ١–٧ تنقلك بين المقاييس. صور الداخل والحديد والحساس تصوّر فني.',
+    dive: [
+      ['الكمبوند', 'بحيرة واحدة،<br/><em>٣٩٦ فيلا.</em>', 'كيلومتر عرضاً. ٤٤ دفعة تنفيذ حول مسطح مائي واحد.', 'اختر فيلا'],
+      ['الشارع', 'مئة متر<br/><em>من الجيران.</em>', 'حدائق متلاصقة وأرصفة تحت ٩١٦ عمود إنارة.', 'افتح الخريطة'],
+      ['الفيلا', 'عشرة أمتار:<br/><em>بيتك.</em>', 'فيلا ١٥٠ ب. تُبنى في ١٥ مرحلة مُنمذجة، من القواعد إلى القرميد.', 'تجوّل حولها'],
+      ['غرفة المعيشة', 'متر واحد:<br/><em>حيث تجلس.</em>', 'مفروشة ومضاءة ومسكونة. وخلف البياض عمود خرساني.', 'شاهدها في كل ضوء'],
+      ['الحديد', 'عشرة سنتيمترات:<br/><em>ما يحمل البيت.</em>', 'أسياخ وكانات، توضع وتُحصر ويُفحص تعارضها عبر FO MCP.', 'فكّك الفيلا'],
+      ['الحساس', 'سنتيمتر واحد:<br/><em>يواصل الإصغاء.</em>', 'بعد التسليم يبلّغ المبنى عن حالته بنفسه.', 'افتح التشغيل'],
+      ['البيانات', 'مليمتر واحد:<br/><em>قيمة واحدة في النموذج.</em>', 'تتبّع قيمة واحدة صعوداً فتعود إليك المدينة كلها.', 'ضعها على الخط الزمني'],
+    ],
+    diveIn: 'اهبط الآن',
+    moKicker: 'غرفة واحدة، ثلاث مراحل', mo1: 'الرسم', mo2: 'الهيكل', mo3: 'البيت',
+    moNote: 'تصوّر فني: نفس غرفة المعيشة كرسم، ثم هيكل خرساني، ثم مكتملة. الصور بالذكاء الاصطناعي.',
+    mo: [
+      ['تبدأ<br/><em>بخط.</em>', 'كل حائط وعمود وفتحة يُرسم في النموذج أولاً. واصل التمرير.'],
+      ['ثم تصير<br/><em>خرسانة.</em>', 'أعمدة وكمرات وبلاطات، تُنفّذ حيث يحدد النموذج تماماً.'],
+      ['ثم تصير<br/><em>بيتك.</em>', 'بياض وحجر وضوء وأثاث. نفس الغرفة، مكتملة.'],
+    ],
+    heroKicker: 'مسار ١ · مدينة جديدة',
+    heroTitle: 'اِوصل<br/><em>قبل أن تُبنى.</em>',
+    heroLead: 'من المدار إلى بوابة بيتك. اضغط على النافذة أو مرّر لتهبط.',
+    statVillas: 'فيلا', statLamps: 'عمود إنارة', statPhases: 'دفعة تنفيذ', scroll: 'مرّر',
+    cap2: cap('المخطط العام', 'مدينة مرسومة<br/><em>حول الماء.</em>', 'فيلات وحدائق وبحيرة مركزية، ومقاهٍ ومحلات على الممشى.'),
+    cap3: cap('الشوارع', 'شوارع<br/><em>فيها حياة.</em>', 'أرصفة مظللة، حركة سيارات هادئة، و٩١٦ عمود إنارة. مصممة للمشي لا للعبور.'),
+    cap4: cap('بوابتك', 'هنا<br/><em>تعود إلى بيتك.</em>', 'فيلا ١٥٠ ب، على قطعتها الخاصة مع حديقة وموقف سيارات.'),
+    cap5: cap('جهة الحديقة', 'حديقة خلف<br/><em>كل باب.</em>', 'واصل التمرير: الصورة التي تراها تحتها نموذج حقيقي.'),
+    filmNote: 'الفيلم: فيديو بالذكاء الاصطناعي مولّد من ريندرات نموذج BIM. الأشخاص والسيارات والمحلات تصوّر فني.',
+    xrKicker: 'النموذج تحت الصورة', xrTitle: 'كل صورة<br/><em>هي النموذج.</em>',
+    xrLead: 'حرّك المؤشر على الصورة لترى نموذج BIM من خلال الريندر. اضغط لتثبيت العرض.',
+    xrBim: 'نموذج BIM',
+    unitsEyebrow: 'الإتاحة', unitsTitle: 'اختر<br/><em>فيلتك.</em>', unitsLead: 'مرّر المؤشر على الخريطة واضغط على فيلا لعرض بطاقتها.',
+    fAll: 'الكل', fAvail: 'متاحة', fRes: 'محجوزة', fSold: 'مباعة',
+    available: 'متاحة', reserved: 'محجوزة', sold: 'مباعة',
+    villaEyebrow: 'فيلا ١٥٠ ب', villaTitle: 'بيتك<br/><em>في كل ضوء.</em>', villaLead: 'مرّر لتدور حول الفيلا. غيّر الإضاءة لتراها وقت الغروب أو ليلاً.',
+    day: 'نهار', dusk: 'الغروب', night: 'ليل', explore: 'استكشف بحرية', exit: 'العودة للتمرير',
+    engEyebrow: 'هندسة حقيقية، لا رسومات فقط', engTitle: 'نموذج واحد.<br/><em>كل التخصصات.</em>', engLead: 'مرّر لتفكيك الفيلا. اختر تخصصاً لعزله.',
+    dStr: 'إنشائي', dArc: 'معماري', dOpen: 'أبواب وشبابيك', dMep: 'ميكانيكا (MEP)', dInf: 'بنية تحتية',
+    mepNote: 'نموذج الـ MEP غير موجود في هذه الحزمة بعد — سيظهر هنا عند ربطه.',
+    infNote: 'الطرق والمياه و٩١٦ عمود إنارة جزء من نموذج المدينة (في فصل 4D).',
+    proSum: 'للمطورين والمستثمرين',
+    engPro: 'نفس نموذج Revit يُخرج اللوحات والكميات وجدول التنفيذ. FirstOption MCP يجعل Claude يشغّل Revit مباشرة: لوحات، تسليح، تاجات، مراجعة جودة — في دقائق.',
+    manual: 'يدوياً', withMcp: 'مع FO MCP', saved: 'الوفر',
+    d4Eyebrow: '4D · النموذج + الزمن', d4Title: 'شاهد المدينة<br/><em>ترتفع.</em>', d4Lead: 'كل فيلا مرتبطة بمكانها في البرنامج الزمني. اسحب الشريط أو اضغط تشغيل.',
+    lgDone: 'مكتمل', lgProg: 'قيد التنفيذ', lgLate: 'متأخر', planned: 'المخطط', actual: 'الفعلي (تجريبي)',
+    d4Pro: '٤٤ دفعة + البنية التحتية مرتبطة بأنشطة البرنامج. المراحل المعروضة تسلسل مقترح وليست برنامج المقاول.',
+    villaSteps: 'مراحل تنفيذ الفيلا',
+    d5Eyebrow: '5D · النموذج + الزمن + التكلفة', d5Title: 'كل جنيه<br/><em>على الخط الزمني.</em>', spent: 'المنصرف حتى الآن', of: 'من', finish: 'مستوى التشطيب',
+    fStd: 'عادي', fPrem: 'مميز', fLux: 'فاخر', d5Note: 'أسعار تجريبية — تُستبدل بمقايسة المشروع.',
+    capN1: cap('بعد التسليم', 'حين تغيب الشمس،<br/><em>تواصل المدينة عملها.</em>', 'مرّر لتعيش المساء.'),
+    capN2: cap('التشغيل', '٩١٦ عمود إنارة.<br/><em>كل واحد يرسل حالته.</em>', 'التالي: نفس المدينة كنموذج حي لإدارة المرافق.'),
+    fmEyebrow: 'الحياة بعد التسليم', fmTitle: 'كمبوند<br/><em>يعتني بنفسه.</em>', fmLead: 'كل عمود إنارة ومضخة وحمام سباحة أصل مُتابَع لحظياً. اضغط على أي علامة.',
+    aAll: 'الكل', aLamp: 'الإنارة', aPump: 'المضخات', aPool: 'حمامات السباحة',
+    kEnergy: 'الطاقة الآن', kWater: 'مياه اليوم', kTickets: 'بلاغات مفتوحة', kHealth: 'حالة الأصول',
+    fmNote: 'بيانات تجريبية — تُربط بنظام إدارة المرافق للقيم الحية.',
+    cKicker: 'الخطوة التالية', cTitle: 'تعالَ<br/><em>وامشِ فيها.</em>', cLead: 'قل لنا أي فيلا أعجبتك — وسنجهز لك الجولة.',
+    cMsg: 'زيارة مسار ١',
+    cName: 'الاسم', cPhone: 'الهاتف / واتساب', cUnit: 'الفيلا (اختياري)', cSend: 'أرسل على واتساب',
+    villa: 'فيلا', type: 'النوع', plot: 'القطعة', area: 'المساحة المبنية', floors: 'الأدوار', batch: 'الدفعة', handover: 'الاستلام', price: 'السعر',
+    book: 'احجز هذه الفيلا', see3d: 'شاهدها ثلاثية الأبعاد', month: 'شهر', units: 'فيلا',
+    sampleData: 'الأسعار والحالة بيانات تجريبية.',
+    cost: 'التكلفة', start: 'البداية', end: 'النهاية', progress: 'نسبة الإنجاز',
+    asset: 'الأصل', health: 'الحالة', installed: 'التركيب', warranty: 'الضمان حتى', lastSvc: 'آخر صيانة', nextSvc: 'الصيانة القادمة', report: 'أبلغ عن عطل',
+    flow: ['تم البلاغ', 'تم التكليف', 'في الموقع', 'تم الإصلاح'], lamp: 'عمود إنارة', pump: 'مضخة البحيرة', pool: 'نظام حمام السباحة',
+    ok: 'سليم', warn: 'يحتاج متابعة', fault: 'عطل',
+    xr1: 'من الشارع', xr2: 'الحديقة من أعلى', xr3: 'البحيرة',
+  },
+};
+
+let lang = 'en';
+try { lang = localStorage.getItem('masar-lang') || 'en'; } catch (e) { /* storage blocked */ }
+const listeners = [];
+export const t = (k) => STR[lang][k] ?? STR.en[k] ?? k;
+export const getLang = () => lang;
+export const onLang = (fn) => listeners.push(fn);
+export const fmtNum = (n, d = 0) => new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-US', { maximumFractionDigits: d }).format(n);
+
+export function applyLang(l = lang) {
+  lang = l;
+  try { localStorage.setItem('masar-lang', l); } catch (e) { /* ignore */ }
+  const html = document.documentElement;
+  html.lang = l; html.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+  document.getElementById('langBtn').textContent = l === 'ar' ? 'English' : 'العربية';
+  listeners.forEach((fn) => fn(l));
+}

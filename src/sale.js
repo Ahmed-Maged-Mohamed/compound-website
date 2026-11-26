@@ -7,7 +7,15 @@ import { BATCHES, fmtMonth } from './data/project.js';
 
 const STATUS_COL = { available: new THREE.Color('#5fd08a'), reserved: new THREE.Color('#f0b44c'), sold: new THREE.Color('#e8615a') };
 export const sale = { units: [] };
-const PLATE = 0.46; // how strongly the status colour tints each roof
+const PLATE = 0.46;
+// Front view per villa type. Villa 150 B is rendered from its BIM model; the others have no model yet,
+// so theirs are artist's impressions and the caption says so. Drop a type from IMPRESSION when its real render lands.
+const FRONT = {
+  'Villa 150 B': '/villa/front-150b.jpg', 'Villa 200': '/villa/front-200.jpg', 'Villa 150 A': '/villa/front-150a.jpg',
+  'Villa 250': '/villa/front-250.jpg', 'Villa 150': '/villa/front-150.jpg',
+};
+const IMPRESSION = new Set(['Villa 200', 'Villa 150 A', 'Villa 250', 'Villa 150']);
+// how strongly the status colour tints each roof
 
 // ---------- unit picker ----------
 let plates, hoverBox, pickMesh, units = [], filter = 'all', pickerOn = false, selected = null;
@@ -94,7 +102,10 @@ export function openCard(u, fly) {
   selected = u; placeBox(u);
   const ho = handover(u);
   const L = getLang();
+  const front = FRONT[u.type];
   card.innerHTML = `<button class="close" aria-label="close">×</button>
+    ${front ? `<figure class="front"><img src="${front}" alt="${t('frontAlt')} ${u.type}" decoding="async" /><figcaption>${t(IMPRESSION.has(u.type) ? 'frontImpression' : 'frontView')} · ${u.type}</figcaption></figure>`
+      : `<p class="front none">${t('frontSoon')}</p>`}
     <p class="eyebrow">${t('villa')} · ${u.compound || ''}</p><h3>${u.mark}</h3>
     <span class="status"><i class="dot ${u.status}"></i>${t(u.status)}</span>
     <dl style="margin-top:1rem">

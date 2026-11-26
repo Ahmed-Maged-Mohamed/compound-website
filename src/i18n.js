@@ -3,6 +3,7 @@ const cap = (k, h, p) => `<p class="kicker">${k}</p><h2>${h}</h2><p class="lead"
 
 export const STR = {
   en: {
+    frontView: 'Front view', frontAlt: 'Front view of', frontImpression: 'Artist’s impression', frontSoon: 'Front view for this villa type is being prepared.',
     nav_gallery: 'Gallery', gKicker: 'Gallery', gTitle: 'Look<br/><em>around.</em>',
     gNote: 'Artist’s impressions made with AI. The views from the air are impressions of the compound, not a survey of the final layout.',
     g1: 'The compound from the air', g2: 'Villa 150 B at golden hour', g3: 'Villas by the lagoon', g4: 'The living room', g5: 'The garden side at night', g6: 'The central lagoon', g7: 'Villa 150 B as a studio model',
@@ -48,11 +49,11 @@ export const STR = {
     unitsEyebrow: 'Availability', unitsTitle: 'Choose<br/><em>your villa.</em>', unitsLead: 'Every roof is a real villa from the model. Hover the map, then click a villa to open its card.',
     fAll: 'All', fAvail: 'Available', fRes: 'Reserved', fSold: 'Sold',
     available: 'Available', reserved: 'Reserved', sold: 'Sold',
-    villaEyebrow: 'Villa 150 B', villaTitle: 'Your home,<br/><em>in every light.</em>', villaLead: 'Scroll from the street to the garden. Switch the light to see it by day, at golden hour or at night.',
+    villaEyebrow: 'Villa 150 B', villaTitle: 'Your home,<br/><em>in every light.</em>', villaLead: 'Scroll through the day: morning, golden hour and night, from the street and then from the garden.',
     vView1: 'From the street', vView2: 'The garden side',
     renderNote: 'Renders made with AI from views of the BIM model. Planting, furniture and finishes are an artist’s impression.',
     day: 'Day', dusk: 'Golden hour', night: 'Night', explore: 'Explore freely', exit: 'Back to scroll',
-    engEyebrow: 'Engineered, not just drawn', engTitle: 'One model.<br/><em>Every discipline.</em>', engLead: 'Scroll to take the villa apart. Pick a discipline to see it on its own.',
+    engEyebrow: 'Engineered, not just drawn', engTitle: 'One model.<br/><em>Every discipline.</em>', engLead: 'Scroll to take the villa apart, then through each discipline in turn.',
     dAll: 'Whole villa', dStr: 'Structure', dArc: 'Architecture', dOpen: 'Doors & windows', dMep: 'Mechanical (MEP)', dInf: 'Infrastructure',
     strNote: 'Footings, columns, beams and slabs: the reinforced concrete frame, modelled bar by bar.',
     mepNote: 'Air conditioning, water, drainage and power, coordinated with the structure before anything is built.',
@@ -88,6 +89,7 @@ export const STR = {
     xr1: 'Street view', xr2: 'Garden, from above', xr3: 'The lagoon',
   },
   ar: {
+    frontView: 'الواجهة الأمامية', frontAlt: 'الواجهة الأمامية لـ', frontImpression: 'تصوّر فني للواجهة', frontSoon: 'جارٍ تجهيز الواجهة الأمامية لهذا النوع.',
     nav_gallery: 'المعرض', gKicker: 'المعرض', gTitle: 'تجوّل<br/><em>بعينيك.</em>',
     gNote: 'تصوّرات فنية بالذكاء الاصطناعي. المناظر الجوية تصوّر للمجمّع وليست رفعاً مساحياً للمخطط النهائي.',
     g1: 'المجمّع من الجو', g2: 'فيلا ١٥٠ ب وقت الغروب', g3: 'فيلات على البحيرة', g4: 'غرفة المعيشة', g5: 'جهة الحديقة ليلاً', g6: 'البحيرة المركزية', g7: 'فيلا ١٥٠ ب كمجسّم',
@@ -132,11 +134,11 @@ export const STR = {
     unitsEyebrow: 'الإتاحة', unitsTitle: 'اختر<br/><em>فيلتك.</em>', unitsLead: 'كل سقف فيلا حقيقية من النموذج. مرّر المؤشر على الخريطة ثم اضغط على فيلا لفتح بطاقتها.',
     fAll: 'الكل', fAvail: 'متاحة', fRes: 'محجوزة', fSold: 'مباعة',
     available: 'متاحة', reserved: 'محجوزة', sold: 'مباعة',
-    villaEyebrow: 'فيلا ١٥٠ ب', villaTitle: 'بيتك<br/><em>في كل ضوء.</em>', villaLead: 'مرّر من الشارع إلى الحديقة. غيّر الإضاءة لتراها نهاراً أو وقت الغروب أو ليلاً.',
+    villaEyebrow: 'فيلا ١٥٠ ب', villaTitle: 'بيتك<br/><em>في كل ضوء.</em>', villaLead: 'مرّر لتعيش اليوم: نهاراً ثم وقت الغروب ثم ليلاً، من الشارع ثم من جهة الحديقة.',
     vView1: 'من الشارع', vView2: 'جهة الحديقة',
     renderNote: 'ريندرات بالذكاء الاصطناعي من مناظر نموذج BIM. الزراعة والأثاث والتشطيبات تصوّر فني.',
     day: 'نهار', dusk: 'الغروب', night: 'ليل', explore: 'استكشف بحرية', exit: 'العودة للتمرير',
-    engEyebrow: 'هندسة حقيقية، لا رسومات فقط', engTitle: 'نموذج واحد.<br/><em>كل التخصصات.</em>', engLead: 'مرّر لتفكيك الفيلا. اختر تخصصاً لتراه وحده.',
+    engEyebrow: 'هندسة حقيقية، لا رسومات فقط', engTitle: 'نموذج واحد.<br/><em>كل التخصصات.</em>', engLead: 'مرّر لتفكيك الفيلا، ثم لترى كل تخصص على حدة.',
     dAll: 'الفيلا كاملة', dStr: 'إنشائي', dArc: 'معماري', dOpen: 'أبواب وشبابيك', dMep: 'كهروميكانيكا (MEP)', dInf: 'بنية تحتية',
     strNote: 'قواعد وأعمدة وكمرات وبلاطات: الهيكل الخرساني المسلح، منمذج سيخاً سيخاً.',
     mepNote: 'تكييف ومياه وصرف وكهرباء، منسّقة مع الإنشائي قبل بدء التنفيذ.',

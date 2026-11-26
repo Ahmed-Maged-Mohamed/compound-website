@@ -112,13 +112,52 @@ function ipcDraw() {
   }).join('');
 }
 
+// ---------- drawing sheets (consultant view) ----------
+// public/data/sheets.json lists the sheets exported from Revit; pictures and PDFs are in public/work/sheets/.
+let SH = null, shLoading = null, shAt = 0, shScroll = -1;
+const shLoad = () => shLoading ??= fetch('/data/sheets.json').then((r) => (r.ok ? r.json() : null)).then((d) => { SH = d && d.sheets?.length ? d : null; }).catch(() => { SH = null; });
+function shShow(k) {
+  if (!SH) return;
+  shAt = k; const s = SH.sheets[k], im = $('shImg');
+  if (!im.src.endsWith(`/work/sheets/${s.no}.webp`)) { im.style.opacity = 0; im.onload = () => { im.style.opacity = 1; }; im.src = `/work/sheets/${s.no}.webp`; }
+  im.alt = `${s.no} ${s.name}`;
+  $('shCap').textContent = [s.no, s.element, s.scale, s.bars ? `${n(s.bars)} ${t('shBars')}` : '', s.kg ? `${n(s.kg)} ${t('u_kg')}` : ''].filter(Boolean).join(' · ');
+  $('shPdf').href = `/work/sheets/${s.no}.pdf`;
+  document.querySelectorAll('#shList button').forEach((b, i) => b.classList.toggle('on', i === k));
+}
+function shDraw() {
+  if (!SH) return;
+  $('shList').innerHTML = SH.sheets.map((s, i) => `<li><button type="button" data-i="${i}"><i>${s.no}</i><b>${s.element}</b></button></li>`).join('');
+  $('shList').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => shShow(+b.dataset.i)));
+  $('shN').textContent = n(SH.sheets.length); $('shMin').textContent = SH.minutes ? `${n(SH.minutes, 1)} ${t('shMinU')}` : '—';
+  shShow(shAt);
+}
+function shZoom(open) {
+  const z = $('shZoom'); if (open && !SH) return;
+  z.classList.toggle('open', open); z.classList.remove('big'); z.setAttribute('aria-hidden', String(!open));
+  if (open) z.querySelector('img').src = `/work/sheets/${SH.sheets[shAt].no}_full.webp`;
+}
+function shInit() {
+  $('shOpen').addEventListener('click', () => shZoom(true));
+  $('shZoomClose').addEventListener('click', () => shZoom(false));
+  $('shZoom').querySelector('img').addEventListener('click', () => $('shZoom').classList.toggle('big'));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('shZoom').classList.contains('open')) shZoom(false); });
+}
+export const shEnter = () => shLoad().then(shDraw);
+export const shLeave = () => shZoom(false);
+export function shProgress(p) {
+  if (!SH) return;
+  const k = Math.min(SH.sheets.length - 1, Math.floor(Math.min(0.999, p / 0.92) * SH.sheets.length));
+  if (k !== shScroll) { shScroll = k; shShow(k); } // the scroll moves through the set; a click on the list wins until the next step
+}
+
 // ---------- section hooks ----------
 export function worksInit() {
   document.querySelectorAll('#qsScale .chip').forEach((b) => b.addEventListener('click', () => { qsScale = b.dataset.k; qsDraw(); }));
   $('qsTabs').innerHTML = Object.keys(SEC).map((s) => `<button type="button" class="chip" data-s="${s}" data-i18n="${SEC[s]}">${t(SEC[s])}</button>`).join('');
   document.querySelectorAll('#qsTabs .chip').forEach((b) => b.addEventListener('click', () => { qsSection = b.dataset.s; qsDraw(); }));
-  fmInit();
-  onLang(() => { qsDraw(); clDraw(); ipcDraw(); if ($('fmList').innerHTML) fmDraw(false); });
+  fmInit(); shInit();
+  onLang(() => { qsDraw(); clDraw(); ipcDraw(); shDraw(); if ($('fmList').innerHTML) fmDraw(false); });
 }
 export const qsEnter = () => { stills('qsStills', [0, 1, 2].map((i) => `/work/qs/s${i}.webp`)); return load().then(qsDraw); };
 export const clEnter = () => { stills('clStills', ['v0_all', 'v1_beam', 'v3_slab'].map((f) => `/work/clash/${f}.webp`)); return load().then(clDraw); };

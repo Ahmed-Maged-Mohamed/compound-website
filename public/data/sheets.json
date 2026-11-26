@@ -1,0 +1,100 @@
+{
+ "model": "MASAR1_Villa150B_SHEETS.rvt (working copy of MASAR1_Villa150B_FILM.rvt, Revit 2026)",
+ "date": "2026-11-26",
+ "minutes": 1.2,
+ "sheet_size": "A1",
+ "command": "rebar_sheets_basic (adapted copy run through revit_execute_csharp with a host-mark filter: F1, C1, C2, C9, C4, C25) + sheet_layout_tree + sheet_border_overlap_fill_check",
+ "sheets": [
+  {
+   "no": "S-201",
+   "name": "F1 - RFT",
+   "element": "Footing F1",
+   "typical_of": "F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12",
+   "views": [
+    "3D",
+    "PLAN",
+    "SEC A-A",
+    "SEC B-B",
+    "BBS"
+   ],
+   "scale": "1:10",
+   "bars": 44,
+   "kg": 118.4
+  },
+  {
+   "no": "S-202",
+   "name": "C1 - RFT",
+   "element": "Neck column C1 (on footing F1)",
+   "typical_of": "C1",
+   "views": [
+    "3D",
+    "ELEV",
+    "SEC 1-1",
+    "BBS"
+   ],
+   "scale": "1:4",
+   "bars": 46,
+   "kg": 43.8
+  },
+  {
+   "no": "S-203",
+   "name": "C2 - RFT",
+   "element": "Ground-floor column C2",
+   "typical_of": "C2, C3",
+   "views": [
+    "3D",
+    "ELEV",
+    "SEC 1-1",
+    "BBS"
+   ],
+   "scale": "1:8",
+   "bars": 68,
+   "kg": 89.8
+  },
+  {
+   "no": "S-204",
+   "name": "C9 - RFT",
+   "element": "First-floor column C9",
+   "typical_of": "C8, C9",
+   "views": [
+    "3D",
+    "ELEV",
+    "SEC 1-1",
+    "BBS"
+   ],
+   "scale": "1:8",
+   "bars": 94,
+   "kg": 98.6
+  },
+  {
+   "no": "S-205",
+   "name": "C4 - RFT",
+   "element": "Ground-floor column C4",
+   "typical_of": "C4",
+   "views": [
+    "3D",
+    "ELEV",
+    "SEC 1-1",
+    "BBS"
+   ],
+   "scale": "1:8",
+   "bars": 99,
+   "kg": 102.3
+  },
+  {
+   "no": "S-206",
+   "name": "C25 - RFT",
+   "element": "Ground-floor portico column C25 (300 x 300)",
+   "typical_of": "C25, C26",
+   "views": [
+    "3D",
+    "ELEV",
+    "SEC 1-1",
+    "BBS"
+   ],
+   "scale": "1:8",
+   "bars": 36,
+   "kg": 62.3
+  }
+ ]
+}

@@ -55,7 +55,7 @@
   <!-- top bar -->
   <header id="top">
     <a class="brand" href="#film1">MASAR<sup>1</sup></a>
-    <button class="top-ch" id="roleBtn" type="button" data-auto-safe data-i18n-title="pathsChange"><span id="chNum">I</span><b id="chName"></b><i class="caret" aria-hidden="true"></i></button>
+    <button class="top-ch" id="roleBtn" type="button" data-auto-safe data-i18n-title="menu"><span id="chNum">I</span><b id="chName"></b><i class="caret" aria-hidden="true"></i></button>
     <div class="top-actions">
       <button id="langBtn" class="link" aria-label="Language">العربية</button>
       <a href="#contact" class="btn small" data-i18n="cta">Book a visit</a>
@@ -79,17 +79,6 @@
     </div>
   </div>
 
-  <!-- who are you? one path per role -->
-  <div id="paths" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pathsTitle" data-auto-safe>
-    <div class="pt-head">
-      <p class="kicker" data-i18n="pathsKicker">MASAR 1 · Choose your path</p>
-      <h2 id="pathsTitle" data-i18n-html="pathsTitle">Who are<br/><em>you?</em></h2>
-      <p class="muted" data-i18n="pathsLead"></p>
-    </div>
-    <ol class="pt-grid" id="pathsGrid"></ol>
-    <div class="pt-foot"><button type="button" class="link pt-all" id="pathsAll" data-role="all"></button><button type="button" class="link" id="pathsClose" data-i18n="close">Close</button></div>
-  </div>
-
   <!-- chapter index -->
   <nav id="index" aria-label="Sections"></nav>
   <i id="prog" aria-hidden="true"></i>
@@ -99,7 +88,6 @@
   <div id="menu" aria-hidden="true" role="dialog" aria-modal="true">
     <ol id="menuList"></ol>
     <div class="mn-foot">
-      <button id="menuPaths" class="link" type="button" data-i18n="pathsChange">Change path</button>
       <button id="menuLang" class="link" type="button">العربية</button>
       <a href="#contact" class="btn small" data-i18n="cta">Book a visit</a>
     </div>
@@ -223,6 +211,25 @@
           </div>
         </div>
         <p class="film-note" data-i18n="renderNote"></p>
+      </div>
+    </section>
+
+    <!-- II · SHEETS (real drawing sheets exported from the Revit model; consultant view) -->
+    <section id="sheets" class="sec work" style="--h:340vh">
+      <div class="sticky">
+        <figure class="sh-stage" id="shStage"><button type="button" id="shOpen" aria-label="Open the sheet"><img id="shImg" alt="" decoding="async" /></button><figcaption id="shCap"></figcaption></figure>
+        <div class="sheet side">
+          <p class="kicker" data-i18n="shEyebrow">Drawing sheets · from the model</p>
+          <h2 data-i18n-html="shTitle">Drawn<br/><em>by the model.</em></h2>
+          <p class="muted" data-i18n="shLead">Reinforcement sheets of villa 150 B, made in Revit by the FirstOption MCP: views, bar tags and the bar bending schedule. Scroll through the set, or click a sheet to read it.</p>
+          <ol class="fm-list" id="shList"></ol>
+          <div class="kpis">
+            <div><small data-i18n="shK1">Sheets in this set</small><b id="shN">—</b></div>
+            <div><small data-i18n="shK2">Generated in</small><b id="shMin">—</b></div>
+          </div>
+          <a class="btn ghost" id="shPdf" target="_blank" rel="noopener" data-i18n="shPdf">Open this sheet as PDF</a>
+          <p class="note" data-i18n="shNote"></p>
+        </div>
       </div>
     </section>
 
@@ -451,12 +458,12 @@
           </div>
           <button class="btn" type="submit" data-i18n="cSend">Send on WhatsApp</button>
         </form>
-        <button type="button" class="link" id="contactPaths" data-i18n="pathsOther">See the project through another role</button>
       </div>
       <footer>© MASAR 1 · BIM by FirstOption</footer>
     </section>
   </main>
 
+  <div id="shZoom" aria-hidden="true"><button type="button" class="link" id="shZoomClose" data-i18n="close">Close</button><div class="sz-pan" data-lenis-prevent><img alt="" /></div></div>
   <figure id="lightbox" aria-hidden="true">
     <button type="button" class="lb-step" data-step="-1" aria-label="Previous"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
     <img alt="" />

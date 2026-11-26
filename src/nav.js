@@ -63,7 +63,6 @@ export function navInit({ sections, goTo, onMenu, onPaths, titleOf }) {
   $('menuBtn').addEventListener('click', () => menu(!$('menu').classList.contains('open')));
   $('menu').addEventListener('click', (e) => { if (e.target.closest('a') || e.target === $('menu')) menu(false); });
   $('menuLang').addEventListener('click', () => applyLang(getLang() === 'en' ? 'ar' : 'en'));
-  $('menuPaths').addEventListener('click', () => { menu(false); onPaths(); });
   $('roleBtn').addEventListener('click', onPaths);
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') return menu(false);

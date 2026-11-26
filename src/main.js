@@ -42,20 +42,23 @@ document.addEventListener('click', (e) => {
 // ---------- sections ----------
 // layer: 'film' (scroll film canvas) | 'still' (the section brings its own renders) | 'live' (aerial render + model markers)
 const SECTIONS = {
+  // One page in four parts, one per audience, with the chapter card between parts. Each section is in one part only.
+  // I home buyer · II client / owner · III consultant · IV contractor · V the next step
   film1: { ch: 1, layer: 'film', seq: 'film1' },
   morph: { ch: 1, layer: 'film', seq: 'morph', progress: morph },
   units: { ch: 1, layer: 'live', enter: () => S.unitsEnter(), leave: () => S.unitsLeave() },
   villa: { ch: 1, layer: 'still', warm: ['/villa/a_dusk.jpg', '/villa/d_dusk.jpg'], enter: V.villaEnter, progress: V.villaProgress, leave: V.villaLeave },
   gallery: { ch: 1, layer: 'still', warm: ['/gallery/air.jpg', '/villa/a_dusk.jpg'], enter: G.galleryEnter, progress: G.galleryProgress, leave: G.galleryLeave },
-  engineering: { ch: 2, layer: 'film', seq: 'eng', enter: E.engEnter, leave: E.engLeave },
-  qs: { ch: 2, layer: 'still', warm: ['/work/qs/s0.webp'], enter: W.qsEnter, progress: W.qsProgress },
-  coord: { ch: 2, layer: 'still', warm: ['/work/clash/v0_all.webp'], enter: W.clEnter, progress: W.clProgress },
-  films: { ch: 2, layer: 'still', enter: W.filmsEnter, leave: W.filmsLeave },
-  d4: { ch: 3, layer: 'live', enter: () => TL.tlEnter('d4') },
-  d5: { ch: 4, layer: 'live', enter: () => TL.tlEnter('d5') },
-  ipc: { ch: 4, layer: 'still', warm: ['/work/site_pour.jpg'], enter: W.ipcEnter, leave: W.ipcLeave },
-  film2: { ch: 5, layer: 'film', seq: 'film2' },
-  fm: { ch: 5, layer: 'live', enter: () => FM.fmEnter(), leave: () => FM.fmLeave() },
+  film2: { ch: 1, layer: 'film', seq: 'film2' },
+  d5: { ch: 2, layer: 'live', enter: () => TL.tlEnter('d5') },
+  ipc: { ch: 2, layer: 'still', warm: ['/work/site_pour.jpg'], enter: W.ipcEnter, leave: W.ipcLeave },
+  fm: { ch: 2, layer: 'live', enter: () => FM.fmEnter(), leave: () => FM.fmLeave() },
+  engineering: { ch: 3, layer: 'film', seq: 'eng', enter: E.engEnter, leave: E.engLeave },
+  sheets: { ch: 3, layer: 'still', enter: W.shEnter, progress: W.shProgress, leave: W.shLeave },
+  coord: { ch: 3, layer: 'still', warm: ['/work/clash/v0_all.webp'], enter: W.clEnter, progress: W.clProgress },
+  films: { ch: 3, layer: 'still', enter: W.filmsEnter, leave: W.filmsLeave },
+  qs: { ch: 4, layer: 'still', warm: ['/work/qs/s0.webp'], enter: W.qsEnter, progress: W.qsProgress },
+  d4: { ch: 4, layer: 'live', enter: () => TL.tlEnter('d4') },
   contact: { ch: 5, layer: 'film', seq: 'film2', hold: 1 },
 };
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
@@ -89,7 +92,8 @@ function warm(id) {
 
 function setChapter(ch, announce) {
   document.body.dataset.ch = ch;
-  if (J.role) J.setStep(shown); else { $('chNum').textContent = ROMAN[ch]; $('chName').textContent = t('ch' + ch); }
+  if (J.role) J.setStep(shown);
+  $('chNum').textContent = ROMAN[ch]; $('chName').textContent = t('ch' + ch); // the top bar names the part you are in
   if (!announce) return;
   $('vcNum').textContent = ROMAN[ch]; $('vcTitle').textContent = t('ch' + ch); $('vcSub').textContent = t('sub' + ch);
 }
@@ -149,6 +153,9 @@ function activate(id) {
     veil.classList.remove('on', 'titled', 'lift');
     wipe.className = ''; wipe.dataset.dir = ORDER.indexOf(id) > ORDER.indexOf(prevId) ? 'down' : 'up'; void wipe.offsetWidth; wipe.classList.add('in');
     cardTimer = setTimeout(() => { swap(true); settle(); wipe.className = 'out'; cardTimer = setTimeout(() => { wipe.className = ''; }, 460); }, 300);
+  } else if (newChapter) { // reduced motion: the part card still marks the split between audiences, shown still, no curtain
+    wipe.className = ''; veil.classList.remove('lift'); veil.classList.add('on', 'titled'); swap(true);
+    cardTimer = setTimeout(() => veil.classList.remove('on', 'titled'), 1400);
   } else { veil.classList.remove('on', 'titled', 'lift'); swap(); }
 }
 
@@ -191,7 +198,7 @@ function layout() {
   lenis.resize?.(); ScrollTrigger.refresh();
 }
 
-// ---------- journeys: who is visiting decides the path ----------
+// ---------- the page: one path through all four parts ----------
 // Contact speaks to buyers about a visit, and to professionals about their own project.
 function contactCopy() {
   const pro = J.isPro();
@@ -211,12 +218,11 @@ function startJourney(r) {
   Object.values(SECTIONS).forEach((s) => { s.warmed = false; });
   layout(); contactCopy();
   Nav.setOrder(ORDER, r === 'all');
-  J.closePaths();
   if (ORDER.some((id) => SECTIONS[id].layer === 'live')) primed.then(loadLive);
   // cover with the path's card (role, number of screens, the route), go to its start, uncover, then play by itself
   const veil = $('veil');
   clearTimeout(cardTimer); $('wipe').className = '';
-  $('vcNum').textContent = fmtNum(ORDER.length); $('vcTitle').textContent = J.roleName(); $('vcSub').textContent = J.route();
+  $('vcNum').textContent = ROMAN[1]; $('vcTitle').textContent = t('ch1'); $('vcSub').textContent = t('sub1');
   veil.classList.remove('lift'); veil.classList.add('on', 'titled', 'route');
   cardTimer = setTimeout(() => {
     const t0 = performance.now();
@@ -231,7 +237,7 @@ function startJourney(r) {
     });
   }, calm ? 0 : 560);
 }
-function choosePath() { Auto.pause(false); lenis.stop(); J.openPaths(); }
+function choosePath() { Auto.pause(false); $('menuBtn').click(); } // the part name in the top bar opens the menu
 
 // ---------- transformation: drawing -> structure -> home (text follows the film) ----------
 let moStage = -1;
@@ -308,26 +314,23 @@ const setLoad = (f) => gsap.to(num, { v: f * 100, duration: 0.4, overwrite: true
 
 V.villaInit(); E.engInit(); G.galleryInit(); W.worksInit(); stepsInit();
 Nav.navInit({ sections: SECTIONS, goTo: (id) => { Auto.pause(false); goTo(id); }, onMenu: (open) => { if (open) { Auto.pause(false); lenis.stop(); } else lenis.start(); }, onPaths: choosePath, titleOf: (id) => J.title(id) });
-J.journeyInit({ ids: Object.keys(SECTIONS), estimateOf: (id) => Auto.estimate(id), pick: startJourney, close: () => lenis.start() });
+J.journeyInit({ ids: Object.keys(SECTIONS), estimateOf: (id) => Auto.estimate(id), pick: startJourney });
 Auto.autoInit({ lenis, order: () => ORDER, current: () => current || ORDER[0], layer: (id) => SECTIONS[id].layer, onState: (on, byUser) => J.setAuto(on, byUser) });
 $('jhPlay').addEventListener('click', Auto.toggle);
 $('jhPrev').addEventListener('click', () => Auto.skip(() => Nav.step(-1)));
 $('jhNext').addEventListener('click', () => Auto.skip(() => Nav.step(1)));
-$('contactPaths').addEventListener('click', choosePath);
 const nums = () => document.querySelectorAll('[data-num]').forEach((el) => { el.textContent = fmtNum(+el.dataset.num); });
 nums(); onLang(nums);
 lenis.stop();
 // `primed`: enough of the opening film to start (every 8th frame of the dive, the first frame of the next two clips).
-// The chooser does not wait for it: the visitor picks a path while the film loads behind, and the path's card
-// stays up until `primed` is done. The rest of the opening film follows; other clips load when their screen is near.
+// The loader stays up until it is done, then the default view starts. The rest of the opening film follows; other clips load when their screen is near.
 let revealed = false;
 const primed = clips.s.prime((f) => { if (!revealed) setLoad(f * 0.9); }).then(() => Promise.all([clips.a.one(0), clips.b.one(0)]));
 const reveal = () => { revealed = true; setLoad(1); return new Promise((res) => gsap.delayedCall(0.5, () => { $('loader').classList.add('done'); document.body.classList.add('ready'); res(); })); };
 clips.s.one(0).then(() => {
   layout();
   if (!current) activate('film1');
-  const r = J.savedRole(); // a shared link (?for=owner) goes straight into that path
-  if (r) primed.then(reveal).then(() => startJourney(r));
-  else { J.openPaths(); reveal(); }
+  // no chooser page: straight into the view named by the link (?for=consultant), or the default view
+  primed.then(reveal).then(() => startJourney(J.savedRole()));
 });
 primed.then(() => clips.s.rest()).then(() => clips.a.rest()).then(() => clips.b.rest());

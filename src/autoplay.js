@@ -1,7 +1,7 @@
 // Auto-play: walks the visitor through the current path by itself, on phones and on computers.
 // Each section is scrolled through at a reading pace, held for a moment at its end, then the next one starts.
 // Any wheel, touch, key or click on the page pauses it (the visitor takes over); the play button resumes.
-// Elements marked data-auto-safe (the play button, the chooser) do not count as taking over.
+// Elements marked data-auto-safe (the play button, the view menu) do not count as taking over.
 const PACE = { film: 3.2, still: 6, live: 4 }; // seconds per screen height of scrolling
 const HOLD = { film: 0.6, still: 2.2, live: 5 }; // seconds held at the end of a section
 const HOLD_ID = { d4: 11, d5: 7, units: 5, fm: 6, films: 12, contact: 0 }; // films: long enough to see the recording start
@@ -13,7 +13,7 @@ let o = null, on = false, timer = null, token = 0, resume = null;
 const heights = {}; // section id -> height in screens, measured while the section is in the page
 export const playing = () => on;
 
-// seconds this section takes on auto-play (also used for the "about N min" on the chooser)
+// seconds this section takes on auto-play (also used for the "about N min" in the view menu)
 export function estimate(id) {
   const el = $(id), L = o.layer(id);
   // sections hidden by the current path have no height: use what was measured while they were in the page

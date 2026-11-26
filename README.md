@@ -64,28 +64,28 @@ so hover, click, status colours, construction progress and asset pins land exact
 
 ## Journeys and auto-play
 
-The site opens on "Who are you?". Each role gets its own path through the sections, and only those sections are in the page:
+There is no chooser and no view switch. Every visitor gets one page with all sections, grouped in four parts, one per audience. A full-screen part card ("III · For the consultant") marks the split each time the scroll crosses into the next part; with reduced motion the card still shows, without the curtain. The top bar, the rail and the menu name the part you are in.
 
-| Role (`?for=`) | Path |
-|---|---|
-| `buyer` | film1 → morph → units → villa → gallery → film2 → contact |
-| `owner` | film1 → units → d4 → d5 → ipc → fm → contact |
-| `consultant` | film1 → engineering → coord → d4 → ipc → films → contact |
-| `designer` | film1 → morph → engineering → coord → films → contact |
-| `cost` | film1 → qs → d5 → ipc → films → contact |
-| `contractor` | film1 → qs → coord → d4 → ipc → contact |
-| `fm` | film1 → film2 → fm → engineering → contact |
-| `all` | every section, with the chapter cards |
+| Part | Sections (in page order) | The question it answers |
+|---|---|---|
+| I · For the home buyer | film1 → morph → units → villa → gallery → film2 | What will I live in? |
+| II · For the client | d5 → ipc → fm | Where does the money go, and how does the compound run after handover? |
+| III · For the consultant | engineering → sheets → coord → films | Is the design complete, coordinated and documented? |
+| IV · For the contractor | qs → d4 | What do I build, how much, and in what order? |
+| V · The next step | contact | |
 
-- `src/journey.js` — the paths (`ROLES`), the chooser, the screen header (step, title, goal) and the step bar at the top.
+- The order and the part of each section are `SECTIONS` in `src/main.js` (`ch` = part). `ROLES` in `src/journey.js` says which audience a section serves (its goal text), and `checkViews()` throws at start-up if a section is in two parts or in none.
+- Part names and lines: `ch1`..`ch5`, `sub1`..`sub5` in `src/i18n.js`.
+- Old links with `?for=<role>` still work; they open the whole page.
+
+- `src/journey.js` — the parts (`ROLES`), the screen header (step, title, goal) and the step bar at the top.
 - `src/autoplay.js` — the path plays by itself on phone and desktop. Any wheel, touch, key or click pauses it; the round button in the header resumes. Pace and hold times are `PACE`, `HOLD`, `HOLD_ID`.
 - Text: `r_<role>` (name, line), `g_<section>` (goal of a screen), `g_<role>_<section>` (goal for one role), in `src/i18n.js`.
-- A link with `?for=owner` skips the chooser. The role button in the top bar changes path at any time, and so does the link under the contact form.
 - The header also has previous / next. Pressing play on the last screen plays the path again from the start.
 
 ### What loads when
 
-- The chooser opens as soon as the first film frame is in; the visitor picks while the opening film loads behind (`primed` in `src/main.js`). The path's card stays up until that is done.
+- The page is revealed once enough of the opening film is in (`primed` in `src/main.js`), then the default view starts; the rest of the film loads behind.
 - The map layer (three.js, the model, unit picker, timeline, FM) is a separate chunk, `src/live.js`. It is fetched only when the path has a map screen (`loadLive`), so the first script is about 80 kB gzipped instead of 233 kB.
 - Film clips other than the opening load when their screen is next (`warm`), not all up front. Contact loads one frame of the dusk clip, not the clip.
 - A section change under a wipe or card is a cut (`body.cut`), so the cover opens on the new section already in place.
@@ -140,10 +140,11 @@ Set the sales WhatsApp number in `src/main.js` (`WHATSAPP`). Data tools from ver
 
 ## Engineering work from the real model (branch `omar/masar-engineering`)
 
-Four sections and one update, from the Revit / Navisworks model of villa 150 B through the FirstOption MCP. They follow the same pattern as the villa and engineering sections: a full-screen picture or video, one side panel, one terminal-style sheet.
+Five sections and one update, from the Revit / Navisworks model of villa 150 B through the FirstOption MCP. They follow the same pattern as the villa and engineering sections: a full-screen picture or video, one side panel, one terminal-style sheet.
 
 | Section | Chapter | Picture | What it shows | Data |
 |---|---|---|---|---|
+| `sheets` · Drawing sheets | II | The sheet itself, lying on the dark background like a print; click to read it full size, or open the PDF | Reinforcement sheets (views, bar tags, bar bending schedule) exported from the Revit model by the FirstOption MCP | `public/data/sheets.json`, `public/work/sheets/` · **real** |
 | `qs` · Quantities | II | Three drawings of the real model that build with the scroll: concrete, frame bars, every bar (`public/work/qs/s0..s2.webp`) | Bill of quantities for 1 villa or × 239 (concrete 129.2 m³ net, rebar 12.44 t from 5,422 bars, formwork 816 m²), rebar by diameter | `public/data/qs.json` · **real** |
 | `coord` · Coordination | II | Three Navisworks views that change with the scroll: whole villa, pipe × beam, pipe × slab (`public/work/clash/`) | 8 hard clash tests at 5 mm: 149 clashes (98 builder’s work, 45 design decision, 6 by design) | `public/data/clash.json` · **real** |
 | `films` · Watch it work | II | The film itself, lit from behind by its poster | Six films: screen recordings of Revit and Navisworks while the MCP works, with AI site shots (tagged) | `public/work/films/` (720p) |

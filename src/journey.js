@@ -1,21 +1,28 @@
 // Journeys: one path through the site per visitor role. A path is an ordered list of section ids; main.js takes the
 // other sections out of the page, so scrolling, the rail, the menu and auto-play only see that path.
-// This file holds the paths, the "who are you?" chooser, the screen header (step, title, goal) and the step bar.
+// This file holds the four parts (ROLES), the screen header (step, title, goal) and the step bar.
+// There is no chooser and no view switch: the page shows all four parts in order, with a chapter card between parts.
 // All text is in i18n.js: r_<role> (name, line), g_<section> (goal), g_<role>_<section> (goal for one role).
 import { t, onLang, fmtNum, getLang } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 
+// Four parts of the one page. Apart from the opening film and the contact screen, a section belongs to
+// exactly ONE part: nothing is shown to two audiences. checkViews() fails loudly in development if that is broken.
+export const FRAME = ['film1', 'contact'];
 export const ROLES = {
-  buyer: ['film1', 'morph', 'units', 'villa', 'gallery', 'film2', 'contact'],
-  owner: ['film1', 'units', 'd4', 'd5', 'ipc', 'fm', 'contact'],
-  consultant: ['film1', 'engineering', 'coord', 'd4', 'ipc', 'films', 'contact'],
-  designer: ['film1', 'morph', 'engineering', 'coord', 'films', 'contact'],
-  cost: ['film1', 'qs', 'd5', 'ipc', 'films', 'contact'],
-  contractor: ['film1', 'qs', 'coord', 'd4', 'ipc', 'contact'],
-  fm: ['film1', 'film2', 'fm', 'engineering', 'contact'],
+  buyer: ['film1', 'morph', 'units', 'villa', 'gallery', 'film2', 'contact'],      // the home
+  owner: ['film1', 'd5', 'ipc', 'fm', 'contact'],                                   // the client: money and operation
+  consultant: ['film1', 'engineering', 'sheets', 'coord', 'films', 'contact'],      // design, drawings, coordination
+  contractor: ['film1', 'qs', 'd4', 'contact'],                                     // quantities and sequence
 };
-const ROLE_KEY = 'masar-role';
+export function checkViews(all) {
+  const seen = {};
+  Object.entries(ROLES).forEach(([r, ids]) => ids.forEach((id) => { if (!FRAME.includes(id)) (seen[id] ||= []).push(r); }));
+  const twice = Object.entries(seen).filter(([, rs]) => rs.length > 1).map(([id, rs]) => `${id}: ${rs.join(' + ')}`);
+  const none = all.filter((id) => !FRAME.includes(id) && !seen[id]);
+  if (twice.length || none.length) throw new Error(`views overlap or miss a section. In two views: ${twice.join('; ') || '-'}. In no view: ${none.join(', ') || '-'}`);
+}
 
 export let role = null;
 export let steps = [];
@@ -31,20 +38,17 @@ export const pathOf = (r) => (r === 'all' ? allIds : ROLES[r]);
 const arrow = () => (getLang() === 'ar' ? ' ← ' : ' → ');
 export const route = (r = role, skip = false) => (skip ? pathOf(r).slice(1, -1) : pathOf(r)).map((id) => title(id, r)).join(arrow());
 export function goal(id) {
-  const k = `g_${role}_${id}`, v = t(k);
+  const r = role === 'all' ? PART[id] : role, k = `g_${r}_${id}`, v = t(k);
   return v !== k ? v : t('g_' + id);
 }
-export function savedRole() {
-  const q = new URLSearchParams(location.search).get('for');
-  if (q && (q in ROLES || q === 'all')) return q;
-  return null;
-}
-const lastRole = () => { try { return localStorage.getItem(ROLE_KEY); } catch (e) { return null; } };
+// One page: every visitor sees all four parts in order (main.js SECTIONS). ROLES only says which part a section
+// belongs to (its goal text and the overlap check); there is no view switch and no ?for= filter any more.
+export const savedRole = () => 'all';
+const PART = {}; Object.entries(ROLES).forEach(([r, ids]) => ids.forEach((id) => { if (!FRAME.includes(id)) PART[id] = r; }));
 
 export function setRole(r) {
   role = r; steps = pathOf(r).slice();
-  try { localStorage.setItem(ROLE_KEY, r); } catch (e) { /* storage blocked */ }
-  const u = new URL(location.href); u.searchParams.set('for', r); history.replaceState(null, '', u);
+  const u = new URL(location.href); if (u.searchParams.has('for')) { u.searchParams.delete('for'); history.replaceState(null, '', u); }
   document.body.dataset.role = r; document.body.classList.add('journey');
   $('jbar').innerHTML = steps.map(() => '<i><b></b></i>').join('');
   at = null; barKey = '';
@@ -57,8 +61,7 @@ export function setStep(id) {
   const k = steps.indexOf(id);
   $('jhStep').textContent = `${fill(t('jStep'), { k: fmtNum(k + 1), n: fmtNum(steps.length) })} · ${title(id)}`;
   $('jhGoal').textContent = goal(id);
-  $('chNum').textContent = `${fmtNum(k + 1)}/${fmtNum(steps.length)}`;
-  $('chName').textContent = roleName();
+  if (role !== 'all') { $('chNum').textContent = `${fmtNum(k + 1)}/${fmtNum(steps.length)}`; $('chName').textContent = roleName(); } // the one page shows its part in the top bar (main.js)
   $('jhPrev').disabled = k <= 0; $('jhNext').disabled = k >= steps.length - 1;
   const jh = $('jh'); jh.classList.remove('in'); void jh.offsetWidth; jh.classList.add('in');
 }
@@ -76,36 +79,9 @@ export function setAuto(on, paused) {
   b.setAttribute('aria-label', t(on ? 'jPause' : 'jAuto'));
   $('jhNote').textContent = on ? t('jAutoOn') : paused ? t('jPaused') : '';
 }
-onLang(() => { if (at) setStep(at); setAuto($('jhPlay').classList.contains('playing'), false); drawPaths(); });
+onLang(() => { if (at) setStep(at); setAuto($('jhPlay').classList.contains('playing'), false); });
 
-// ---------- the chooser ----------
-const minutes = (r) => Math.max(1, Math.round(pathOf(r).reduce((a, id) => a + estimate(id), 0) / 60));
-function drawPaths() {
-  const last = role || lastRole();
-  $('pathsGrid').innerHTML = Object.keys(ROLES).map((r, i) => {
-    const [name, line] = t('r_' + r);
-    return `<li style="--k:${i}"><button type="button" data-role="${r}" class="${r === last ? 'last' : ''}">`
-      + `<span class="pt-n">${fmtNum(i + 1).padStart(2, fmtNum(0))}</span><b>${name}</b><small>${line}</small><span class="pt-route">${route(r, true)}</span>`
-      + `<em>${fill(t('pathsMeta'), { n: fmtNum(ROLES[r].length), m: fmtNum(minutes(r)) })}</em></button></li>`;
-  }).join('');
-  $('pathsAll').textContent = `${t('pathsAll')} · ${fill(t('pathsMeta'), { n: fmtNum(allIds.length), m: fmtNum(minutes('all')) })}`;
-}
-export function openPaths() {
-  const p = $('paths'); drawPaths();
-  p.classList.add('open'); p.setAttribute('aria-hidden', 'false'); document.body.classList.add('paths-open');
-  (p.querySelector('button.last') || p.querySelector('button'))?.focus({ preventScroll: true });
-}
-export function closePaths() {
-  const p = $('paths');
-  p.classList.remove('open'); p.setAttribute('aria-hidden', 'true'); document.body.classList.remove('paths-open');
-}
-export const pathsOpen = () => $('paths').classList.contains('open');
-
-export function journeyInit({ ids, estimateOf, pick, close }) {
+export function journeyInit({ ids, estimateOf, pick }) {
+  checkViews(ids);
   allIds = ids; estimate = estimateOf; onPick = pick;
-  $('paths').addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-role]'); if (b) onPick(b.dataset.role); // (body carries data-role too)
-    else if (e.target.closest('#pathsClose')) { closePaths(); close(); }
-  });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && pathsOpen() && role) { closePaths(); close(); } });
 }

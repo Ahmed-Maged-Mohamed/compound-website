@@ -17,6 +17,9 @@ import * as E from './engineering.js';
 import * as TL from './timeline.js';
 import * as FM from './fm.js';
 import * as V from './villa.js';
+import * as Nav from './nav.js';
+import * as G from './gallery.js';
+import { stepsInit, stepsUpdate, stepsReset } from './steps.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = (id) => document.getElementById(id);
@@ -27,13 +30,14 @@ $('langBtn').addEventListener('click', () => applyLang(getLang() === 'en' ? 'ar'
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; // visitor asked for less motion
 const lenis = new Lenis({ lerp: calm ? 1 : 0.09, smoothWheel: !calm });
 lenis.on('scroll', ScrollTrigger.update);
-lenis.on('scroll', ({ scroll }) => { if (scroll > 60) document.body.dataset.scrolled = '1'; else delete document.body.dataset.scrolled; });
+lenis.on('scroll', ({ scroll, limit }) => { if (scroll > 60) document.body.dataset.scrolled = '1'; else delete document.body.dataset.scrolled; Nav.setProgress(scroll / (limit || 1)); });
 gsap.ticker.add((time) => lenis.raf(time * 1000));
 gsap.ticker.lagSmoothing(0);
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
-  const id = a.getAttribute('href'); if (id.length < 2) return;
-  e.preventDefault(); lenis.scrollTo(id, { duration: calm ? 0 : 1.8, immediate: calm });
+  const id = a.getAttribute('href').slice(1); if (!id) return;
+  e.preventDefault();
+  if (id in SECTIONS) goTo(id); else lenis.scrollTo('#' + id, { duration: calm ? 0 : 1.8, immediate: calm });
 });
 
 // ---------- sections ----------
@@ -43,6 +47,7 @@ const SECTIONS = {
   morph: { ch: 1, layer: 'film', seq: 'morph', progress: morph },
   units: { ch: 1, layer: 'live', enter: S.unitsEnter, leave: S.unitsLeave },
   villa: { ch: 1, layer: 'still', enter: V.villaEnter, progress: V.villaProgress, leave: V.villaLeave },
+  gallery: { ch: 1, layer: 'still', enter: G.galleryEnter, progress: G.galleryProgress, leave: G.galleryLeave },
   engineering: { ch: 2, layer: 'film', seq: 'eng', enter: E.engEnter, leave: E.engLeave },
   d4: { ch: 3, layer: 'live', enter: () => TL.tlEnter('d4') },
   d5: { ch: 4, layer: 'live', enter: () => TL.tlEnter('d5') },
@@ -51,11 +56,11 @@ const SECTIONS = {
   contact: { ch: 5, layer: 'film', seq: 'film2', hold: 1 },
 };
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
-let current = null, worldReady = false, pendingEnter = null, cardTimer = null;
+let current = null, worldReady = false, pendingEnter = null, cardTimer = null, jumping = false;
+const ORDER = Object.keys(SECTIONS);
 
 function setChapter(ch, announce) {
   $('chNum').textContent = ROMAN[ch]; $('chName').textContent = t('ch' + ch);
-  document.querySelectorAll('#index a').forEach((a) => a.classList.toggle('on', +a.dataset.ch === ch));
   document.body.dataset.ch = ch;
   if (!announce) return;
   $('vcNum').textContent = ROMAN[ch]; $('vcTitle').textContent = t('ch' + ch); $('vcSub').textContent = t('sub' + ch);
@@ -64,7 +69,7 @@ onLang(() => { if (current) setChapter(SECTIONS[current].ch, false); });
 
 function activate(id) {
   if (current === id) return;
-  const prev = SECTIONS[current], next = SECTIONS[id];
+  const prevId = current, prev = SECTIONS[current], next = SECTIONS[id];
   if ((current === 'd4' || current === 'd5') && id !== 'd4' && id !== 'd5' && worldReady) TL.tlLeave();
   if (prev && (prev.layer !== 'live' || worldReady)) prev.leave?.();
   const newChapter = prev && prev.ch !== next.ch;
@@ -84,12 +89,44 @@ function activate(id) {
   };
 
   if (id !== 'film1' && lastG !== 1) portal(1);
-  const veil = $('veil');
+  Nav.setActive(id); stepsReset(id);
+  const veil = $('veil'), wipe = $('wipe');
   clearTimeout(cardTimer);
-  if (newChapter) { // chapter card covers the switch
-    veil.classList.add('on', 'card');
-    cardTimer = setTimeout(() => { swap(); cardTimer = setTimeout(() => veil.classList.remove('on', 'card'), 650); }, 520);
-  } else { veil.classList.remove('card'); swap(); }
+  // the picture settles in (a small push-out) every time the section changes
+  const settle = () => { if (calm || id === 'film1') return; document.body.classList.remove('settle'); void document.body.offsetWidth; document.body.classList.add('settle'); };
+  if (jumping || !prev) { swap(); return; } // a menu jump brings its own cover
+  if (newChapter && !calm) { // chapter card covers the switch, then lifts like a curtain
+    wipe.className = ''; veil.classList.remove('lift'); veil.classList.add('on', 'titled');
+    cardTimer = setTimeout(() => {
+      swap(); settle();
+      cardTimer = setTimeout(() => { veil.classList.add('lift'); cardTimer = setTimeout(() => veil.classList.remove('on', 'titled', 'lift'), 760); }, 560);
+    }, 560);
+  } else if (!calm) { // same chapter: a quick wipe in the direction of travel
+    veil.classList.remove('on', 'titled', 'lift');
+    wipe.className = ''; wipe.dataset.dir = ORDER.indexOf(id) > ORDER.indexOf(prevId) ? 'down' : 'up'; void wipe.offsetWidth; wipe.classList.add('in');
+    cardTimer = setTimeout(() => { swap(); settle(); wipe.className = 'out'; cardTimer = setTimeout(() => { wipe.className = ''; }, 620); }, 400);
+  } else { veil.classList.remove('on', 'titled', 'lift'); swap(); }
+}
+
+// Go to a section from the rail, the menu or a link. Next door: scroll there. Further: cover, jump, uncover,
+// so the sections in between do not flash past.
+function goTo(id) {
+  const el = $(id), y = el.offsetTop + (id === 'film1' ? 0 : 2);
+  const gap = Math.abs(ORDER.indexOf(id) - ORDER.indexOf(current));
+  if (id === current) { lenis.scrollTo(y, { duration: calm ? 0 : 1.2, immediate: calm }); return; }
+  if (calm) { jumping = true; lenis.scrollTo(y, { immediate: true, force: true }); ScrollTrigger.update(); activate(id); jumping = false; return; }
+  if (gap === 1 && Math.abs(y - lenis.scroll) < innerHeight * 3) { lenis.scrollTo(y, { duration: 1.5 }); return; }
+  const veil = $('veil'), ch = SECTIONS[id].ch;
+  clearTimeout(cardTimer); $('wipe').className = '';
+  $('vcNum').textContent = ROMAN[ch]; $('vcTitle').textContent = t('nav_' + id); $('vcSub').textContent = t('ch' + ch);
+  veil.classList.remove('lift'); veil.classList.add('on', 'titled');
+  jumping = true;
+  cardTimer = setTimeout(() => {
+    lenis.scrollTo(y, { immediate: true, force: true }); ScrollTrigger.update();
+    activate(id); // straight to the target, whatever the scroll triggers said on the way
+    document.body.classList.remove('settle'); void document.body.offsetWidth; if (id !== 'film1') document.body.classList.add('settle');
+    cardTimer = setTimeout(() => { jumping = false; veil.classList.add('lift'); cardTimer = setTimeout(() => veil.classList.remove('on', 'titled', 'lift'), 760); }, 520);
+  }, 520);
 }
 
 const progressOf = (id) => {
@@ -99,7 +136,7 @@ const progressOf = (id) => {
 
 function setupScroll() {
   Object.keys(SECTIONS).forEach((id) => {
-    ScrollTrigger.create({ trigger: $(id), start: 'top 55%', end: 'bottom 45%', onToggle: (self) => self.isActive && activate(id) });
+    ScrollTrigger.create({ trigger: $(id), start: 'top 55%', end: 'bottom 45%', onToggle: (self) => self.isActive && !jumping && activate(id) });
   });
 }
 
@@ -144,6 +181,7 @@ let slateTxt = '';
 gsap.ticker.add(() => {
   const s = SECTIONS[current]; if (!s) return;
   const L = document.body.dataset.layer;
+  stepsUpdate(current, progressOf(current)); // side panels open one block at a time
   if (s.layer === 'film') {
     const p = s.hold ?? progressOf(current);
     setFilm(s.seq, p); drawFilm(); s.progress?.(p);
@@ -174,7 +212,8 @@ if (import.meta.env.DEV) window.__w = world;
 const num = { v: 0 };
 const setLoad = (f) => gsap.to(num, { v: f * 100, duration: 0.4, overwrite: true, onUpdate: () => { $('loadnum').textContent = Math.round(num.v); $('loadbar').style.transform = `scaleX(${num.v / 100})`; } });
 
-V.villaInit(); E.engInit();
+V.villaInit(); E.engInit(); G.galleryInit(); stepsInit();
+Nav.navInit({ sections: SECTIONS, goTo, onMenu: (open) => (open ? lenis.stop() : lenis.start()) });
 const nums = () => document.querySelectorAll('[data-num]').forEach((el) => { el.textContent = fmtNum(+el.dataset.num); });
 nums(); onLang(nums);
 world.paused = true;

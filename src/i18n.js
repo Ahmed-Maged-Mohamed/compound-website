@@ -3,6 +3,11 @@ const cap = (k, h, p) => `<p class="kicker">${k}</p><h2>${h}</h2><p class="lead"
 
 export const STR = {
   en: {
+    nav_gallery: 'Gallery', gKicker: 'Gallery', gTitle: 'Look<br/><em>around.</em>',
+    gNote: 'Artist’s impressions made with AI. The views from the air are impressions of the compound, not a survey of the final layout.',
+    g1: 'The compound from the air', g2: 'Villa 150 B at golden hour', g3: 'Villas by the lagoon', g4: 'The living room', g5: 'The garden side at night', g6: 'The central lagoon', g7: 'Villa 150 B as a studio model',
+    menu: 'Menu', close: 'Close', next: 'Next section', prev: 'Previous section',
+    nav_film1: 'Arrival', nav_morph: 'Drawing to home', nav_units: 'Choose your villa', nav_villa: 'Villa 150 B', nav_engineering: 'How it is built', nav_d4: 'Construction · 4D', nav_d5: 'Cost · 5D', nav_film2: 'Evening', nav_fm: 'Operations', nav_contact: 'Book a visit',
     loading: 'Loading the film', modelWait: 'Loading the map…', modelFail: 'The map could not load. Please refresh the page.', play: 'Play', pause: 'Pause',
     ch1: 'Residences', ch2: 'Engineering', ch3: 'Time · 4D', ch4: 'Cost · 5D', ch5: 'Operations', cta: 'Book a visit',
     sub1: 'The compound, the map and your villa', sub2: 'Structure, services and FO MCP', sub3: 'The model on the programme',
@@ -83,6 +88,11 @@ export const STR = {
     xr1: 'Street view', xr2: 'Garden, from above', xr3: 'The lagoon',
   },
   ar: {
+    nav_gallery: 'المعرض', gKicker: 'المعرض', gTitle: 'تجوّل<br/><em>بعينيك.</em>',
+    gNote: 'تصوّرات فنية بالذكاء الاصطناعي. المناظر الجوية تصوّر للمجمّع وليست رفعاً مساحياً للمخطط النهائي.',
+    g1: 'المجمّع من الجو', g2: 'فيلا ١٥٠ ب وقت الغروب', g3: 'فيلات على البحيرة', g4: 'غرفة المعيشة', g5: 'جهة الحديقة ليلاً', g6: 'البحيرة المركزية', g7: 'فيلا ١٥٠ ب كمجسّم',
+    menu: 'القائمة', close: 'إغلاق', next: 'القسم التالي', prev: 'القسم السابق',
+    nav_film1: 'الوصول', nav_morph: 'من الرسم إلى البيت', nav_units: 'اختر فيلتك', nav_villa: 'فيلا ١٥٠ ب', nav_engineering: 'كيف تُبنى', nav_d4: 'التنفيذ · 4D', nav_d5: 'التكلفة · 5D', nav_film2: 'المساء', nav_fm: 'التشغيل', nav_contact: 'احجز زيارة',
     loading: 'جاري تحميل الفيلم', modelWait: 'جارٍ تحميل الخريطة…', modelFail: 'تعذّر تحميل الخريطة. حدّث الصفحة من فضلك.', play: 'تشغيل', pause: 'إيقاف مؤقت',
     ch1: 'الوحدات', ch2: 'الهندسة', ch3: 'الزمن · 4D', ch4: 'التكلفة · 5D', ch5: 'التشغيل', cta: 'احجز زيارة',
     sub1: 'المجمّع والخريطة وفيلتك', sub2: 'الإنشائي والخدمات و FO MCP', sub3: 'النموذج على البرنامج الزمني',

@@ -19,7 +19,6 @@ export async function unitsInit() {
   const res = await fetch('/data/units.json');
   units = (await res.json()).units;
   sale.units = units;
-  document.getElementById('statVillas').textContent = fmtNum(units.length);
   const geo = new THREE.BoxGeometry(1, 1, 1);
   const mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: PLATE, depthWrite: false, toneMapped: false });
   plates = new THREE.InstancedMesh(geo, mat, units.length);

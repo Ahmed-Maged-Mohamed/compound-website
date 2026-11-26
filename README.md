@@ -28,6 +28,7 @@ The built site is in `dist/`. Host it on any static host.
 | I | `film1` | Film | Opens on a window over space; click or scroll to dive from orbit to the compound, then street → garden (clips `s`, `a`, `b`) |
 | I | `morph` | Film | One living room: drawing → concrete shell → finished home (clips `m1`, `m2`) |
 | I | `units` | Aerial render + model | Unit picker: 396 villas, status colours on the roofs, click to zoom and open the card |
+| I | `gallery` | Renders | Seven renders on a strip that travels sideways with the scroll; click to enlarge (`public/gallery/`) |
 | I | `villa` | Renders | Villa 150 B, two views × day / golden hour / night (`public/villa/`) |
 | II | `engineering` | Film + renders | The villa coming apart (clip `e`), one render per discipline (`public/eng/`), FirstOption Revit MCP terminal |
 | III | `d4` | Aerial render + model | Construction timeline: built plots show the finished picture over the empty site |
@@ -60,6 +61,23 @@ so hover, click, status colours, construction progress and asset pins land exact
 - Pictures were made with Nano Banana Pro (image-to-image, "retexture only, keep every building in place"); the empty
   site and dusk versions are edits of the day picture, so all three line up.
 - Villa buildings are not in `batches.glb` for most batches, so the timeline draws one box per plot from `units.json`.
+
+## Navigation and transitions
+
+- `src/nav.js` draws the section rail on the right (one dot per section, previous / next arrows), the full-screen menu and the progress line. PageDown / PageUp move one section; Esc closes the menu.
+- `goTo()` in `src/main.js`: the next-door section scrolls; anything further is covered by the chapter card, jumped to, and uncovered.
+- Section changes inside a chapter use a wipe (`#wipe`); a new chapter shows the card, which then lifts like a curtain (`#veil`). Panels and headlines animate in with CSS (see "transitions between sections" in `src/style.css`). All of it is switched off for visitors who ask for reduced motion.
+
+## Making new renders and clips for free
+
+Higgsfield is no longer used (`tools/hf.sh` is kept only as a record of how the current media was made). This PC's graphics card (GTX 750 Ti, 2 GB) cannot run the open models locally, so the free routes are hosted:
+
+| Job | First choice | Fallback |
+|---|---|---|
+| Stills from a model capture, relighting | Nano Banana in Google Flow or the Gemini app, by hand (free plan, limits not published) | Qwen-Image-Edit on a Hugging Face ZeroGPU Space (5 GPU-minutes a day signed in; scriptable with `gradio_client`) |
+| Clips with a first and a last frame | Wan 2.2 first-last-frame on the Hugging Face Space `multimodalart/wan-2-2-first-last-frame` (same daily quota, 720p, no watermark, Apache 2.0) | Google Flow free plan: 50 credits a day, Veo 3.1 Lite 720p at 10 credits a clip |
+
+Check watermark and commercial-use terms in each app before publishing; they were not confirmed on the providers' own pages (checked 26 Nov 2026). On a PC with a 12 GB or larger NVIDIA card, ComfyUI with Qwen-Image-Edit and Wan 2.2 does both jobs locally with no limits.
 
 ## Replace or add a film clip
 

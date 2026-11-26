@@ -35,20 +35,21 @@ export const DISCIPLINE = (step) => {
   return 'structure';
 };
 
-// FirstOption Revit MCP demo: real library command names; timings are EXAMPLES until measured.
+// FirstOption MCP runs on villa 150 B, MEASURED on 26 Nov 2026 (Revit 2026 + Navisworks Manage 2026, recorded on screen).
+// `mcp` = measured minutes. `manual` = office estimate in hours for the same job by hand (not measured).
 export const MCP = [
-  { cmd: 'cmd_place_columns', label: { en: 'Place columns on grid', ar: 'وضع الأعمدة على المحاور' }, steps: ['S05', 'S09'], manual: 3, mcp: 4,
-    out: ['Reading grids A–D / 1–4 …', 'Placing 24 columns (GF + FF) …', '✔ 24 columns placed, 0 warnings'] },
-  { cmd: 'cmd_footing_rebar_sheet', label: { en: 'Footing rebar + sheet', ar: 'تسليح القواعد + اللوحة' }, steps: ['S01'], manual: 6, mcp: 6,
-    out: ['12 isolated footings found', 'Bottom mesh T16@150 both ways …', 'Section views + bending schedule …', '✔ Sheet S-101 created'] },
-  { cmd: 'cmd_frame_rebar_sheets', label: { en: 'Beam rebar sheets', ar: 'لوحات تسليح الكمرات' }, steps: ['S03', 'S06', 'S10'], manual: 10, mcp: 9,
-    out: ['39 beams on 3 levels', 'Longitudinal + stirrups per span …', 'Elevations, sections, tags …', '✔ Sheets S-201 … S-206 created'] },
-  { cmd: 'cmd_rebar_clash_check', label: { en: 'Rebar clash check', ar: 'فحص تعارض التسليح' }, steps: ['S02', 'S03', 'S05'], manual: 4, mcp: 2,
-    out: ['Checking beam–column joints …', '⚠ 3 clashes at C2/B4, C3/B4, C6/B9', '✔ Report + 3D views saved'] },
-  { cmd: 'cmd_builders_work_wall_openings', label: { en: "Builder's work openings", ar: 'فتحات الأعمال المدنية' }, steps: ['S08', 'S12', 'S13'], manual: 5, mcp: 3,
-    out: ['Walls × doors/windows/ducts …', '86 openings sized with clearances', '✔ Openings placed + tagged'] },
-  { cmd: 'cmd_sheet_layout_by_category', label: { en: 'Sheet set layout', ar: 'تجهيز مجموعة اللوحات' }, steps: ['S08', 'S12', 'S15'], manual: 8, mcp: 5,
-    out: ['Plans, sections, elevations …', 'Viewports packed on A1 title blocks', '✔ 18 sheets ready to print'] },
+  { cmd: 'rc_frame_rebar', label: { en: 'Frame rebar', ar: 'تسليح الهيكل' }, steps: ['S01', 'S03', 'S05'], manual: 40, mcp: 3.5,
+    out: ['12 footings, 38 columns, 39 beams …', 'Bars planned clash-free, cranks + tie hooks …', '✔ 4,190 bars in 1,467 sets · 212 s'] },
+  { cmd: 'slab_mesh_rebar', label: { en: 'Slab mesh', ar: 'تسليح البلاطات' }, steps: ['S04', 'S07', 'S11'], manual: 12, mcp: 0.7,
+    out: ['5 slabs: on grade, first floor, roof, 2 balconies', 'Bottom + top mesh T12@200, laps staggered …', '✔ 1,232 slab bars · 42 s'] },
+  { cmd: 'rebar_clash_check', label: { en: 'Rebar clash check', ar: 'فحص تعارض التسليح' }, steps: ['S02', 'S03', 'S05'], manual: 16, mcp: 1.3,
+    out: ['5,422 bars sampled every 3 mm …', '⚠ 6 pairs at 3 beam-column joints, worst 9 mm', '✔ Flagged for engineer review · 76 s'] },
+  { cmd: 'qs_takeoff', label: { en: 'Quantity takeoff', ar: 'حصر الكميات' }, steps: ['S01', 'S07', 'S11'], manual: 24, mcp: 0.1,
+    out: ['Concrete 134.2 m³ gross → 129.2 m³ net', 'Rebar 12.44 t (T8 / T12 / T16)', '✔ BOQ for 1 villa and × 239 · 3 s'] },
+  { cmd: 'navisworks_clash_tests', label: { en: 'Navisworks clashes', ar: 'تعارضات Navisworks' }, steps: ['S08', 'S12', 'S13'], manual: 8, mcp: 0.1,
+    out: ['8 hard tests at 5 mm …', '149 clashes: 98 builder’s work, 45 design, 6 by design', '✔ Report + clash views · 5 s'] },
+  { cmd: 'timeliner_build_4d_by_level', label: { en: 'TimeLiner 4D', ar: 'برنامج 4D' }, steps: ['S01', 'S08', 'S15'], manual: 6, mcp: 1.7,
+    out: ['17 build stages → search sets …', '4,120 elements linked, 0 overlaps', '✔ TimeLiner simulation ready · 104 s'] },
 ];
 
 // Deterministic pseudo-random (same numbers every visit)

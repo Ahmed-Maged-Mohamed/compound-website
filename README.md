@@ -108,3 +108,20 @@ Current clips:
 - **Artist's impression:** the film and the photoreal renders. People, cars, cafés and shops are invented by the AI and are not in the model.
 
 Set the sales WhatsApp number in `src/main.js` (`WHATSAPP`). Data tools from version 1 (`scripts/`, `tools/*.py`, `data-src/`) work as before.
+
+## Engineering work from the real model (branch `omar/masar-engineering`)
+
+Four sections and one update, from the Revit / Navisworks model of villa 150 B through the FirstOption MCP. They follow the same pattern as the villa and engineering sections: a full-screen picture or video, one side panel, one terminal-style sheet.
+
+| Section | Chapter | Picture | What it shows | Data |
+|---|---|---|---|---|
+| `qs` · Quantities | II | Three drawings of the real model that build with the scroll: concrete, frame bars, every bar (`public/work/qs/s0..s2.webp`) | Bill of quantities for 1 villa or × 239 (concrete 129.2 m³ net, rebar 12.44 t from 5,422 bars, formwork 816 m²), rebar by diameter | `public/data/qs.json` · **real** |
+| `coord` · Coordination | II | Three Navisworks views that change with the scroll: whole villa, pipe × beam, pipe × slab (`public/work/clash/`) | 8 hard clash tests at 5 mm: 149 clashes (98 builder’s work, 45 design decision, 6 by design) | `public/data/clash.json` · **real** |
+| `films` · Watch it work | II | The film itself, lit from behind by its poster | Six films: screen recordings of Revit and Navisworks while the MCP works, with AI site shots (tagged) | `public/work/films/` (720p) |
+| `ipc` · Invoicing | IV | A looping AI site shot of a slab pour (`public/work/site_pour.mp4`, labelled on screen) | Payment certificates IPC-01..09 = % complete × model quantities × rates − retention − advance recovery | `public/data/ipc.json` · calculation real, **rates and programme demo** |
+| Engineering terminal | II | | The sample commands are replaced by real runs measured on 26 Nov 2026 (frame rebar 212 s, slab mesh 42 s, clash check 76 s, takeoff, Navisworks, TimeLiner). Manual hours are office estimates. | `src/data/project.js` (`MCP`) |
+
+- Code: `src/works.js` (all four sections), markup in `index.html`, text in `src/i18n.js` (English + Arabic), styles at the end of `src/style.css` ("engineering work").
+- The drawings in `public/work/qs/` are Revit captures of the view "REC - Rebar Film" recoloured to the site palette (rebar → brass, concrete → paper lines on ink). The clash views are Navisworks renders on a plain ink background with the grid lines removed.
+- Source of the numbers: `MASAR1-presentation/qs/` (BOQ, phasing, IPC builders) and `MASAR1-presentation/navis/` (clash report, NWD).
+- The rebar clash check is not zero: 6 bar-to-bar pairs at 3 beam-column joints (worst 9 mm) are flagged for engineer review, and the page says so.

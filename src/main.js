@@ -19,6 +19,7 @@ import * as FM from './fm.js';
 import * as V from './villa.js';
 import * as Nav from './nav.js';
 import * as G from './gallery.js';
+import * as W from './works.js';
 import { stepsInit, stepsUpdate, stepsReset } from './steps.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -49,8 +50,12 @@ const SECTIONS = {
   villa: { ch: 1, layer: 'still', enter: V.villaEnter, progress: V.villaProgress, leave: V.villaLeave },
   gallery: { ch: 1, layer: 'still', enter: G.galleryEnter, progress: G.galleryProgress, leave: G.galleryLeave },
   engineering: { ch: 2, layer: 'film', seq: 'eng', enter: E.engEnter, leave: E.engLeave },
+  qs: { ch: 2, layer: 'still', enter: W.qsEnter, progress: W.qsProgress },
+  coord: { ch: 2, layer: 'still', enter: W.clEnter, progress: W.clProgress },
+  films: { ch: 2, layer: 'still', enter: W.filmsEnter, leave: W.filmsLeave },
   d4: { ch: 3, layer: 'live', enter: () => TL.tlEnter('d4') },
   d5: { ch: 4, layer: 'live', enter: () => TL.tlEnter('d5') },
+  ipc: { ch: 4, layer: 'still', enter: W.ipcEnter, leave: W.ipcLeave },
   film2: { ch: 5, layer: 'film', seq: 'film2' },
   fm: { ch: 5, layer: 'live', enter: FM.fmEnter, leave: FM.fmLeave },
   contact: { ch: 5, layer: 'film', seq: 'film2', hold: 1 },
@@ -220,7 +225,7 @@ if (import.meta.env.DEV) window.__w = world;
 const num = { v: 0 };
 const setLoad = (f) => gsap.to(num, { v: f * 100, duration: 0.4, overwrite: true, onUpdate: () => { $('loadnum').textContent = Math.round(num.v); $('loadbar').style.transform = `scaleX(${num.v / 100})`; } });
 
-V.villaInit(); E.engInit(); G.galleryInit(); stepsInit();
+V.villaInit(); E.engInit(); G.galleryInit(); W.worksInit(); stepsInit();
 Nav.navInit({ sections: SECTIONS, goTo, onMenu: (open) => (open ? lenis.stop() : lenis.start()) });
 const nums = () => document.querySelectorAll('[data-num]').forEach((el) => { el.textContent = fmtNum(+el.dataset.num); });
 nums(); onLang(nums);

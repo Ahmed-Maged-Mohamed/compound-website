@@ -198,6 +198,91 @@
       </div>
     </section>
 
+    <!-- II · QUANTITY SURVEY (real: the Revit model drawn in three states, BOQ read from it) -->
+    <section id="qs" class="sec work" style="--h:360vh">
+      <div class="sticky">
+        <div class="stills" id="qsStills"></div>
+        <div class="sheet side">
+          <p class="kicker" data-i18n="qsEyebrow">Quantity survey · from the model</p>
+          <h2 data-i18n-html="qsTitle">Measured<br/><em>by the model.</em></h2>
+          <p class="muted" data-i18n="qsLead">Scroll to build the frame of villa 150 B bar by bar. Every figure is read from Revit by the FirstOption MCP.</p>
+          <ol class="vs-views" id="qsStages"><li class="on" data-i18n="qsSt0">Concrete</li><li data-i18n="qsSt1">Frame bars</li><li data-i18n="qsSt2">Every bar</li></ol>
+          <div class="money"><small id="qsBigL">—</small><b id="qsBig">—</b><small id="qsBigS"></small></div>
+          <div class="chips" id="qsScale" role="group">
+            <button class="chip on" data-k="one" data-i18n="qsOne">1 villa</button>
+            <button class="chip" data-k="all" data-i18n="qsAll">× 239 villas</button>
+          </div>
+          <div class="kpis">
+            <div><small data-i18n="qsKConc">Concrete</small><b id="qsConc">—</b></div>
+            <div><small data-i18n="qsKRebar">Rebar</small><b id="qsRebar">—</b></div>
+            <div><small data-i18n="qsKForm">Formwork</small><b id="qsForm">—</b></div>
+            <div><small data-i18n="qsKBars">Bars modelled</small><b id="qsBars">—</b></div>
+          </div>
+          <p class="note" data-i18n="qsNote"></p>
+        </div>
+        <div class="sheet terminal wsheet">
+          <div class="term-head"><span data-i18n="qsBoq">Bill of quantities · read from Revit</span><i></i></div>
+          <div class="term-cmds" id="qsTabs"></div>
+          <div class="wscroll"><table class="wtable" id="qsTable"></table></div>
+          <div class="term-foot" id="qsDia"></div>
+        </div>
+        <p class="film-note" data-i18n="qsFilmNote"></p>
+      </div>
+    </section>
+
+    <!-- II · COORDINATION (real: Navisworks Manage 2026 clash views) -->
+    <section id="coord" class="sec work" style="--h:340vh">
+      <div class="sticky">
+        <div class="stills" id="clStills"></div>
+        <div class="sheet side">
+          <p class="kicker" data-i18n="clEyebrow">Coordination · Navisworks</p>
+          <h2 data-i18n-html="clTitle">149 clashes,<br/><em>caught before site.</em></h2>
+          <p class="muted" data-i18n="clLead">Structure, walls, rebar and services tested against each other in Navisworks. Scroll to fly to the worst ones.</p>
+          <ol class="vs-views" id="clStages"><li class="on" data-i18n="clSt0">Whole villa</li><li data-i18n="clSt1">Pipe × beam</li><li data-i18n="clSt2">Pipe × slab</li></ol>
+          <div class="kpis">
+            <div><small data-i18n="clKTotal">Clashes found</small><b id="clTotal">—</b></div>
+            <div><small data-i18n="clKBw">Builder’s work</small><b id="clBw">—</b></div>
+            <div><small data-i18n="clKDd">Design decision</small><b id="clDd">—</b></div>
+            <div><small data-i18n="clKOk">By design</small><b id="clOk">—</b></div>
+          </div>
+          <div class="split" id="clSplit"></div>
+          <p class="note" data-i18n="clNote"></p>
+        </div>
+        <div class="sheet terminal wsheet">
+          <div class="term-head"><span data-i18n="clViews">Navisworks Manage 2026 · 8 hard tests · 5 mm</span><i></i></div>
+          <div class="wscroll"><table class="wtable" id="clTable"></table></div>
+          <div class="term-foot">
+            <div><small data-i18n="clF1">Rebar × rebar</small><b>6</b></div>
+            <div><small data-i18n="clF2">Worst overlap</small><b>9 mm</b></div>
+            <div><small data-i18n="clF3">4D elements</small><b data-num="4120">4,120</b></div>
+          </div>
+        </div>
+        <p class="film-note" id="clCap"></p>
+      </div>
+    </section>
+
+    <!-- II · FILMS (screen recordings of the MCP at work, with AI site shots) -->
+    <section id="films" class="sec work" style="--h:260vh">
+      <div class="sticky">
+        <img class="fm-amb" id="fmAmb" alt="" />
+        <div class="sheet side">
+          <p class="kicker" data-i18n="fmEyebrow2">Recorded, not staged</p>
+          <h2 data-i18n-html="fmTitle2">Watch the AI<br/><em>do the work.</em></h2>
+          <p class="muted" data-i18n="fmLead2">Real screen recordings of Revit and Navisworks while Claude works through the FirstOption MCP.</p>
+          <ol class="fm-list" id="fmList"></ol>
+          <p class="note" data-i18n="fmNote2"></p>
+        </div>
+        <figure class="fm-stage">
+          <video id="fmVideo" playsinline muted preload="metadata"></video>
+          <figcaption>
+            <button id="fmPlay" class="play" type="button" aria-label="Play"><svg class="ic ic-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 2.3v11.4L13.6 8z" fill="currentColor"/></svg><svg class="ic ic-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z" fill="currentColor"/></svg></button>
+            <div class="fm-meta"><b id="fmTitle">—</b><span id="fmLine"></span><div class="fm-bar" id="fmBar"><i></i></div></div>
+            <button id="fmSound" class="chip" type="button" data-i18n="fmSoundOff">Sound off</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- III · 4D (aerial render + model) -->
     <section id="d4" class="sec pin">
       <div class="sheet side">
@@ -241,6 +326,38 @@
         <p class="note" data-i18n="d5Note">Indicative figures, not a final bill of quantities.</p>
       </div>
       <div id="batchCard" class="sheet card hidden"></div>
+    </section>
+
+    <!-- IV · CONTRACTOR INVOICING (calculation real, rates and programme demo) -->
+    <section id="ipc" class="sec work" style="--h:320vh">
+      <div class="sticky">
+        <div class="stills on-video"><video id="ipcBg" muted loop playsinline preload="none" poster="/work/site_pour.jpg"></video></div>
+        <div class="sheet side">
+          <p class="kicker" data-i18n="ipcEyebrow">Contractor invoicing</p>
+          <h2 data-i18n-html="ipcTitle">Paid for what<br/><em>is built.</em></h2>
+          <p class="muted" data-i18n="ipcLead">Each monthly certificate is % complete per stage × model quantities × rates, less retention and advance recovery.</p>
+          <div class="money"><small data-i18n="ipcKDue">Due · IPC-09</small><b id="ipcDue">—</b><small id="ipcOf"></small></div>
+          <div class="kpis">
+            <div><small data-i18n="ipcKGross">Work done to date</small><b id="ipcGross">—</b></div>
+            <div><small data-i18n="ipcKPct">Of the 150 B contract</small><b id="ipcPct">—</b></div>
+          </div>
+          <details class="pro">
+            <summary data-i18n="ipcStagesT">Certified by build stage</summary>
+            <div class="bars" id="ipcStages"></div>
+          </details>
+          <p class="note" data-i18n="ipcNote"></p>
+        </div>
+        <div class="sheet terminal wsheet">
+          <div class="term-head"><span data-i18n="ipcReg">Payment certificates · EGP million</span><i class="demo"></i></div>
+          <div class="wscroll"><table class="wtable" id="ipcTable"></table></div>
+          <div class="term-foot">
+            <div><small data-i18n="ipcF1">Contract</small><b id="ipcContract">—</b></div>
+            <div><small data-i18n="ipcKRet">Retention held</small><b id="ipcRet">—</b></div>
+            <div><small data-i18n="ipcF3">Rates</small><b class="demo" data-i18n="tag_demo">Demo</b></div>
+          </div>
+        </div>
+        <p class="film-note" data-i18n="ipcFilmNote"></p>
+      </div>
     </section>
 
     <!-- shared timeline for 4D + 5D -->

@@ -1,0 +1,111 @@
+{
+ "tolerance_mm": 5,
+ "tests": 8,
+ "total": 149,
+ "by_class": {
+  "Builders work": 98,
+  "Design decision": 45,
+  "By design": 6
+ },
+ "groups": [
+  {
+   "class": "Builders work",
+   "pair": "Walls x Pipes",
+   "n": 63,
+   "worst_mm": 78.4,
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "class": "Builders work",
+   "pair": "Floors x Pipes",
+   "n": 25,
+   "worst_mm": 96.3,
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "class": "Design decision",
+   "pair": "Structural Framing x Pipes",
+   "n": 13,
+   "worst_mm": 94.1,
+   "action": "Re-route below the beam soffit, or sleeve through the beam web with structural approval; never through a column"
+  },
+  {
+   "class": "Builders work",
+   "pair": "Walls x Pipe Fittings",
+   "n": 9,
+   "worst_mm": 69.6,
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "class": "Design decision",
+   "pair": "Structural Columns x Pipes",
+   "n": 8,
+   "worst_mm": 46.7,
+   "action": "Re-route below the beam soffit, or sleeve through the beam web with structural approval; never through a column"
+  },
+  {
+   "class": "Design decision",
+   "pair": "Structural Rebar x Pipe Fittings",
+   "n": 7,
+   "worst_mm": 6.3,
+   "action": "Sleeve + trimming bars around the slab penetration"
+  },
+  {
+   "class": "Design decision",
+   "pair": "Structural Rebar x Pipes",
+   "n": 6,
+   "worst_mm": 5.9,
+   "action": "Sleeve + trimming bars around the slab penetration"
+  },
+  {
+   "class": "By design",
+   "pair": "Floors x Plumbing Fixtures",
+   "n": 6,
+   "worst_mm": 21.4,
+   "action": "Fixture sits on the slab: approve"
+  },
+  {
+   "class": "Design decision",
+   "pair": "Structural Framing x Pipe Fittings",
+   "n": 4,
+   "worst_mm": 9.7,
+   "action": "Re-route below the beam soffit, or sleeve through the beam web with structural approval; never through a column"
+  },
+  {
+   "class": "Design decision",
+   "pair": "Pipes x Ducts",
+   "n": 3,
+   "worst_mm": 39.3,
+   "action": "Drop the pipe under the duct or offset the duct"
+  },
+  {
+   "class": "Design decision",
+   "pair": "Structural Columns x Pipe Fittings",
+   "n": 2,
+   "worst_mm": 14.4,
+   "action": "Re-route below the beam soffit, or sleeve through the beam web with structural approval; never through a column"
+  },
+  {
+   "class": "Design decision",
+   "pair": "Structural Columns x Plumbing Fixtures",
+   "n": 2,
+   "worst_mm": 8.0,
+   "action": "Move the fixture clear of the column face"
+  },
+  {
+   "class": "Builders work",
+   "pair": "Walls x Ducts",
+   "n": 1,
+   "worst_mm": 199.2,
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  }
+ ],
+ "images": [
+  "01_S-P1_StructuralFraming.png",
+  "02_S-P1_StructuralColumns.png",
+  "03_S-P1_Floors.png",
+  "04_R-P_StructuralRebar.png",
+  "05_M-M_Pipes.png",
+  "06_S-P2_Walls.png"
+ ]
+}

@@ -1,0 +1,505 @@
+{
+ "summary": {
+  "model": "MASAR1_Villa150B_FILM",
+  "date": "2026-11-26 15:20",
+  "villas_150B": 239,
+  "one": {
+   "concrete_m3": 129.2,
+   "rebar_t": 12.44,
+   "formwork_m2": 816.0,
+   "bars": 5422,
+   "rebar_kg_per_m3": 96.0,
+   "masonry_m2": 434.0,
+   "pipe_m": 189.0,
+   "duct_m": 24.0,
+   "conduit_m": 0.0,
+   "doors": 7,
+   "windows": 16,
+   "circuits": 31
+  },
+  "all": {
+   "concrete_m3": 30879.0,
+   "rebar_t": 2973.0,
+   "formwork_m2": 195024.0,
+   "bars": 1295858,
+   "masonry_m2": 103726.0,
+   "pipe_m": 45171.0,
+   "duct_m": 5736.0,
+   "conduit_m": 0.0,
+   "doors": 1673,
+   "windows": 3824,
+   "circuits": 7409
+  }
+ },
+ "concrete": [
+  {
+   "code": "C1",
+   "item": "RC isolated footings",
+   "part": "Foundations",
+   "n": 12,
+   "gross": 13.5,
+   "deduct": 0.0,
+   "net": 13.5
+  },
+  {
+   "code": "C2",
+   "item": "RC column necks (TOF to GF)",
+   "part": "Substructure",
+   "n": 12,
+   "gross": 2.7,
+   "deduct": 0.0,
+   "net": 2.7
+  },
+  {
+   "code": "C3",
+   "item": "RC columns",
+   "part": "Superstructure",
+   "n": 26,
+   "gross": 11.875,
+   "deduct": 0.0,
+   "net": 11.875
+  },
+  {
+   "code": "C6",
+   "item": "RC slab on grade 150 mm",
+   "part": "Substructure",
+   "n": 1,
+   "gross": 22.637,
+   "deduct": 0.0,
+   "net": 22.637
+  },
+  {
+   "code": "C7",
+   "item": "RC suspended slabs 160 mm",
+   "part": "Superstructure",
+   "n": 2,
+   "gross": 48.292,
+   "deduct": 5.03,
+   "net": 43.262
+  },
+  {
+   "code": "C10",
+   "item": "RC steps and string courses",
+   "part": "Superstructure",
+   "n": 5,
+   "gross": 4.042,
+   "deduct": 0.0,
+   "net": 4.042
+  },
+  {
+   "code": "C9",
+   "item": "RC plinth 450 mm",
+   "part": "Substructure",
+   "n": 1,
+   "gross": 1.456,
+   "deduct": 0.0,
+   "net": 1.456
+  },
+  {
+   "code": "C8",
+   "item": "RC balcony slabs 160 mm",
+   "part": "Superstructure",
+   "n": 2,
+   "gross": 3.5010000000000003,
+   "deduct": 0.0,
+   "net": 3.501
+  },
+  {
+   "code": "C4",
+   "item": "RC ground (tie) beams",
+   "part": "Substructure",
+   "n": 13,
+   "gross": 8.731,
+   "deduct": 0.0,
+   "net": 8.731
+  },
+  {
+   "code": "C5",
+   "item": "RC suspended beams",
+   "part": "Superstructure",
+   "n": 26,
+   "gross": 17.462,
+   "deduct": 0.0,
+   "net": 17.462
+  }
+ ],
+ "rebar_by_element": [
+  {
+   "element": "Slabs",
+   "kg": 6536.0,
+   "bars": 1232
+  },
+  {
+   "element": "Columns and necks",
+   "kg": 2876.0,
+   "bars": 2489
+  },
+  {
+   "element": "Footings",
+   "kg": 1421.0,
+   "bars": 528
+  },
+  {
+   "element": "Beams",
+   "kg": 1607.0,
+   "bars": 1173
+  }
+ ],
+ "rebar_by_dia": [
+  {
+   "dia": 8,
+   "kg": 1514.0,
+   "bars": 3020
+  },
+  {
+   "dia": 12,
+   "kg": 7674.0,
+   "bars": 1490
+  },
+  {
+   "dia": 16,
+   "kg": 3252.0,
+   "bars": 912
+  }
+ ],
+ "formwork": [
+  {
+   "element": "Slabs (soffit + edges)",
+   "m2": 455.9
+  },
+  {
+   "element": "Columns and necks",
+   "m2": 136.7
+  },
+  {
+   "element": "Footings (sides)",
+   "m2": 36.0
+  },
+  {
+   "element": "Beams (sides + soffit)",
+   "m2": 187.1
+  }
+ ],
+ "boq": [
+  {
+   "section": "A. Concrete works",
+   "code": "C1",
+   "item": "RC isolated footings",
+   "unit": "m3",
+   "qty": 13.5,
+   "qty_all": 3226.5
+  },
+  {
+   "section": "A. Concrete works",
+   "code": "C2",
+   "item": "RC column necks (TOF to GF)",
+   "unit": "m3",
+   "qty": 2.7,
+   "qty_all": 645.3
+  },
+  {
+   "section": "A. Concrete works",
+   "code": "C3",
+   "item": "RC columns",
+   "unit": "m3",
+   "qty": 11.875,
+   "qty_all": 2838.12
+  },
+  {
+   "section": "A. Concrete works",
+   "code": "C6",
+   "item": "RC slab on grade 150 mm",
+   "unit": "m3",
+   "qty": 22.637,
+   "qty_all": 5410.24
+  },
+  {
+   "section": "A. Concrete works",
+   "code": "C7",
+   "item": "RC suspended slabs 160 mm (net of 5.03 m3 counted twice at beams/columns)",
+   "unit": "m3",
+   "qty": 43.262,
+   "qty_all": 10339.62
+  },
+  {
+   "section": "A. Concrete works",
+   "code": "C10",
+   "item": "RC steps and string courses",
+   "unit": "m3",
+   "qty": 4.042,
+   "qty_all": 966.04
+  },
+  {
+   "section": "A. Concrete works",
+   "code": "C9",
+   "item": "RC plinth 450 mm",
+   "unit": "m3",
+   "qty": 1.456,
+   "qty_all": 347.98
+  },
+  {
+   "section": "A. Concrete works",
+   "code": "C8",
+   "item": "RC balcony slabs 160 mm",
+   "unit": "m3",
+   "qty": 3.501,
+   "qty_all": 836.74
+  },
+  {
+   "section": "A. Concrete works",
+   "code": "C4",
+   "item": "RC ground (tie) beams",
+   "unit": "m3",
+   "qty": 8.731,
+   "qty_all": 2086.71
+  },
+  {
+   "section": "A. Concrete works",
+   "code": "C5",
+   "item": "RC suspended beams",
+   "unit": "m3",
+   "qty": 17.462,
+   "qty_all": 4173.42
+  },
+  {
+   "section": "B. Formwork",
+   "code": "F1",
+   "item": "Slabs (soffit + edges) - contact area",
+   "unit": "m2",
+   "qty": 455.94,
+   "qty_all": 108969.66
+  },
+  {
+   "section": "B. Formwork",
+   "code": "F2",
+   "item": "Columns and necks - contact area",
+   "unit": "m2",
+   "qty": 136.69,
+   "qty_all": 32668.91
+  },
+  {
+   "section": "B. Formwork",
+   "code": "F3",
+   "item": "Footings (sides) - contact area",
+   "unit": "m2",
+   "qty": 36.0,
+   "qty_all": 8604.0
+  },
+  {
+   "section": "B. Formwork",
+   "code": "F4",
+   "item": "Beams (sides + soffit) - contact area",
+   "unit": "m2",
+   "qty": 187.14,
+   "qty_all": 44726.46
+  },
+  {
+   "section": "C. Reinforcement",
+   "code": "R1",
+   "item": "High-yield steel, Slabs (1,232 bars)",
+   "unit": "ton",
+   "qty": 6.536,
+   "qty_all": 1562.1
+  },
+  {
+   "section": "C. Reinforcement",
+   "code": "R2",
+   "item": "High-yield steel, Columns and necks (2,489 bars)",
+   "unit": "ton",
+   "qty": 2.876,
+   "qty_all": 687.36
+  },
+  {
+   "section": "C. Reinforcement",
+   "code": "R3",
+   "item": "High-yield steel, Footings (528 bars)",
+   "unit": "ton",
+   "qty": 1.421,
+   "qty_all": 339.62
+  },
+  {
+   "section": "C. Reinforcement",
+   "code": "R4",
+   "item": "High-yield steel, Beams (1,173 bars)",
+   "unit": "ton",
+   "qty": 1.607,
+   "qty_all": 384.07
+  },
+  {
+   "section": "D. Masonry",
+   "code": "M1",
+   "item": "MASAR-EXT-BLOCK-250 (103.6 m run)",
+   "unit": "m2",
+   "qty": 293.69,
+   "qty_all": 70191.91
+  },
+  {
+   "section": "D. Masonry",
+   "code": "M2",
+   "item": "MASAR-INT-BLOCK-150 (46.4 m run)",
+   "unit": "m2",
+   "qty": 139.91,
+   "qty_all": 33438.49
+  },
+  {
+   "section": "D. Masonry",
+   "code": "M0",
+   "item": "Masonry volume (net of 23.28 m3 inside columns, beams, slabs)",
+   "unit": "m3",
+   "qty": 71.13,
+   "qty_all": 17000.07
+  },
+  {
+   "section": "D. Masonry",
+   "code": "RF1",
+   "item": "Pitched roof, clay-tile-roof",
+   "unit": "m2",
+   "qty": 200.24,
+   "qty_all": 47857.36
+  },
+  {
+   "section": "E. Openings",
+   "code": "O1",
+   "item": "Doors (supply + fix)",
+   "unit": "nr",
+   "qty": 7,
+   "qty_all": 1673.0
+  },
+  {
+   "section": "E. Openings",
+   "code": "O2",
+   "item": "Windows (supply + fix)",
+   "unit": "nr",
+   "qty": 16,
+   "qty_all": 3824.0
+  },
+  {
+   "section": "F. MEP",
+   "code": "P1",
+   "item": "Pipe - Domestic Cold Water (4 sizes)",
+   "unit": "m",
+   "qty": 80.78,
+   "qty_all": 19306.42
+  },
+  {
+   "section": "F. MEP",
+   "code": "P2",
+   "item": "Pipe - Domestic Hot Water (3 sizes)",
+   "unit": "m",
+   "qty": 26.76,
+   "qty_all": 6395.64
+  },
+  {
+   "section": "F. MEP",
+   "code": "P3",
+   "item": "Pipe - Sanitary (6 sizes)",
+   "unit": "m",
+   "qty": 40.68,
+   "qty_all": 9722.52
+  },
+  {
+   "section": "F. MEP",
+   "code": "P4",
+   "item": "Pipe - Refrigerant (split units) (2 sizes)",
+   "unit": "m",
+   "qty": 40.98,
+   "qty_all": 9794.22
+  },
+  {
+   "section": "F. MEP",
+   "code": "P5",
+   "item": "Duct - Supply Air (3 sizes)",
+   "unit": "m",
+   "qty": 24.42,
+   "qty_all": 5836.38
+  },
+  {
+   "section": "F. MEP",
+   "code": "P6",
+   "item": "Duct sheet metal - Supply Air",
+   "unit": "m2",
+   "qty": 30.61,
+   "qty_all": 7315.79
+  },
+  {
+   "section": "F. MEP",
+   "code": "P7",
+   "item": "Pipe Fittings",
+   "unit": "nr",
+   "qty": 220,
+   "qty_all": 52580.0
+  },
+  {
+   "section": "F. MEP",
+   "code": "P8",
+   "item": "Duct Fittings",
+   "unit": "nr",
+   "qty": 7,
+   "qty_all": 1673.0
+  },
+  {
+   "section": "F. MEP",
+   "code": "P9",
+   "item": "Plumbing Fixtures",
+   "unit": "nr",
+   "qty": 21,
+   "qty_all": 5019.0
+  },
+  {
+   "section": "F. MEP",
+   "code": "P10",
+   "item": "Mechanical Equipment",
+   "unit": "nr",
+   "qty": 24,
+   "qty_all": 5736.0
+  },
+  {
+   "section": "F. MEP",
+   "code": "P11",
+   "item": "Air Terminals",
+   "unit": "nr",
+   "qty": 6,
+   "qty_all": 1434.0
+  },
+  {
+   "section": "F. MEP",
+   "code": "P12",
+   "item": "Lighting Fixtures",
+   "unit": "nr",
+   "qty": 58,
+   "qty_all": 13862.0
+  },
+  {
+   "section": "F. MEP",
+   "code": "P13",
+   "item": "Electrical Fixtures",
+   "unit": "nr",
+   "qty": 26,
+   "qty_all": 6214.0
+  },
+  {
+   "section": "F. MEP",
+   "code": "P14",
+   "item": "Electrical Equipment",
+   "unit": "nr",
+   "qty": 2,
+   "qty_all": 478.0
+  },
+  {
+   "section": "F. MEP",
+   "code": "P15",
+   "item": "Lighting Devices",
+   "unit": "nr",
+   "qty": 20,
+   "qty_all": 4780.0
+  },
+  {
+   "section": "F. MEP",
+   "code": "P16",
+   "item": "Electrical circuits (wired, per panel)",
+   "unit": "nr",
+   "qty": 31,
+   "qty_all": 7409.0
+  }
+ ]
+}

@@ -42,7 +42,7 @@ The built site is in `dist/` (about 36 MB with all film frames and models). Host
 - `src/film.js` — frame loader (coarse to fine) and the scroll-to-frame mapping (`SEQ`).
 - `src/xray.js` — the lens. `src/world.js` — Three.js world. `src/sale.js`, `engineering.js`, `timeline.js`, `fm.js` — the live sections.
 - `public/film/<id>/` — film frames, 1280×720 WebP. `public/film/<id>-m/` — 768×432 for phones.
-- `film-src/` — the source videos (not shipped). `tools/film_frames.sh` — turns a video into frames.
+- `film-src/` — the source videos (not part of the built site). `tools/film_frames.sh` — turns a video into frames.
 
 ## The dive
 

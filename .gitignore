@@ -1,6 +1,4 @@
 node_modules/
 dist/
-# source videos for the scroll film (large; kept outside the repo, frames are in public/film)
-film-src/
 .claude/
 Thumbs.db

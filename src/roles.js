@@ -78,10 +78,16 @@ function bwDraw() {
 }
 
 // ---------- the film box ----------
-const WATCH = { overview: 'F6_showreel', engineering: 'F1_dwg_bim', sheets: 'F2_rebar', coord: 'F4_navis', qs: 'F3_qs', ipc: 'F5_4d_ipc' };
+// the button under each side panel: the full film that proves the section
+const WATCH = { overview: 'F6_showreel', engineering: 'F1_dwg_bim', sheets: 'F2_rebar', coord: 'F4_navis', qs: 'F3_qs', ipc: 'F5_4d_ipc', assets: 'FM_iot' };
+// the card in the corner: the short version (public/work/shorts, film/kit/make_shorts.py) plays muted while the section is on screen
+const CARD = { overview: 'F6_showreel', engineering: 'F1_dwg_bim', coord: 'F4_navis', inspections: 'F2_rebar', qs: 'F3_qs', ipc: 'F5_4d_ipc', fm: 'FM_twin' };
+// engineering films open in full (public/work/films); the platform recordings open as their 1080p short
+const full = (f) => (f.startsWith('FM_') ? [`/work/shorts/${f}_hd.mp4`, `/work/shorts/${f}.jpg`] : [`/work/films/${f}.mp4`, `/work/films/${f}.jpg`]);
 function openFilm(f) {
-  const v = $('fbVideo'), box = $('filmBox');
-  if (!v.src.endsWith(`/work/films/${f}.mp4`)) { v.poster = `/work/films/${f}.jpg`; v.src = `/work/films/${f}.mp4`; }
+  const v = $('fbVideo'), box = $('filmBox'), [src, poster] = full(f);
+  document.querySelectorAll('.sec video[data-src]').forEach((x) => x.pause());
+  if (!v.src.endsWith(src)) { v.poster = poster; v.src = src; }
   box.dataset.film = f; fbText();
   box.classList.add('open'); box.setAttribute('aria-hidden', 'false');
   dispatchEvent(new CustomEvent('masar:modal', { detail: true }));
@@ -90,6 +96,7 @@ function openFilm(f) {
 function closeFilm() {
   const box = $('filmBox'); if (!box.classList.contains('open')) return;
   $('fbVideo').pause(); box.classList.remove('open'); box.setAttribute('aria-hidden', 'true');
+  document.querySelectorAll('.sec.active video[data-src]').forEach((x) => x.play().catch(() => {}));
   dispatchEvent(new CustomEvent('masar:modal', { detail: false }));
 }
 function fbText() { const f = $('filmBox').dataset.film; if (!f) return; const [a, b] = t('film_' + f); $('fbTitle').textContent = a; $('fbLine').textContent = b; }
@@ -103,6 +110,22 @@ export function rolesInit() {
     side.insertBefore(b, side.querySelector('.note') || null);
     b.addEventListener('click', () => openFilm(f));
   });
+  // the film cards
+  Object.entries(CARD).forEach(([sec, f]) => {
+    const host = document.querySelector(`#${sec} .sticky`) || $(sec); if (!host || host.querySelector('.fcard')) return;
+    const fig = document.createElement('figure'); fig.className = 'fcard';
+    fig.innerHTML = `<button type="button" class="v-open" data-film="${f}"><video muted loop playsinline preload="none" poster="/work/shorts/${f}.jpg" data-src="/work/shorts/${f}.mp4"></video><span class="fc-play" aria-hidden="true"></span></button><figcaption></figcaption>`;
+    host.appendChild(fig);
+  });
+  const caps = () => document.querySelectorAll('.fcard').forEach((fig) => { fig.querySelector('figcaption').textContent = t('film_' + fig.querySelector('[data-film]').dataset.film)[0] + ' · ' + t('fcWatch'); });
+  caps(); onLang(caps);
+  document.querySelectorAll('.v-open').forEach((b) => b.addEventListener('click', () => openFilm(b.dataset.film)));
+  // a section's short videos play while it is on screen (it carries .active), and stop when it leaves
+  const sync = (sec) => sec.querySelectorAll('video[data-src]').forEach((v) => {
+    if (sec.classList.contains('active') && !$('filmBox').classList.contains('open')) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  });
+  const mo = new MutationObserver((ms) => ms.forEach((m) => sync(m.target)));
+  document.querySelectorAll('.sec').forEach((sec) => { if (sec.querySelector('video[data-src]')) mo.observe(sec, { attributes: true, attributeFilter: ['class'] }); });
   $('fbClose').addEventListener('click', closeFilm);
   $('filmBox').addEventListener('click', (e) => { if (e.target.id === 'filmBox') closeFilm(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeFilm(); });

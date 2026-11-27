@@ -12,7 +12,7 @@ const $ = (id) => document.getElementById(id);
 export const FRAME = ['film1', 'contact'];
 export const ROLES = {
   buyer: ['film1', 'morph', 'units', 'villa', 'track', 'gallery', 'film2', 'contact'],         // the home, and the build of it
-  owner: ['film1', 'overview', 'd5', 'decisions', 'fm', 'contact'],                           // the developer: sales, money, decisions, operation
+  owner: ['film1', 'overview', 'd5', 'decisions', 'fm', 'assets', 'leasing', 'contact'],                           // the developer: sales, money, decisions, operation
   consultant: ['film1', 'engineering', 'coord', 'sheets', 'certify', 'inspections', 'contact'], // review, sign-off, certify, inspect
   contractor: ['film1', 'd4', 'buildwork', 'qs', 'ipc', 'contact'],                           // what to build next, what to set, order, claim
 };

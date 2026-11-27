@@ -57,6 +57,8 @@ const SECTIONS = {
   d5: { ch: 2, layer: 'live', enter: () => TL.tlEnter('d5') },
   decisions: { ch: 2, layer: 'still', warm: ['/work/clash/v1_beam.webp'], enter: RL.decEnter },
   fm: { ch: 2, layer: 'live', enter: () => FM.fmEnter(), leave: () => FM.fmLeave() },
+  assets: { ch: 2, layer: 'still' },   // asset intelligence: the AI agent on the digital twin (TEKNORA recording)
+  leasing: { ch: 2, layer: 'still' },  // leases drive occupancy (TEKNORA recording)
   engineering: { ch: 3, layer: 'film', seq: 'eng', enter: E.engEnter, leave: E.engLeave },
   coord: { ch: 3, layer: 'still', warm: ['/work/clash/v0_all.webp'], enter: W.clEnter, progress: W.clProgress },
   sheets: { ch: 3, layer: 'still', enter: W.shEnter, progress: W.shProgress, leave: W.shLeave },
@@ -371,7 +373,7 @@ async function preloadRest() {
   await pool(files(['eng', 'work'], pics).map((u) => () => img(u)), 6);                           // engineering, sheets, stills, posters
   await clips.e.rest();                                                                           // the engineering film
   if (filmSmall) return; // phones, slow or data-saving links: videos load when played, not ahead (mobile data)
-  await pool(files(['work'], (u) => u.endsWith('.mp4') && !u.includes('/films/')).map((u) => () => fetch(u).then((r) => r.blob()).catch(() => {})), 2); // the 1080p films stream when played
+  await pool(files(['work'], (u) => u.endsWith('.mp4') && !u.includes('/films/') && !u.includes('_hd')).map((u) => () => fetch(u).then((r) => r.blob()).catch(() => {})), 2); // the 1080p films stream when played
 }
 const film1Loaded = primed.then(preloadRest);
 // registered as soon as the opening screen lifts (not on 'load', which the background downloads keep delaying),

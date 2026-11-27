@@ -8,7 +8,7 @@ export const filmSmall = small;
 // On a slow link (Chrome reports < 6 Mbit/s) or with data saving, only every second frame loads; the film blends the
 // two loaded neighbours, so it still moves smoothly with half the download.
 const half = !!net.saveData || (net.downlink > 0 && net.downlink < 6);
-const BITMAPS = typeof createImageBitmap === 'function';
+const BITMAPS = typeof createImageBitmap === 'function' && !/[?&]nobmp/.test(location.search); // ?nobmp: A/B switch for measuring
 const canvas = document.getElementById('film');
 const ctx = canvas.getContext('2d', { alpha: false });
 

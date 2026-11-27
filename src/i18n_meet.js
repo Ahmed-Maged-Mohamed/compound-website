@@ -13,7 +13,7 @@ Object.assign(STR.en, {
   ch5: 'For the operator', sub5: 'After handover: the live twin, maintenance, the residents and the running cost', aud5: 'Operator · FM',
   ch6: 'The AI at work', sub6: 'Every film recorded while the AI did the work, and who stands behind it', aud6: 'AI at work',
   ch7: 'The next step', sub7: 'Book a visit or talk to us about your project', aud7: 'Next step',
-  r_owner: ['Developer', 'The money and the decisions: the whole project on one screen, cost on the timeline, and what waits for you.'],
+  r_owner: ['Developer', 'The money: the whole project on one screen, and the cost on the timeline.'],
   r_operator: ['Operator · FM', 'Running the compound after handover: the live twin, maintenance, the storeroom, the residents and the running cost.'],
   r_consultant: ['Consultant', 'The design: the drawings and the specification, coordination, shop-drawing review, certificates and inspections.'],
 
@@ -137,7 +137,7 @@ Object.assign(STR.ar, {
   ch5: 'للمشغّل', sub5: 'بعد التسليم: التوأم الحي والصيانة والسكان وتكلفة التشغيل', aud5: 'المشغّل · إدارة المرافق',
   ch6: 'الذكاء الاصطناعي وهو يعمل', sub6: 'كل الأفلام التي سُجّلت والذكاء الاصطناعي ينفّذ العمل، ومن يقف خلفه', aud6: 'الذكاء الاصطناعي',
   ch7: 'الخطوة التالية', sub7: 'احجز زيارة أو تحدّث معنا عن مشروعك', aud7: 'الخطوة التالية',
-  r_owner: ['المطوّر العقاري', 'المال والقرارات: المشروع كله في شاشة واحدة، والتكلفة على الخط الزمني، وما ينتظر قرارك.'],
+  r_owner: ['المطوّر العقاري', 'المال: المشروع كله في شاشة واحدة، والتكلفة على الخط الزمني.'],
   r_operator: ['المشغّل · إدارة المرافق', 'تشغيل الكمبوند بعد التسليم: التوأم الحي والصيانة والمخزن والسكان وتكلفة التشغيل.'],
   r_consultant: ['الاستشاري', 'التصميم: اللوحات والمواصفات، والتنسيق، ومراجعة لوحات التنفيذ، والمستخلصات، والاستلامات.'],
 

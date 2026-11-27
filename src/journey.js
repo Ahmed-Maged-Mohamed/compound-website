@@ -12,7 +12,7 @@ const $ = (id) => document.getElementById(id);
 export const FRAME = ['film1', 'contact'];
 export const ROLES = {
   buyer: ['film1', 'morph', 'units', 'villa', 'track', 'gallery', 'film2', 'contact'],                 // the home, and the build of it
-  owner: ['film1', 'overview', 'd5', 'decisions', 'contact'],                                         // the developer: sales, money, decisions
+  owner: ['film1', 'overview', 'd5', 'contact'],                                                     // the developer: sales and money
   consultant: ['film1', 'engineering', 'design', 'coord', 'sheets', 'certify', 'inspections', 'contact'], // design, review, sign-off, certify, inspect
   contractor: ['film1', 'd4', 'buildwork', 'qs', 'boq', 'ipc', 'contact'],                            // what to build next, what to set, order, claim
   operator: ['film1', 'fm', 'twin', 'assets', 'maint', 'ops', 'leasing', 'contact'],                  // after handover: assets, maintenance, residents, cost
@@ -60,12 +60,17 @@ export function setRole(r) {
 // ---------- the screen header: "Step 3 of 7 · Choose your villa" + the goal of that screen ----------
 const measureJh = () => { const jh = $('jh'); if (jh.offsetHeight) document.documentElement.style.setProperty('--jhb', `${Math.ceil(jh.offsetTop + jh.offsetHeight) + 8}px`); };
 addEventListener('resize', () => requestAnimationFrame(measureJh));
+// the bottom bar's height: everything anchored to the bottom of the screen sits above it (style.css --exb)
+const measureExp = () => { const ex = $('exp'); document.documentElement.style.setProperty('--exb', `${ex && getComputedStyle(ex).display !== 'none' ? Math.ceil(ex.offsetHeight) : 0}px`); };
+addEventListener('resize', () => requestAnimationFrame(measureExp));
 export function setStep(id) {
   if (!role) return;
   at = id;
   const k = steps.indexOf(id);
   $('jhStep').textContent = `${fill(t('jStep'), { k: fmtNum(k + 1), n: fmtNum(steps.length) })} · ${title(id)}`;
   $('jhGoal').innerHTML = `<b class="jh-sum">${t('jhSum')}</b> `; $('jhGoal').append(goal(id));
+  const ex = $('exp'); $('expSum').textContent = goal(id); ex.classList.remove('in'); void ex.offsetWidth; ex.classList.add('in');
+  requestAnimationFrame(measureExp);
   if (role !== 'all') { $('chNum').textContent = `${fmtNum(k + 1)}/${fmtNum(steps.length)}`; $('chName').textContent = roleName(); } // the one page shows its part in the top bar (main.js)
   $('jhPrev').disabled = k <= 0; $('jhNext').disabled = k >= steps.length - 1;
   const jh = $('jh'); jh.classList.remove('in'); void jh.offsetWidth; jh.classList.add('in');

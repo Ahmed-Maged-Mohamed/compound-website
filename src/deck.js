@@ -18,7 +18,7 @@ import './i18n_meet.js';
 // imported here). Keep the two in step.
 const ROLES = {
   buyer: ['film1', 'morph', 'units', 'villa', 'track', 'gallery', 'film2', 'contact'],
-  owner: ['film1', 'overview', 'd5', 'decisions', 'contact'],
+  owner: ['film1', 'overview', 'd5', 'contact'],
   consultant: ['film1', 'engineering', 'design', 'coord', 'sheets', 'certify', 'inspections', 'contact'],
   contractor: ['film1', 'd4', 'buildwork', 'qs', 'boq', 'ipc', 'contact'],
   operator: ['film1', 'fm', 'twin', 'assets', 'maint', 'ops', 'leasing', 'contact'],
@@ -69,7 +69,7 @@ const MEDIA = {
   track: [SHOT],
   gallery: [...['air', 'lagoon', 'lagoon-side', 'living', 'model'].map((f) => I(`/gallery/${f}.jpg`)), SHOT],
   film2: [V('/work/deck/evening.mp4', '/work/deck/evening.jpg'), SHOT],
-  overview: [SHOT], d5: [SHOT], decisions: [SHOT, I('/work/clash/v1_beam.webp')],
+  overview: [SHOT], d5: [SHOT],
   engineering: [V('/work/deck/villa_apart.mp4', '/work/deck/villa_apart.jpg'), ...['structure', 'mep', 'infra'].map((f) => I(`/eng/${f}.jpg`)), SHOT],
   design: [...DRAW.map(D), SHOT],
   coord: [SHOT, ...['v0_all', 'v1_beam', 'v3_slab'].map((f) => I(`/work/clash/${f}.webp`)), V('/work/shorts/F4_navis.mp4', '/work/shorts/F4_navis.jpg')],

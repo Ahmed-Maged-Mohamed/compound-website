@@ -57,7 +57,6 @@ const SECTIONS = {
   film2: { ch: 1, layer: 'film', seq: 'film2' },
   overview: { ch: 2, layer: 'still', warm: ['/aerial/day.jpg'], enter: RL.ovEnter },
   d5: { ch: 2, layer: 'live', enter: () => TL.tlEnter('d5') },
-  decisions: { ch: 2, layer: 'still', warm: ['/work/clash/v1_beam.webp'], enter: RL.decEnter },
   engineering: { ch: 3, layer: 'film', seq: 'eng', enter: E.engEnter, leave: E.engLeave },
   design: { ch: 3, layer: 'still', enter: MT.dsEnter, progress: MT.dsProgress },      // the consultant's drawings + specification
   coord: { ch: 3, layer: 'still', warm: ['/work/clash/v0_all.webp'], enter: W.clEnter, progress: W.clProgress },

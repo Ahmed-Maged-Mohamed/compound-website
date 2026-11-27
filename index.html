@@ -39,6 +39,8 @@
   <div id="shade" aria-hidden="true"></div>
   <!-- the audience of the part on screen, written down the side (Developer, Consultant ...) -->
   <div id="strip" aria-hidden="true"><span id="stripNo"></span><span id="stripName"></span></div>
+  <!-- the explanation of the screen on show, along the bottom of the page (desktop; phones show it in the step header) -->
+  <div id="exp" aria-live="polite"><b id="expK" data-i18n="jhSum">This screen</b><p id="expSum"></p></div>
   <div id="grain" aria-hidden="true"></div>
 
   <!-- chapter card / stage veil -->
@@ -428,27 +430,7 @@
         </div>
       </div>
     </section>
-    <section id="decisions" class="sec work" style="--h:250vh">
-      <div class="sticky">
-        <div class="stills" id="decStill"></div>
-        <div class="sheet side">
-          <p class="kicker" data-i18n="decEyebrow"></p>
-          <h2 data-i18n-html="decTitle"></h2>
-          <p class="muted" data-i18n="decLead"></p>
-          <div class="kpis">
-            <div><small data-i18n="decK1"></small><b id="decN">—</b></div>
-            <div><small data-i18n="decK2"></small><b id="decV">—</b></div>
-            <div><small data-i18n="decK3"></small><b id="decCost">—</b></div>
-            <div><small data-i18n="decK4"></small><b id="decDays">—</b></div>
-          </div>
-          <p class="note" data-i18n="decNote"></p>
-        </div>
-        <div class="sheet terminal wsheet">
-          <div class="term-head"><span data-i18n="decHead"></span><i class="demo"></i></div>
-          <div class="wscroll"><table class="wtable" id="decTable"></table></div>
-        </div>
-      </div>
-    </section>
+
     <section id="certify" class="sec work" style="--h:250vh">
       <div class="sticky">
         <div class="stills" id="cerStill"></div>

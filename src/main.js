@@ -346,7 +346,8 @@ lenis.stop();
 //    of the arrival film and of the room film, and the map. It never waits more than GATE_MAX.
 // 2. Nothing else is requested until the page's load event has fired, so the browser tab stops showing "loading".
 // 3. Then the film on screen loads in full, and everything else downloads quietly in page order: three files at a
-//    time, waiting while a film is playing or the tab is hidden (so playback never fights the downloads).
+//    time, waiting while a film is playing, the page is moving or the tab is hidden (playback and scrolling never
+//    fight the downloads).
 // 4. public/sw.js keeps it all on the device, so the next visit opens at once.
 let revealed = false;
 const GATE_MAX = 25000;
@@ -376,7 +377,11 @@ clips.s.one(0).then(() => {
 const img = (u) => new Promise((r) => { const i = new Image(); i.decoding = 'async'; i.onload = i.onerror = r; i.src = u; });
 const files = (dirs, test) => dirs.flatMap((d) => PRELOAD[d] || []).filter(test);
 const filmPlaying = () => [...document.querySelectorAll('#filmBox video, #films video')].some((v) => !v.paused && !v.ended);
-const quiet = async () => { while (document.hidden || filmPlaying()) await new Promise((r) => setTimeout(r, 1500)); };
+// ... and while the page is moving (a visitor scrolling, or the tour): measured on the live site, downloads running
+// during a scroll film cost a 50-100 ms hiccup about once a second, with nothing blocking in the page's own code.
+let lastMove = 0;
+lenis.on('scroll', () => { lastMove = performance.now(); });
+const quiet = async () => { while (document.hidden || filmPlaying() || performance.now() - lastMove < 700) await new Promise((r) => setTimeout(r, 350)); };
 const gently = (fns) => pool(fns.map((f) => async () => { await quiet(); await f(); }), 3);
 async function preloadRest() {
   await afterLoad;

@@ -18,6 +18,8 @@ import * as Nav from './nav.js';
 import * as G from './gallery.js';
 import * as W from './works.js';
 import * as RL from './roles.js';
+import './i18n_meet.js';
+import * as MT from './meet.js';
 import { stepsInit, stepsUpdate, stepsReset, stepsFit } from './steps.js';
 import * as J from './journey.js';
 import * as Auto from './autoplay.js';
@@ -45,7 +47,7 @@ document.addEventListener('click', (e) => {
 // layer: 'film' (scroll film canvas) | 'still' (the section brings its own renders) | 'live' (aerial render + model markers)
 const SECTIONS = {
   // One page in four parts, one per audience (27 Nov restructure): each section answers a question that role asks.
-  // I home buyer · II developer · III consultant · IV contractor · V the next step
+  // I home buyer · II developer · III consultant · IV contractor · V operator · VI the AI at work · VII the next step
   film1: { ch: 1, layer: 'film', seq: 'film1' },
   morph: { ch: 1, layer: 'film', seq: 'morph', progress: morph },
   units: { ch: 1, layer: 'live', enter: () => S.unitsEnter(), leave: () => S.unitsLeave() },
@@ -56,10 +58,8 @@ const SECTIONS = {
   overview: { ch: 2, layer: 'still', warm: ['/aerial/day.jpg'], enter: RL.ovEnter },
   d5: { ch: 2, layer: 'live', enter: () => TL.tlEnter('d5') },
   decisions: { ch: 2, layer: 'still', warm: ['/work/clash/v1_beam.webp'], enter: RL.decEnter },
-  fm: { ch: 2, layer: 'live', enter: () => FM.fmEnter(), leave: () => FM.fmLeave() },
-  assets: { ch: 2, layer: 'still' },   // asset intelligence: the AI agent on the digital twin (TEKNORA recording)
-  leasing: { ch: 2, layer: 'still' },  // leases drive occupancy (TEKNORA recording)
   engineering: { ch: 3, layer: 'film', seq: 'eng', enter: E.engEnter, leave: E.engLeave },
+  design: { ch: 3, layer: 'still', enter: MT.dsEnter, progress: MT.dsProgress },      // the consultant's drawings + specification
   coord: { ch: 3, layer: 'still', warm: ['/work/clash/v0_all.webp'], enter: W.clEnter, progress: W.clProgress },
   sheets: { ch: 3, layer: 'still', enter: W.shEnter, progress: W.shProgress, leave: W.shLeave },
   certify: { ch: 3, layer: 'still', warm: ['/eng/structure.jpg'], enter: RL.cerEnter },
@@ -67,27 +67,36 @@ const SECTIONS = {
   d4: { ch: 4, layer: 'live', enter: () => TL.tlEnter('d4') },
   buildwork: { ch: 4, layer: 'still', warm: ['/work/clash/v3_slab.webp'], enter: RL.bwEnter },
   qs: { ch: 4, layer: 'still', warm: ['/work/qs/s0.webp'], enter: W.qsEnter, progress: W.qsProgress },
+  boq: { ch: 4, layer: 'still', enter: MT.xlEnter, progress: MT.xlProgress, leave: MT.xlLeave },  // the Excel workbook
   ipc: { ch: 4, layer: 'still', warm: ['/work/site_pour.jpg'], enter: W.ipcEnter, leave: W.ipcLeave },
-  films: { ch: 5, layer: 'still', enter: RL.fsEnter },  // V · the AI at work: every film on one player
-  contact: { ch: 6, layer: 'film', seq: 'film2', hold: 1 },
+  // V · the operator, after handover (review meeting 27 Nov: facility management was too thin)
+  fm: { ch: 5, layer: 'live', enter: () => FM.fmEnter(), leave: () => FM.fmLeave() },
+  twin: { ch: 5, layer: 'live', enter: () => TW.twinEnter(), leave: () => TW.twinLeave() },
+  assets: { ch: 5, layer: 'still' },   // asset intelligence: the AI agent on the digital twin (TEKNORA recording)
+  maint: { ch: 5, layer: 'still', warm: ['/aerial/night.jpg'], enter: MT.mtEnter, leave: MT.mtLeave },
+  ops: { ch: 5, layer: 'still', warm: ['/aerial/night.jpg'], enter: MT.opEnter, progress: MT.opProgress },
+  leasing: { ch: 5, layer: 'still' },  // leases drive occupancy (TEKNORA recording)
+  films: { ch: 6, layer: 'still', enter: RL.fsEnter },  // VI · the AI at work: every film on one player
+  why: { ch: 6, layer: 'still', warm: ['/aerial/day.jpg'], enter: MT.whyEnter },
+  contact: { ch: 7, layer: 'film', seq: 'film2', hold: 1 },
 };
-const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 let current = null, shown = null, worldReady = false, pendingEnter = null, cardTimer = null, jumping = false;
 let ORDER = Object.keys(SECTIONS); // the visitor's path (journey.js); every section until one is chosen
 let triggers = [];
 
 // The map layer (three.js, the model, unit picker, timeline, FM) is its own chunk (live.js). It loads behind the
 // film, and only when the visitor's path has a map screen.
-let world = { paused: true }, S = null, TL = null, FM = null, liveLoading = null;
+let world = { paused: true }, S = null, TL = null, FM = null, TW = null, liveLoading = null;
 function loadLive() {
   return liveLoading ??= import('./live.js').then(async (m) => {
-    ({ S, TL, FM } = m);
+    ({ S, TL, FM, TW } = m);
     m.world.paused = world.paused; world = m.world;
     if (import.meta.env.DEV) window.__w = world;
     m.start();
     await m.loadWorld();
     await S.unitsInit();
-    TL.tlInit(); FM.fmInit();
+    TL.tlInit(); FM.fmInit(); TW.twinInit();
     // draw the map once now, behind the opening screen: shaders compile and buffers upload here, not on the
     // first frame of the map screen (that was a 0.3 s freeze)
     try { world.renderer.render(world.scene, world.camera); } catch (e) { /* the map still draws on its own screen */ }
@@ -329,7 +338,7 @@ $('leadForm').addEventListener('submit', (e) => {
 const num = { v: 0 };
 const setLoad = (f) => gsap.to(num, { v: f * 100, duration: 0.4, overwrite: true, onUpdate: () => { $('loadnum').textContent = Math.round(num.v); $('loadbar').style.transform = `scaleX(${num.v / 100})`; } });
 
-V.villaInit(); E.engInit(); G.galleryInit(); W.worksInit(); RL.rolesInit(); stepsInit();
+V.villaInit(); E.engInit(); G.galleryInit(); W.worksInit(); RL.rolesInit(); MT.howInit(); MT.meetInit(); stepsInit();
 Nav.navInit({ sections: SECTIONS, goTo: (id) => { Auto.pause(false); goTo(id); }, onMenu: (open) => { if (open) { Auto.pause(false); lenis.stop(); } else lenis.start(); }, onPaths: choosePath, titleOf: (id) => J.title(id) });
 J.journeyInit({ ids: Object.keys(SECTIONS), estimateOf: (id) => Auto.estimate(id), pick: startJourney });
 Auto.autoInit({ lenis, order: () => ORDER, current: () => current || ORDER[0], layer: (id) => SECTIONS[id].layer, onState: (on, byUser) => J.setAuto(on, byUser) });

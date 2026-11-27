@@ -11,11 +11,12 @@ const $ = (id) => document.getElementById(id);
 // exactly ONE part: nothing is shown to two audiences. checkViews() fails loudly in development if that is broken.
 export const FRAME = ['film1', 'contact'];
 export const ROLES = {
-  buyer: ['film1', 'morph', 'units', 'villa', 'track', 'gallery', 'film2', 'contact'],         // the home, and the build of it
-  owner: ['film1', 'overview', 'd5', 'decisions', 'fm', 'assets', 'leasing', 'contact'],                           // the developer: sales, money, decisions, operation
-  consultant: ['film1', 'engineering', 'coord', 'sheets', 'certify', 'inspections', 'contact'], // review, sign-off, certify, inspect
-  contractor: ['film1', 'd4', 'buildwork', 'qs', 'ipc', 'contact'],
-  ai: ['film1', 'films', 'contact'],                                                          // everyone: the AI at work                           // what to build next, what to set, order, claim
+  buyer: ['film1', 'morph', 'units', 'villa', 'track', 'gallery', 'film2', 'contact'],                 // the home, and the build of it
+  owner: ['film1', 'overview', 'd5', 'decisions', 'contact'],                                         // the developer: sales, money, decisions
+  consultant: ['film1', 'engineering', 'design', 'coord', 'sheets', 'certify', 'inspections', 'contact'], // design, review, sign-off, certify, inspect
+  contractor: ['film1', 'd4', 'buildwork', 'qs', 'boq', 'ipc', 'contact'],                            // what to build next, what to set, order, claim
+  operator: ['film1', 'fm', 'twin', 'assets', 'maint', 'ops', 'leasing', 'contact'],                  // after handover: assets, maintenance, residents, cost
+  ai: ['film1', 'films', 'why', 'contact'],                                                           // everyone: the AI at work, and who stands behind it
 };
 export function checkViews(all) {
   const seen = {};

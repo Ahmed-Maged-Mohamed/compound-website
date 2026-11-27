@@ -203,12 +203,12 @@
           </details>
         </div>
         <div class="sheet terminal" id="mcp">
-          <div class="term-head"><span>WideVues · Revit MCP</span><i></i></div>
+          <div class="term-head"><span>WideVues AI · Revit</span><i></i></div>
           <div class="term-cmds" id="mcpCmds"></div>
           <pre class="term-body" id="mcpOut"></pre>
           <div class="term-foot">
             <div><small data-i18n="manual">Manual</small><b id="tManual">—</b></div>
-            <div><small data-i18n="withMcp">With WideVues MCP</small><b id="tMcp">—</b></div>
+            <div><small data-i18n="withMcp">With WideVues AI</small><b id="tMcp">—</b></div>
             <div><small data-i18n="saved">Saved</small><b id="tSaved">—</b></div>
           </div>
         </div>
@@ -223,7 +223,7 @@
         <div class="sheet side">
           <p class="kicker" data-i18n="shEyebrow">Drawing sheets · from the model</p>
           <h2 data-i18n-html="shTitle">Drawn<br/><em>by the model.</em></h2>
-          <p class="muted" data-i18n="shLead">Reinforcement sheets of villa 150 B, made in Revit by the WideVues MCP: views, bar tags and the bar bending schedule. Scroll through the set, or click a sheet to read it.</p>
+          <p class="muted" data-i18n="shLead">Reinforcement sheets of villa 150 B, made in Revit by WideVues AI: views, bar tags and the bar bending schedule. Scroll through the set, or click a sheet to read it.</p>
           <ol class="fm-list" id="shList"></ol>
           <div class="kpis">
             <div><small data-i18n="shK1">Sheets in this set</small><b id="shN">—</b></div>
@@ -242,7 +242,7 @@
         <div class="sheet side">
           <p class="kicker" data-i18n="qsEyebrow">Quantity survey · from the model</p>
           <h2 data-i18n-html="qsTitle">Measured<br/><em>by the model.</em></h2>
-          <p class="muted" data-i18n="qsLead">Scroll to build the frame of villa 150 B bar by bar. Every figure is read from Revit by the WideVues MCP.</p>
+          <p class="muted" data-i18n="qsLead">Scroll to build the frame of villa 150 B bar by bar. Every figure is read from the Revit model by WideVues AI.</p>
           <ol class="vs-views" id="qsStages"><li class="on" data-i18n="qsSt0">Concrete</li><li data-i18n="qsSt1">Frame bars</li><li data-i18n="qsSt2">Every bar</li></ol>
           <div class="money"><small id="qsBigL">—</small><b id="qsBig">—</b><small id="qsBigS"></small></div>
           <div class="chips" id="qsScale" role="group">
@@ -298,7 +298,7 @@
       </div>
     </section>
 
-    <!-- II · FILMS (screen recordings of the MCP at work, with AI site shots) -->
+    <!-- II · FILMS (screen recordings of the AI at work, with AI site shots) -->
 
     <!-- III · 4D (aerial render + model) -->
     <section id="d4" class="sec pin">
@@ -534,6 +534,134 @@
           <ol class="flow"><li><i class="sw occ"></i><span data-i18n="lsL1"></span></li><li><i class="sw res"></i><span data-i18n="lsL2"></span></li><li><i class="sw vac"></i><span data-i18n="lsL3"></span></li><li><i class="sw mnt"></i><span data-i18n="lsL4"></span></li></ol>
           <p class="note" data-i18n="lsNote"></p>
         </div>
+      </div>
+    </section>
+
+    <!-- CONSULTANT · DESIGN DRAWINGS: the issued design set of villa 150 B + outline specification (meet.js) -->
+    <section id="design" class="sec work" style="--h:380vh">
+      <div class="sticky">
+        <figure class="sh-stage" id="dsStage"><button type="button" id="dsOpen" aria-label="Open the drawing"><img id="dsImg" alt="" decoding="async" /></button><figcaption id="dsCap"></figcaption><span class="stamp noted">P1 · <span data-i18n="revFor">For review</span></span></figure>
+        <div class="sheet side">
+          <p class="kicker" data-i18n="dsEyebrow"></p>
+          <h2 data-i18n-html="dsTitle"></h2>
+          <p class="muted" data-i18n="dsLead"></p>
+          <ol class="fm-list" id="dsList"></ol>
+          <div class="ds-spec"><p class="how-h" id="dsSpecH"></p><ul id="dsSpecL"></ul></div>
+          <a class="btn ghost" id="dsPdf" target="_blank" rel="noopener" data-i18n="dsPdf"></a>
+          <p class="note" data-i18n="dsNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTRACTOR · THE BOQ WORKBOOK, drawn like Excel (meet.js; data: public/data/boq_book.json) -->
+    <section id="boq" class="sec work" style="--h:330vh">
+      <div class="sticky">
+        <div class="xl" id="xl">
+          <div class="xl-bar"><i class="xl-ico" aria-hidden="true">X</i><b>MASAR1_150B_BOQ.xlsx</b><span>Excel</span></div>
+          <div class="xl-fx"><b id="xlRef">A1</b><i>fx</i><span id="xlVal"></span></div>
+          <div class="xl-grid" id="xlGrid" data-lenis-prevent></div>
+          <div class="xl-tabs" id="xlTabs"></div>
+        </div>
+        <div class="sheet side">
+          <p class="kicker" data-i18n="xlEyebrow"></p>
+          <h2 data-i18n-html="xlTitle"></h2>
+          <p class="muted" data-i18n="xlLead"></p>
+          <div class="kpis">
+            <div><small data-i18n="xlK1"></small><b id="xlK1">—</b></div>
+            <div><small data-i18n="xlK2"></small><b id="xlK2">—</b></div>
+            <div><small data-i18n="xlK3"></small><b id="xlK3">—</b></div>
+            <div><small data-i18n="xlK4"></small><b id="xlK4">—</b></div>
+          </div>
+          <a class="btn" href="/work/qs/MASAR1_150B_BOQ.xlsx" download data-i18n="xlDown"></a>
+          <p class="note" data-i18n="xlNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPERATOR · THE DIGITAL TWIN: every villa live on the map (twin.js, twin-sim.js; from Ahmed Sherif's branch) -->
+    <section id="twin" class="sec pin">
+      <div class="sheet side">
+        <p class="kicker" data-i18n="twEyebrow"></p>
+        <h2 data-i18n-html="twTitle"></h2>
+        <p class="muted" data-i18n="twLead"></p>
+        <div class="chips" id="twinChips">
+          <button class="chip on" data-m="power" data-i18n="mPower">Power</button>
+          <button class="chip" data-m="water" data-i18n="mWater">Water</button>
+          <button class="chip" data-m="tin" data-i18n="mTin">Indoor temp</button>
+          <button class="chip" data-m="occ" data-i18n="mOcc">Occupancy</button>
+          <button class="chip" data-m="alerts" data-i18n="mAlerts">Alerts</button>
+        </div>
+        <div class="tw-legend" id="twinLegend"></div>
+        <div class="tw-time">
+          <button type="button" class="chip on" id="twinLive"><i class="tw-rec"></i><span data-i18n="twLive">Live</span></button>
+          <input type="range" id="twinHour" min="0" max="23.99" step="0.25" value="12" data-i18n-label="twScrub" aria-label="Time of day" />
+          <span class="tw-clock"><b id="twinClock">—</b><small><span data-i18n="twOutside">Outside</span> <span id="twinOut">—</span></small></span>
+        </div>
+        <div class="kpis">
+          <div><small data-i18n="kLoad">Load now</small><b id="twLoad">—</b></div>
+          <div><small data-i18n="kFlow">Water flow</small><b id="twFlow">—</b></div>
+          <div><small data-i18n="kComfort">Homes in comfort</small><b id="twComfort">—</b></div>
+          <div><small data-i18n="kAlerts">Villas with alerts</small><b id="twAlerts">—</b></div>
+        </div>
+        <ul class="tw-feed" id="twinFeed"></ul>
+        <p class="note" data-i18n="twNote"></p>
+      </div>
+      <div id="twinCard" class="sheet card hidden"></div>
+    </section>
+
+    <!-- OPERATOR · PREDICTIVE MAINTENANCE: from sensor to work order, as a running sequence (meet.js) -->
+    <section id="maint" class="sec work" style="--h:260vh">
+      <div class="sticky">
+        <div class="stills" id="mtStills"></div>
+        <div class="mt-board">
+          <div class="mt-line" id="mtPulse"><i></i></div>
+          <div class="mt-cards" id="mtCards"></div>
+          <div class="mt-kpis" id="mtKpis"></div>
+        </div>
+        <div class="sheet side">
+          <p class="kicker" data-i18n="mtEyebrow"></p>
+          <h2 data-i18n-html="mtTitle"></h2>
+          <p class="muted" data-i18n="mtLead"></p>
+          <div class="mt-motto"><b data-i18n="mtMotto"></b><span data-i18n="mtMottoS"></span></div>
+          <p class="note" data-i18n="mtNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPERATOR · RUNNING THE COMPOUND: the operation proposal, parts 1 to 6 (meet.js) -->
+    <section id="ops" class="sec work" style="--h:400vh">
+      <div class="sticky">
+        <div class="stills" id="opStills"></div>
+        <div class="sheet side">
+          <p class="kicker" data-i18n="opEyebrow"></p>
+          <h2 data-i18n-html="opTitle"></h2>
+          <p class="muted" data-i18n="opLead"></p>
+          <div class="op-now">
+            <div class="chips op-tabs" id="opTabs"></div>
+            <ol class="op-steps" id="opSteps"></ol>
+            <p class="op-get"><b data-i18n="opGet"></b> <span id="opGetT"></span></p>
+          </div>
+          <p class="note" data-i18n="opNote"></p>
+        </div>
+        <div class="sheet terminal wsheet op-sheet" id="opSheet">
+          <div class="term-head"><span id="opHead"></span><em class="sample" data-i18n="sample"></em></div>
+          <div class="op-kpis" id="opKpis"></div>
+          <div class="wscroll"><table class="wtable" id="opTable"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY WIDEVUES: the credentials (meet.js) -->
+    <section id="why" class="sec work" style="--h:200vh">
+      <div class="sticky">
+        <div class="stills" id="whyStills"></div>
+        <div class="sheet side">
+          <p class="kicker" data-i18n="whyEyebrow"></p>
+          <h2 data-i18n-html="whyTitle"></h2>
+          <p class="muted" data-i18n="whyLead"></p>
+          <p class="note" data-i18n="whyNote"></p>
+        </div>
+        <div class="why-grid" id="whyGrid"></div>
       </div>
     </section>
 

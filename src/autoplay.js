@@ -4,7 +4,7 @@
 // Elements marked data-auto-safe (the play button, the view menu) do not count as taking over.
 const PACE = { film: 3.2, still: 6, live: 4 }; // seconds per screen height of scrolling
 const HOLD = { film: 0.6, still: 2.2, live: 5 }; // seconds held at the end of a section
-const HOLD_ID = { d4: 11, d5: 7, units: 5, fm: 6, films: 26, contact: 0 }; // films: long enough to watch the first film (the showreel, 24 s)
+const HOLD_ID = { d4: 11, d5: 7, units: 5, fm: 6, films: 26, twin: 8, maint: 9, ops: 4, contact: 0 }; // films: long enough to watch the first film (the showreel, 24 s)
 const lin = (x) => x;
 const ease = (x) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
 const $ = (id) => document.getElementById(id);

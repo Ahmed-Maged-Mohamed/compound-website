@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>MASAR 1 — the journey, A to Z</title>
+  <link rel="icon" href="/favicon.svg" />
+</head>
+<body>
+  <main id="deck" aria-live="polite"></main>
+  <header id="dkTop">
+    <a class="dk-brand" href="#1">MASAR<sup>1</sup></a>
+    <span id="dkPart"></span>
+    <nav>
+      <button type="button" id="dkIndexBtn" data-i18n="dkIndex">Contents</button>
+      <button type="button" id="langBtn">العربية</button>
+      <button type="button" id="dkFull" data-i18n="dkFull">Full screen</button>
+      <a id="dkSite" href="/" target="_blank" rel="noopener" data-i18n="dkSite">Open the site</a>
+    </nav>
+  </header>
+  <footer id="dkBot">
+    <button type="button" id="dkPrev" aria-label="Previous">‹</button>
+    <div id="dkBar"><i></i></div>
+    <span id="dkNum"></span>
+    <button type="button" id="dkNext" aria-label="Next">›</button>
+  </footer>
+  <div id="dkIndex" aria-hidden="true"><div class="dki-in"><button type="button" id="dkIndexClose" data-i18n="close">Close</button><ol id="dkIndexList"></ol></div></div>
+  <div id="dkZoom" aria-hidden="true"><button type="button" id="dkZoomClose" data-i18n="close">Close</button><div class="dz-pan"><img alt="" /></div></div>
+  <script type="module" src="/src/deck.js"></script>
+</body>
+</html>

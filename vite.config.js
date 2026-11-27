@@ -38,5 +38,6 @@ export default defineConfig({
   server: {
     watch: { usePolling: true, interval: 800, ignored: ['**/node_modules/**', '**/public/**', '**/film-src/**', '**/renders-*/**', '**/dist/**', '**/tools/**', '**/captures/**', '**/gen/**'] },
   },
-  build: { chunkSizeWarningLimit: 900 },
+  // two pages: the site, and its presentation (/deck/)
+  build: { chunkSizeWarningLimit: 900, rollupOptions: { input: { main: 'index.html', deck: 'deck/index.html' } } },
 });

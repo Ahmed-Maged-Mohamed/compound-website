@@ -1,0 +1,86 @@
+[
+ {
+  "no": "A-101",
+  "title": "Ground floor plan",
+  "title_ar": "مسقط الدور الأرضي",
+  "scale": "1:50"
+ },
+ {
+  "no": "A-102",
+  "title": "First floor plan",
+  "title_ar": "مسقط الدور الأول",
+  "scale": "1:50"
+ },
+ {
+  "no": "A-103",
+  "title": "Roof plan",
+  "title_ar": "مسقط السقف",
+  "scale": "1:50"
+ },
+ {
+  "no": "A-201",
+  "title": "South elevation",
+  "title_ar": "الواجهة الجنوبية",
+  "scale": "1:50"
+ },
+ {
+  "no": "A-202",
+  "title": "North elevation",
+  "title_ar": "الواجهة الشمالية",
+  "scale": "1:50"
+ },
+ {
+  "no": "A-203",
+  "title": "East elevation",
+  "title_ar": "الواجهة الشرقية",
+  "scale": "1:50"
+ },
+ {
+  "no": "A-204",
+  "title": "West elevation",
+  "title_ar": "الواجهة الغربية",
+  "scale": "1:50"
+ },
+ {
+  "no": "A-301",
+  "title": "Section A-A",
+  "title_ar": "قطاع أ-أ",
+  "scale": "1:50"
+ },
+ {
+  "no": "A-302",
+  "title": "Section B-B",
+  "title_ar": "قطاع ب-ب",
+  "scale": "1:50"
+ },
+ {
+  "no": "S-101",
+  "title": "Ground beams and columns",
+  "title_ar": "الكمرات الأرضية والأعمدة",
+  "scale": "1:50"
+ },
+ {
+  "no": "S-102",
+  "title": "First floor slab and beams",
+  "title_ar": "بلاطة وكمرات الدور الأول",
+  "scale": "1:50"
+ },
+ {
+  "no": "P-101",
+  "title": "Ground floor plumbing",
+  "title_ar": "الأعمال الصحية · الدور الأرضي",
+  "scale": "1:50"
+ },
+ {
+  "no": "E-101",
+  "title": "Ground floor power",
+  "title_ar": "القوى · الدور الأرضي",
+  "scale": "1:50"
+ },
+ {
+  "no": "E-102",
+  "title": "Ground floor lighting",
+  "title_ar": "الإنارة · الدور الأرضي",
+  "scale": "1:50"
+ }
+]

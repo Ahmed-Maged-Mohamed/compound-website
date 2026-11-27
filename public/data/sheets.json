@@ -18,7 +18,8 @@
    "scale": "1:7 / 1:15",
    "bars": 49,
    "kg": 174.8,
-   "review": "approved"
+   "review": "approved",
+   "element_ar": "القواعد: القاعدة F1 (نموذجية لـ F1..F16)"
   },
   {
    "no": "S-102",
@@ -33,7 +34,8 @@
    "scale": "1:8 / 1:12",
    "bars": 1704,
    "kg": 2675.25,
-   "review": "noted"
+   "review": "noted",
+   "element_ar": "الأعمدة: NC1 + C1، مجموعات الدور الأرضي و L01"
   }
  ],
  "review_note": "Review stamps are DEMO."

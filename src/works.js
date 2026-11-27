@@ -99,14 +99,14 @@ function shShow(k) {
   shAt = k; const s = SH.sheets[k], im = $('shImg');
   if (!im.src.endsWith(`/work/sheets/${s.no}.webp`)) { im.style.opacity = 0; im.onload = () => { im.style.opacity = 1; }; im.src = `/work/sheets/${s.no}.webp`; }
   im.alt = `${s.no} ${s.name}`;
-  $('shCap').textContent = [s.no, s.element, s.scale, s.bars ? `${n(s.bars)} ${t('shBars')}` : '', s.kg ? `${n(s.kg)} ${t('u_kg')}` : ''].filter(Boolean).join(' · ');
+  $('shCap').textContent = [s.no, (getLang() === 'ar' && s.element_ar) || s.element, s.scale, s.bars ? `${n(s.bars)} ${t('shBars')}` : '', s.kg ? `${n(s.kg)} ${t('u_kg')}` : ''].filter(Boolean).join(' · ');
   $('shPdf').href = `/work/sheets/${s.no}.pdf`;
   const st = $('shStamp'); st.textContent = s.review ? `${t('revBy')} · ${t('rev_' + s.review)}` : ''; st.className = `stamp ${s.review || ''}`;
   document.querySelectorAll('#shList button').forEach((b, i) => b.classList.toggle('on', i === k));
 }
 function shDraw() {
   if (!SH) return;
-  $('shList').innerHTML = SH.sheets.map((s, i) => `<li><button type="button" data-i="${i}"><i>${s.no}</i><b>${s.element}</b></button></li>`).join('');
+  $('shList').innerHTML = SH.sheets.map((s, i) => `<li><button type="button" data-i="${i}"><i>${s.no}</i><b>${(getLang() === 'ar' && s.element_ar) || s.element}</b></button></li>`).join('');
   $('shList').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => shShow(+b.dataset.i)));
   $('shN').textContent = n(SH.sheets.length); $('shMin').textContent = n(SH.sheets.reduce((a, x) => a + (x.bars || 0), 0));
   shShow(shAt);

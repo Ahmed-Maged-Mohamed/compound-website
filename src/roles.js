@@ -35,7 +35,7 @@ function ovDraw() {
   $('ovDec').textContent = n(D.design_items + D.variations.length);
   const comp = {}; U.forEach((u) => { const c = comp[u.compound || '—'] ||= { all: 0, sold: 0, reserved: 0, available: 0 }; c.all++; c[u.status] = (c[u.status] || 0) + 1; });
   $('ovTable').innerHTML = head([['ovC1'], ['ovC2', 1], ['ovC3', 1], ['ovC4', 1], ['ovC5', 1]]) + '<tbody>'
-    + Object.entries(comp).sort((a, b) => b[1].all - a[1].all).map(([k, c]) => `<tr><td>${esc(k)}</td><td class="num">${n(c.all)}</td><td class="num">${n(c.sold)}</td><td class="num">${n(c.reserved)}</td><td class="num">${n(c.available)}</td></tr>`).join('') + '</tbody>';
+    + Object.entries(comp).sort((a, b) => b[1].all - a[1].all).map(([k, c]) => `<tr><td>${esc(t('cmp_' + k) !== 'cmp_' + k ? t('cmp_' + k) : k)}</td><td class="num">${n(c.all)}</td><td class="num">${n(c.sold)}</td><td class="num">${n(c.reserved)}</td><td class="num">${n(c.available)}</td></tr>`).join('') + '</tbody>';
 }
 
 // ---------- developer · decisions ----------

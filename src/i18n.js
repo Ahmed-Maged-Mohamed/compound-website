@@ -625,6 +625,11 @@ Object.assign(STR.en, {
   clKDd: 'To the developer',
   clKOk: 'Closed · by design',
   laInfra: 'Roads, utilities and landscape',
+  d4Eyebrow: 'Contractor · this week\'s work',
+  d4Title: 'Build it<br/><em>in the right order.</em>',
+  d4Lead: 'Every villa is linked to its place in the programme. Drag the timeline or press play, and read what each batch on site does in the next two weeks.',
+  cmp_East: 'East',
+  cmp_West: 'West',
 });
 Object.assign(STR.ar, {
   nav_d4: 'أعمال الأسبوع · 4D',
@@ -645,6 +650,11 @@ Object.assign(STR.ar, {
   clKDd: 'للمطوّر',
   clKOk: 'مغلقة · مقصودة',
   laInfra: 'الطرق والمرافق وتنسيق الموقع',
+  d4Eyebrow: 'المقاول · أعمال الأسبوع',
+  d4Title: 'ابنِ<br/><em>بالترتيب الصحيح.</em>',
+  d4Lead: 'كل فيلا مرتبطة بمكانها في البرنامج الزمني. اسحب الشريط أو اضغط تشغيل، واقرأ ما تنفذه كل دفعة في الموقع خلال الأسبوعين القادمين.',
+  cmp_East: 'الشرقي',
+  cmp_West: 'الغربي',
 });
 
 let lang = 'en';

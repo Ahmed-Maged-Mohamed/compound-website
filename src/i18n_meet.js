@@ -10,6 +10,7 @@ import { STR } from './i18n.js';
 
 Object.assign(STR.en, {
   // parts: the operator comes after the contractor; the AI films and the next step move down one
+  sub2: 'The money: the whole project on one screen, and the cost on the timeline',
   ch5: 'For the operator', sub5: 'After handover: the live twin, maintenance, the residents and the running cost', aud5: 'Operator · FM',
   ch6: 'The AI at work', sub6: 'Every film recorded while the AI did the work, and who stands behind it', aud6: 'AI at work',
   ch7: 'The next step', sub7: 'Book a visit or talk to us about your project', aud7: 'Next step',
@@ -134,6 +135,7 @@ Object.assign(STR.en, {
 });
 
 Object.assign(STR.ar, {
+  sub2: 'المال: المشروع كله في شاشة واحدة، والتكلفة على الخط الزمني',
   ch5: 'للمشغّل', sub5: 'بعد التسليم: التوأم الحي والصيانة والسكان وتكلفة التشغيل', aud5: 'المشغّل · إدارة المرافق',
   ch6: 'الذكاء الاصطناعي وهو يعمل', sub6: 'كل الأفلام التي سُجّلت والذكاء الاصطناعي ينفّذ العمل، ومن يقف خلفه', aud6: 'الذكاء الاصطناعي',
   ch7: 'الخطوة التالية', sub7: 'احجز زيارة أو تحدّث معنا عن مشروعك', aud7: 'الخطوة التالية',

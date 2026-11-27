@@ -15,21 +15,27 @@ const canvas = document.getElementById('film');
 const ctx = canvas.getContext('2d', { alpha: false });
 
 class Clip {
-  constructor(id, n) { this.id = id; this.n = n; this.imgs = new Array(n).fill(null); this.started = false; this.bmp = new Map(); this.pending = new Set(); }
+  constructor(id, n) { this.id = id; this.n = n; this.imgs = new Array(n).fill(null); this.started = false; this.bmp = new Map(); this.pending = new Set(); this.center = -99; this.reach = 12; this.missed = 0; }
   // Decoded frames. Drawing an <img> that was only downloaded makes the browser decode it right then, on the main
   // thread (20-40 ms for a 1920 px frame): that is a stall on every new frame while scrubbing. So the frames around
   // the one on screen are decoded ahead, off the main thread, into ImageBitmaps; the ones left behind are freed
   // (a decoded 1920 px frame is 8 MB, so only a window of them is kept).
-  keep(center, radius = 9) {
+  // stride 2 decodes every second frame over twice the distance (the same number of pictures): drawFilm asks for
+  // it when the film moves too fast for every frame to be shown, or when the decoder fell behind. dir (+1 / -1)
+  // moves the window towards where the film is going.
+  keep(center, stride = 1, dir = 0, radius = 9) {
     if (!BITMAPS) return;
-    for (let i = Math.max(0, center - radius); i <= Math.min(this.n - 1, center + radius); i++) {
-      if (!this.imgs[i] || this.bmp.has(i) || this.pending.has(i)) continue;
-      this.pending.add(i);
-      // from the downloaded file (the browser cache answers), decoded off the main thread
-      fetch(this.url(i), { cache: 'force-cache' }).then((r) => r.blob()).then((bl) => createImageBitmap(bl)).then((b) => { this.pending.delete(i); if (Math.abs(i - this.center) <= radius + 3) this.bmp.set(i, b); else b.close(); }, () => this.pending.delete(i));
-    }
-    this.center = center;
-    for (const [i, b] of this.bmp) if (Math.abs(i - center) > radius + 3) { b.close(); this.bmp.delete(i); }
+    const mid = Math.min(this.n - 1, Math.max(0, center + dir * 3 * stride)), base = mid - (mid % stride);
+    this.center = mid; this.reach = (radius + 3) * stride;
+    for (let k = -radius; k <= radius; k++) this.decode(base + k * stride);
+    this.decode(this.n - 1); // the last frame is not always on the stride (decode() leaves it if it is out of reach)
+    for (const [i, b] of this.bmp) if (Math.abs(i - mid) > this.reach) { b.close(); this.bmp.delete(i); }
+  }
+  decode(i) {
+    if (i < 0 || i >= this.n || Math.abs(i - this.center) > this.reach || !this.imgs[i] || this.bmp.has(i) || this.pending.has(i)) return;
+    this.pending.add(i);
+    // from the downloaded file (the browser cache answers), decoded off the main thread
+    fetch(this.url(i), { cache: 'force-cache' }).then((r) => r.blob()).then((bl) => createImageBitmap(bl)).then((b) => { this.pending.delete(i); if (Math.abs(i - this.center) <= this.reach) { this.bmp.set(i, b); dirty = true; } else b.close(); }, () => this.pending.delete(i));
   }
   release() { this.center = -99; for (const b of this.bmp.values()) b.close(); this.bmp.clear(); }
   f(i) { return this.bmp.get(i) || this.imgs[i] || null; }
@@ -64,21 +70,26 @@ class Clip {
     this.started = true; this.gate = gate;
     return this.done = (async () => { await this.pass(16); await this.pass(8); await this.pass(4); await this.pass(2); if (!half) await this.pass(1); })();
   }
-  // the two frames around position x and how far x is between them. Decoded frames at most 2 apart come first:
-  // drawing one that only just arrived would decode it on the spot and stall the frame. While the clip is still
-  // loading coarse to fine, downloaded frames up to 4 apart are blended (a sixth of a second of the source).
+  // the two frames around position x (at most 4 apart, a sixth of a second of the source) and how far x is between
+  // them. Decoded frames come first: drawing one that was only downloaded would decode it on the spot and stall
+  // the frame. So when the decoded pair is missing, a decoded frame close by is held for the few milliseconds
+  // until its neighbours are ready; only with nothing decoded near x are the downloaded pictures drawn directly.
   pair(x) {
-    const dec = this.pairOf(x, (i) => this.bmp.get(i), 2); if (dec) return dec;
-    // one decoded frame next to x: hold it for the few milliseconds until its neighbour is decoded
-    const r = Math.round(x), one = this.bmp.get(r) || this.bmp.get(r === Math.floor(x) ? r + 1 : r - 1); if (one) return [one, null, 0];
-    return this.pairOf(x, (i) => this.imgs[i], 4) || [this.get(r), null, 0];
+    const i = Math.floor(x), dec = this.pairOf(x, (k) => this.bmp.get(k), 4);
+    if (dec && dec[3] <= 2) return dec;
+    // both frames are downloaded but not decoded yet: the decoder is behind (drawFilm eases the load for a moment)
+    if (BITMAPS && this.imgs[i] && this.imgs[Math.min(this.n - 1, i + 1)]) this.missed = performance.now();
+    if (dec) return dec;
+    const r = Math.round(x);
+    for (let d = 0; d <= 3; d++) { const one = this.bmp.get(r - d) || this.bmp.get(r + d); if (one) return [one, null, 0]; }
+    return this.pairOf(x, (k) => this.imgs[k], 4) || [this.get(r), null, 0];
   }
   pairOf(x, at, gap) {
     const i = Math.floor(x);
     for (let lo = i; lo >= Math.max(0, i - gap + 1); lo--) {
       const a = at(lo); if (!a) continue;
-      if (lo === x) return [a, null, 0];
-      for (let hi = lo + 1; hi <= Math.min(this.n - 1, lo + gap); hi++) { const b = at(hi); if (b && hi >= x) return [a, b, (x - lo) / (hi - lo)]; }
+      if (lo === x) return [a, null, 0, 0];
+      for (let hi = lo + 1; hi <= Math.min(this.n - 1, lo + gap); hi++) { const b = at(hi); if (b && hi >= x) return [a, b, (x - lo) / (hi - lo), hi - lo]; }
     }
     return null;
   }
@@ -112,7 +123,7 @@ export const SEQ = {
   eng: [{ clip: 'e', from: 0.1, to: 0.72 }],
 };
 
-let dirty = true, cur = { seq: 'film1', p: 0 }, shown = 0, lastKey = '', lastNear = 0, lastClip = null;
+let dirty = true, cur = { seq: 'film1', p: 0 }, shown = 0, lastKey = '', lastNear = 0, lastClip = null, lastX = 0, lastSeg = '', speed = 0;
 export const filmMobile = mobile;
 export const film = { frame: 0, total: 0, scene: 1 };
 export const seqClips = (seq) => SEQ[seq].map((s) => clips[s.clip]);
@@ -146,19 +157,19 @@ export function drawFilm() {
   if (Math.abs(cur.p - shown) < 0.0002) shown = cur.p;
   const segs = SEQ[cur.seq];
   const p = shown;
-  let a = null, b = null, mix = 0, idx = 0, si = 0;
+  let a = null, b = null, mix = 0, idx = 0, si = 0, x = 0;
   for (let k = 0; k < segs.length; k++) {
     const s = segs[k], c = clips[s.clip];
     if (p <= s.to || k === segs.length - 1) {
       const f = Math.min(1, Math.max(0, (p - s.from) / (s.to - s.from)));
       // between two frames: blend them, so slow scrolling does not step from frame to frame
-      const x = f * (c.n - 1); idx = Math.floor(x); si = k;
+      x = f * (c.n - 1); idx = Math.floor(x); si = k;
       [a, b, mix] = c.pair(x);
       break;
     }
     const nx = segs[k + 1];
     if (p < nx.from) { // hold: dissolve into the next clip's first frame
-      idx = c.n - 1; a = c.get(idx); b = clips[nx.clip].get(0); si = k;
+      idx = x = c.n - 1; a = c.get(idx); b = clips[nx.clip].get(0); si = k;
       mix = Math.min(1, Math.max(0, (p - s.to) / (nx.from - s.to)));
       mix = mix * mix * (3 - 2 * mix);
       break;
@@ -166,9 +177,14 @@ export function drawFilm() {
   }
   // decode ahead around the frame on screen (and across a join); free every other clip's decoded frames
   const cc = clips[segs[si].clip], near = new Set([cc]);
-  cc.keep(idx);
-  if (idx > cc.n - 10 && segs[si + 1]) { const nc = clips[segs[si + 1].clip]; nc.keep(0); near.add(nc); }
-  if (idx < 9 && segs[si - 1]) { const pc = clips[segs[si - 1].clip]; pc.keep(pc.n - 1); near.add(pc); }
+  // Every second frame is enough when the film moves about a frame per screen refresh (the ones between would not
+  // be shown), on a link that only loads every second frame, and for a moment after the decoder fell behind.
+  const seg = cur.seq + si, dx = seg === lastSeg ? x - lastX : 0; lastSeg = seg; lastX = x;
+  speed += (Math.abs(dx) - speed) * 0.25;
+  const stride = half || speed > 0.85 || performance.now() - cc.missed < 1200 ? 2 : 1, dir = Math.sign(dx);
+  cc.keep(idx, stride, dir);
+  if (idx > cc.n - 1 - 10 * stride && segs[si + 1]) { const nc = clips[segs[si + 1].clip]; nc.keep(0, stride, 1); near.add(nc); }
+  if (idx < 10 * stride && segs[si - 1]) { const pc = clips[segs[si - 1].clip]; pc.keep(pc.n - 1, stride, -1); near.add(pc); }
   if (near.size !== lastNear || cc !== lastClip) { Object.values(clips).forEach((c) => { if (!near.has(c) && c.bmp.size) c.release(); }); lastNear = near.size; lastClip = cc; }
   // the slate counts the clips, not the bridges: a bridge shows the last frame of the clip before it
   const bi = segs[si].bridge ? si - 1 : si, bn = clips[segs[bi].clip].n;

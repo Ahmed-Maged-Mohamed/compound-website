@@ -41,12 +41,17 @@ class Clip {
   }
 }
 
-export const clips = { s: new Clip('s', 61), a: new Clip('a', 80), b: new Clip('b', 61), c: new Clip('c', 80), m1: new Clip('m1', 61), m2: new Clip('m2', 61), e: new Clip('e', 61) };
+export const clips = { s: new Clip('s', 61), a: new Clip('a', 80), b: new Clip('b', 61), c: new Clip('c', 80), m1: new Clip('m1', 61), m2: new Clip('m2', 61), e: new Clip('e', 61),
+  sa: new Clip('sa', 12), ab: new Clip('ab', 18) };
 
 // A sequence maps a section's scroll progress to a frame. Between two segments the first one's last frame
 // dissolves into the next one's first frame.
 export const SEQ = {
-  film1: [{ clip: 's', from: 0.02, to: 0.2 }, { clip: 'a', from: 0.25, to: 0.64 }, { clip: 'b', from: 0.73, to: 0.95 }],
+  // The three AI clips do not end where the next one starts (the camera is ~10 % off), so a dissolve would show a
+  // double exposure. sa / ab are bridge frames that move the camera from one framing to the next
+  // (tools/film_bridges.py): the film runs on as one shot.
+  film1: [{ clip: 's', from: 0.02, to: 0.2 }, { clip: 'sa', from: 0.2, to: 0.25, bridge: true }, { clip: 'a', from: 0.25, to: 0.64 },
+    { clip: 'ab', from: 0.64, to: 0.73, bridge: true }, { clip: 'b', from: 0.73, to: 0.95 }],
   film2: [{ clip: 'c', from: 0.04, to: 0.92 }],
   // one room: drawing -> concrete shell (m1), shell -> finished home (m2). m1 ends on the frame m2 starts on.
   morph: [{ clip: 'm1', from: 0.08, to: 0.44 }, { clip: 'm2', from: 0.52, to: 0.9 }],
@@ -101,7 +106,9 @@ export function drawFilm() {
       break;
     }
   }
-  film.scene = si + 1; film.frame = idx + 1; film.total = clips[segs[si].clip].n;
+  // the slate counts the clips, not the bridges: a bridge shows the last frame of the clip before it
+  const bi = segs[si].bridge ? si - 1 : si, bn = clips[segs[bi].clip].n;
+  film.scene = segs.slice(0, bi + 1).filter((s) => !s.bridge).length; film.frame = bi === si ? idx + 1 : bn; film.total = bn;
   const key = `${cur.seq}:${si}:${idx}:${mix.toFixed(3)}:${a ? 1 : 0}`;
   if (key === lastKey && !dirty) return;
   lastKey = key; dirty = false;

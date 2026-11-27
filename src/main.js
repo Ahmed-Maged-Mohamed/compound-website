@@ -325,7 +325,7 @@ lenis.stop();
 // `primed`: enough of the opening film to start (every 8th frame of the dive, the first frame of the next two clips).
 // The loader stays up until it is done, then the default view starts. The rest of the opening film follows; other clips load when their screen is near.
 let revealed = false;
-const primed = clips.s.prime((f) => { if (!revealed) setLoad(f * 0.9); }).then(() => Promise.all([clips.a.one(0), clips.b.one(0)]));
+const primed = clips.s.prime((f) => { if (!revealed) setLoad(f * 0.9); }).then(() => Promise.all([clips.a.one(0), clips.b.one(0), clips.sa.prime(), clips.ab.prime()]));
 const reveal = () => { revealed = true; setLoad(1); return new Promise((res) => gsap.delayedCall(0.5, () => { $('loader').classList.add('done'); document.body.classList.add('ready'); res(); })); };
 clips.s.one(0).then(() => {
   layout();
@@ -333,4 +333,4 @@ clips.s.one(0).then(() => {
   // no chooser page: straight into the view named by the link (?for=consultant), or the default view
   primed.then(reveal).then(() => startJourney(J.savedRole()));
 });
-primed.then(() => clips.s.rest()).then(() => clips.a.rest()).then(() => clips.b.rest());
+primed.then(() => clips.s.rest()).then(() => clips.sa.rest()).then(() => clips.a.rest()).then(() => clips.ab.rest()).then(() => clips.b.rest());

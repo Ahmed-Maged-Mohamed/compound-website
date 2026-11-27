@@ -10,7 +10,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { applyLang, getLang, t, onLang, fmtNum } from './i18n.js';
-import { clips, seqClips, setFilm, drawFilm, film, filmMobile } from './film.js';
+import { clips, seqClips, setFilm, drawFilm, film, filmMobile, filmSmall } from './film.js';
 import * as E from './engineering.js';
 import * as V from './villa.js';
 import * as Nav from './nav.js';
@@ -218,7 +218,9 @@ function startJourney(r) {
   Object.values(SECTIONS).forEach((s) => { s.warmed = false; });
   layout(); contactCopy();
   Nav.setOrder(ORDER, r === 'all');
-  if (ORDER.some((id) => SECTIONS[id].layer === 'live')) primed.then(loadLive);
+  // the map (three.js + model + aerial pictures, ~7 MB) waits until the opening film is in, so the two do not
+  // share the connection; the screen before the map warms it anyway (warm), and it never waits more than 25 s
+  if (ORDER.some((id) => SECTIONS[id].layer === 'live')) Promise.race([film1Loaded, new Promise((r) => setTimeout(r, 25000))]).then(loadLive);
   // cover with the path's card (role, number of screens, the route), go to its start, uncover, then play by itself
   const veil = $('veil');
   clearTimeout(cardTimer); $('wipe').className = '';
@@ -255,7 +257,7 @@ onLang(() => { moStage = -1; });
 // The film canvas is clipped to a rounded window floating over a dim view of space; it tilts toward the pointer,
 // and grows to fill the screen as the dive starts. Click it (or scroll) to fall to the compound.
 const filmEl = $('film'), spaceEl = $('space'), pBtn = $('portalBtn');
-spaceEl.src = `/film/s${filmMobile ? '-m' : ''}/001.webp`;
+spaceEl.src = `/film/s${filmSmall ? '-m' : ''}/001.webp`;
 const REST = filmMobile ? { t: 0.1, r: 0.12, b: 0.52, l: 0.12 } : { t: 0.16, r: 0.07, b: 0.2, l: 0.57 };
 const tilt = { x: 0, y: 0, tx: 0, ty: 0 }; let lastG = -1;
 addEventListener('pointermove', (e) => { tilt.tx = e.clientX / innerWidth - 0.5; tilt.ty = e.clientY / innerHeight - 0.5; });
@@ -333,4 +335,4 @@ clips.s.one(0).then(() => {
   // no chooser page: straight into the view named by the link (?for=consultant), or the default view
   primed.then(reveal).then(() => startJourney(J.savedRole()));
 });
-primed.then(() => clips.s.rest()).then(() => clips.sa.rest()).then(() => clips.a.rest()).then(() => clips.ab.rest()).then(() => clips.b.rest());
+const film1Loaded = primed.then(() => clips.s.rest()).then(() => clips.sa.rest()).then(() => clips.a.rest()).then(() => clips.ab.rest()).then(() => clips.b.rest());

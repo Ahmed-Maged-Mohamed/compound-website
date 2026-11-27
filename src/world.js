@@ -19,7 +19,8 @@ const COMPOUND = { cx: 0.485, cy: 0.5, w: 0.5 };
 // ---------- renderer ----------
 const canvas = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, alpha: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, isMobile ? 1.5 : 2));
+// The model is drawn invisibly over a photo (only pins and status colours show), so a high pixel ratio buys nothing visible.
+renderer.setPixelRatio(Math.min(devicePixelRatio, isMobile ? 1.25 : 1.5));
 renderer.setSize(innerWidth, innerHeight);
 renderer.setClearColor(0x000000, 0);
 renderer.toneMapping = THREE.NoToneMapping;
@@ -40,11 +41,13 @@ const PICS = ['day', 'empty', 'night'];
 const pics = {};
 PICS.forEach((k) => { const im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; backdrop.appendChild(im); pics[k] = im; });
 let picsLoaded = false;
-function loadPics() {
+// the picture on screen first; the other two a few seconds later, ready before the timeline or the night view asks for them
+function loadPics(first) {
+  if (!pics[first].src) pics[first].src = '/aerial/' + first + '.jpg';
   if (picsLoaded) return; picsLoaded = true;
-  PICS.forEach((k) => { pics[k].src = '/aerial/' + k + '.jpg'; });
+  setTimeout(() => PICS.forEach((k) => { if (!pics[k].src) pics[k].src = '/aerial/' + k + '.jpg'; }), 4000);
 }
-export function setBackdrop(k) { loadPics(); PICS.forEach((n) => pics[n].classList.toggle('on', n === k)); world.pic = k; }
+export function setBackdrop(k) { loadPics(k); PICS.forEach((n) => pics[n].classList.toggle('on', n === k)); world.pic = k; }
 
 // the finished picture, projected onto model parts (the 4D timeline uses it to "build" villas over the empty site)
 const photoTex = new THREE.TextureLoader().load('/aerial/day.jpg');

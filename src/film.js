@@ -1,12 +1,19 @@
 // Scroll film: AI-video clips stored as frame sequences and drawn on a canvas, scrubbed by scroll.
 // Frames load coarse-to-fine, so the film is usable after the first few frames arrive.
+// Phones, and any visitor on a slow or data-saving connection, get the half-size frames (960 px instead of 1600).
+const net = navigator.connection || {};
 const mobile = matchMedia('(max-width: 820px)').matches;
+const small = mobile || !!net.saveData || /(^|-)(2g|3g)$/.test(net.effectiveType || '');
+export const filmSmall = small;
+// On a slow link (Chrome reports < 6 Mbit/s) or with data saving, only every second frame loads; the film blends the
+// two loaded neighbours, so it still moves smoothly with half the download.
+const half = !!net.saveData || (net.downlink > 0 && net.downlink < 6);
 const canvas = document.getElementById('film');
 const ctx = canvas.getContext('2d', { alpha: false });
 
 class Clip {
   constructor(id, n) { this.id = id; this.n = n; this.imgs = new Array(n).fill(null); this.started = false; }
-  url(i) { return `/film/${this.id}${mobile ? '-m' : ''}/${String(i + 1).padStart(3, '0')}.webp`; }
+  url(i) { return `/film/${this.id}${small ? '-m' : ''}/${String(i + 1).padStart(3, '0')}.webp`; }
   one(i) {
     return new Promise((res) => {
       if (this.imgs[i]) return res();
@@ -29,7 +36,19 @@ class Clip {
   prime(onProgress) { return this.pass(8, onProgress); }
   async rest() {
     if (this.started) return; this.started = true;
-    await this.pass(8); await this.pass(4); await this.pass(2); await this.pass(1);
+    await this.pass(8); await this.pass(4); await this.pass(2);
+    if (!half) await this.pass(1);
+  }
+  // the two loaded frames around position x (at most 2 apart) and how far x is between them
+  pair(x) {
+    const i = Math.floor(x);
+    for (let lo = i; lo >= Math.max(0, i - 1); lo--) {
+      if (!this.imgs[lo]) continue;
+      for (let hi = lo + 1; hi <= Math.min(this.n - 1, lo + 2); hi++) {
+        if (this.imgs[hi] && hi >= x) return [this.imgs[lo], this.imgs[hi], (x - lo) / (hi - lo)];
+      }
+    }
+    return [this.get(Math.round(x)), null, 0];
   }
   // nearest loaded frame to i
   get(i) {
@@ -65,7 +84,8 @@ export const film = { frame: 0, total: 0, scene: 1 };
 export const seqClips = (seq) => SEQ[seq].map((s) => clips[s.clip]);
 
 function size() {
-  const dpr = Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.5);
+  // the frames are 1600 px (960 on phones): a canvas bigger than that only costs fill rate, it adds no detail
+  const dpr = Math.min(devicePixelRatio || 1, small ? 1 : 1.25, (small ? 1440 : 2400) / innerWidth);
   canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr);
   dirty = true; lastKey = '';
 }
@@ -94,8 +114,8 @@ export function drawFilm() {
     if (p <= s.to || k === segs.length - 1) {
       const f = Math.min(1, Math.max(0, (p - s.from) / (s.to - s.from)));
       // between two frames: blend them, so slow scrolling does not step from frame to frame
-      const x = f * (c.n - 1); idx = Math.floor(x); a = c.get(idx); si = k;
-      if (c.imgs[idx] && c.imgs[idx + 1]) { b = c.imgs[idx + 1]; mix = x - idx; }
+      const x = f * (c.n - 1); idx = Math.floor(x); si = k;
+      [a, b, mix] = c.pair(x);
       break;
     }
     const nx = segs[k + 1];

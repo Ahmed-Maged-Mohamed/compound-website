@@ -1,5 +1,5 @@
 // Engineering work from the real model (Omar Raafat, FirstOption MCP): quantity survey, Navisworks coordination,
-// the films recorded while the MCP worked, and contractor invoicing.
+// drawing sheets and contractor invoicing. (The films open from roles.js.)
 // Each section follows the site's pattern: a full-screen picture or video, one side panel, one compact sheet.
 // Data: public/data/qs.json, clash.json, ipc.json. Media: public/work/.
 // REAL = read from the Revit / Navisworks model. Rates and the programme behind the invoices are DEMO (labelled on screen).
@@ -73,28 +73,6 @@ export function clProgress(p) {
   if (k !== clAt) { clAt = k; $('clCap').textContent = t('clCap' + k); }
 }
 
-// ---------- films ----------
-const FILMS = ['F6_showreel', 'F2_rebar', 'F3_qs', 'F4_navis', 'F5_4d_ipc', 'F1_dwg_bim'];
-let film = 0;
-function fmDraw(play) {
-  const v = $('fmVideo'), id = FILMS[film];
-  if (!v.src.endsWith(`/work/films/${id}.mp4`)) { v.poster = `/work/films/${id}.jpg`; v.src = `/work/films/${id}.mp4`; $('fmAmb').src = `/work/films/${id}.jpg`; $('fmBar').firstElementChild.style.width = '0'; }
-  if (play) v.play().catch(() => {});
-  $('fmTitle').textContent = t('film_' + id)[0]; $('fmLine').textContent = t('film_' + id)[1];
-  $('fmList').innerHTML = FILMS.map((f, i) => `<li><button type="button" class="${i === film ? 'on' : ''}" data-i="${i}"><i>${String(i + 1).padStart(2, '0')}</i><b>${t('film_' + f)[0]}</b></button></li>`).join('');
-  $('fmList').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { film = +b.dataset.i; fmDraw(true); }));
-  $('fmSound').textContent = t(v.muted ? 'fmSoundOff' : 'fmSoundOn');
-}
-function fmInit() {
-  const v = $('fmVideo'), toggle = () => (v.paused ? v.play().catch(() => {}) : v.pause());
-  $('fmPlay').addEventListener('click', toggle); v.addEventListener('click', toggle);
-  ['play', 'pause'].forEach((e) => v.addEventListener(e, () => $('fmPlay').classList.toggle('playing', !v.paused)));
-  v.addEventListener('timeupdate', () => { $('fmBar').firstElementChild.style.width = `${(v.currentTime / (v.duration || 1)) * 100}%`; });
-  v.addEventListener('ended', () => { film = (film + 1) % FILMS.length; fmDraw(true); });
-  $('fmBar').addEventListener('click', (e) => { const r = e.currentTarget.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width; v.currentTime = (document.dir === 'rtl' ? 1 - x : x) * (v.duration || 0); });
-  $('fmSound').addEventListener('click', () => { v.muted = !v.muted; $('fmSound').textContent = t(v.muted ? 'fmSoundOff' : 'fmSoundOn'); $('fmSound').classList.toggle('on', !v.muted); });
-}
-
 // ---------- invoicing ----------
 function ipcDraw() {
   if (!IPC) return;
@@ -123,6 +101,7 @@ function shShow(k) {
   im.alt = `${s.no} ${s.name}`;
   $('shCap').textContent = [s.no, s.element, s.scale, s.bars ? `${n(s.bars)} ${t('shBars')}` : '', s.kg ? `${n(s.kg)} ${t('u_kg')}` : ''].filter(Boolean).join(' · ');
   $('shPdf').href = `/work/sheets/${s.no}.pdf`;
+  const st = $('shStamp'); st.textContent = s.review ? `${t('revBy')} · ${t('rev_' + s.review)}` : ''; st.className = `stamp ${s.review || ''}`;
   document.querySelectorAll('#shList button').forEach((b, i) => b.classList.toggle('on', i === k));
 }
 function shDraw() {
@@ -156,12 +135,10 @@ export function worksInit() {
   document.querySelectorAll('#qsScale .chip').forEach((b) => b.addEventListener('click', () => { qsScale = b.dataset.k; qsDraw(); }));
   $('qsTabs').innerHTML = Object.keys(SEC).map((s) => `<button type="button" class="chip" data-s="${s}" data-i18n="${SEC[s]}">${t(SEC[s])}</button>`).join('');
   document.querySelectorAll('#qsTabs .chip').forEach((b) => b.addEventListener('click', () => { qsSection = b.dataset.s; qsDraw(); }));
-  fmInit(); shInit();
-  onLang(() => { qsDraw(); clDraw(); ipcDraw(); shDraw(); if ($('fmList').innerHTML) fmDraw(false); });
+  shInit();
+  onLang(() => { qsDraw(); clDraw(); ipcDraw(); shDraw(); });
 }
 export const qsEnter = () => { stills('qsStills', [0, 1, 2].map((i) => `/work/qs/s${i}.webp`)); return load().then(qsDraw); };
 export const clEnter = () => { stills('clStills', ['v0_all', 'v1_beam', 'v3_slab'].map((f) => `/work/clash/${f}.webp`)); return load().then(clDraw); };
 export const ipcEnter = () => { const v = $('ipcBg'); if (!v.src) v.src = '/work/site_pour.mp4'; v.play().catch(() => {}); return load().then(ipcDraw); };
 export const ipcLeave = () => $('ipcBg').pause();
-export const filmsEnter = () => fmDraw(true);
-export const filmsLeave = () => $('fmVideo').pause();

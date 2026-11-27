@@ -12,6 +12,8 @@ export const BATCHES = (() => {
   list.forEach((b) => { b.delay = delays[b.id] || 0; });
   return list;
 })();
+// the programme date the buyer's tracker and the contractor's look-ahead open on (SAMPLE, month index from START)
+export const TODAY = 22;
 export const TOTAL_MONTHS = Math.max(...BATCHES.map((b) => b.start + b.dur + b.delay)) + 1;
 
 // 5D (SAMPLE rates, EGP)

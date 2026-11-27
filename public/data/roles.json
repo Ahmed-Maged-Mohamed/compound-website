@@ -1,0 +1,1172 @@
+{
+ "note": "Clashes, classes and actions are REAL (villa 150 B, Navisworks). Cost/time impacts, variations, the claimed % and the inspection records are DEMO.",
+ "builders_work": [
+  {
+   "no": 1,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241749",
+   "b": "Pipes 1257824",
+   "mm": 96.3,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 2,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241749",
+   "b": "Pipes 1257836",
+   "mm": 96.3,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 4,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241749",
+   "b": "Pipes 1257864",
+   "mm": 73.8,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 6,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241749",
+   "b": "Pipes 1257912",
+   "mm": 73.8,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 7,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241749",
+   "b": "Pipes 1258083",
+   "mm": 73.8,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 10,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241762",
+   "b": "Pipes 1258247",
+   "mm": 67.9,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 15,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241775",
+   "b": "Pipes 1257193",
+   "mm": 53.9,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 16,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241762",
+   "b": "Pipes 1257146",
+   "mm": 51.8,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 17,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241762",
+   "b": "Pipes 1257110",
+   "mm": 51.8,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 20,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241749",
+   "b": "Pipes 1258014",
+   "mm": 45.1,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 21,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241762",
+   "b": "Pipes 1258147",
+   "mm": 43.0,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 22,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241762",
+   "b": "Pipes 1258219",
+   "mm": 43.0,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 23,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241762",
+   "b": "Pipes 1258312",
+   "mm": 43.0,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 26,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1242037",
+   "b": "Pipes 1258445",
+   "mm": 39.2,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 29,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241749",
+   "b": "Pipes 1257986",
+   "mm": 35.3,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 30,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241775",
+   "b": "Pipes 1257138",
+   "mm": 31.4,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 33,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241762",
+   "b": "Pipes 1258381",
+   "mm": 25.4,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 34,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1242138",
+   "b": "Pipes 1258425",
+   "mm": 25.4,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 35,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1242138",
+   "b": "Pipes 1258405",
+   "mm": 25.4,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 36,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1242037",
+   "b": "Pipes 1258425",
+   "mm": 23.0,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 40,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1242083",
+   "b": "Pipes 1258387",
+   "mm": 17.6,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 41,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1242037",
+   "b": "Pipes 1258405",
+   "mm": 17.4,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 44,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241762",
+   "b": "Pipes 1258128",
+   "mm": 10.0,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 45,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241762",
+   "b": "Pipes 1258200",
+   "mm": 10.0,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 46,
+   "pair": "Floors x Pipes",
+   "a": "Floors 1241762",
+   "b": "Pipes 1258293",
+   "mm": 10.0,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 53,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241597",
+   "b": "Pipes 1258253",
+   "mm": 78.4,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 54,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241606",
+   "b": "Pipes 1257827",
+   "mm": 73.2,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 55,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241591",
+   "b": "Pipes 1258083",
+   "mm": 71.6,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 56,
+   "pair": "Walls x Pipe Fittings",
+   "a": "Walls 1241604",
+   "b": "Pipe Fittings 1258166",
+   "mm": 69.6,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 57,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241589",
+   "b": "Pipes 1258225",
+   "mm": 52.9,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 58,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241591",
+   "b": "Pipes 1258315",
+   "mm": 46.9,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 59,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241589",
+   "b": "Pipes 1257152",
+   "mm": 44.7,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 60,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241589",
+   "b": "Pipes 1257206",
+   "mm": 44.7,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 61,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241609",
+   "b": "Pipes 1257478",
+   "mm": 44.7,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 62,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241609",
+   "b": "Pipes 1257178",
+   "mm": 44.7,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 63,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241611",
+   "b": "Pipes 1257641",
+   "mm": 43.2,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 64,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241591",
+   "b": "Pipes 1257113",
+   "mm": 43.2,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 65,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241611",
+   "b": "Pipes 1257135",
+   "mm": 43.2,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 66,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241591",
+   "b": "Pipes 1258312",
+   "mm": 41.3,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 67,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241611",
+   "b": "Pipes 1258312",
+   "mm": 41.3,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 68,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241624",
+   "b": "Pipes 1258147",
+   "mm": 39.2,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 69,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241590",
+   "b": "Pipes 1257385",
+   "mm": 35.7,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 70,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241610",
+   "b": "Pipes 1257655",
+   "mm": 35.7,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 71,
+   "pair": "Walls x Pipe Fittings",
+   "a": "Walls 1241604",
+   "b": "Pipe Fittings 1258162",
+   "mm": 33.7,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 72,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241597",
+   "b": "Pipes 1257312",
+   "mm": 30.6,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 73,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241617",
+   "b": "Pipes 1257582",
+   "mm": 30.6,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 74,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241609",
+   "b": "Pipes 1257582",
+   "mm": 30.1,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 75,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241591",
+   "b": "Pipes 1258080",
+   "mm": 30.0,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 76,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241611",
+   "b": "Pipes 1258309",
+   "mm": 30.0,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 77,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241589",
+   "b": "Pipes 1257983",
+   "mm": 30.0,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 78,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241609",
+   "b": "Pipes 1258216",
+   "mm": 30.0,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 79,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241624",
+   "b": "Pipes 1258144",
+   "mm": 30.0,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 80,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241610",
+   "b": "Pipes 1257568",
+   "mm": 29.3,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 81,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241590",
+   "b": "Pipes 1257298",
+   "mm": 29.3,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 82,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241590",
+   "b": "Pipes 1257426",
+   "mm": 29.3,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 83,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241610",
+   "b": "Pipes 1257695",
+   "mm": 29.3,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 84,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241589",
+   "b": "Pipes 1257388",
+   "mm": 29.2,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 85,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241609",
+   "b": "Pipes 1257658",
+   "mm": 29.2,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 86,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241590",
+   "b": "Pipes 1257388",
+   "mm": 29.2,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 87,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241610",
+   "b": "Pipes 1257658",
+   "mm": 29.2,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 88,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241591",
+   "b": "Pipes 1257371",
+   "mm": 29.0,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 89,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241604",
+   "b": "Pipes 1258147",
+   "mm": 28.4,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 90,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241589",
+   "b": "Pipes 1257400",
+   "mm": 24.4,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 91,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241609",
+   "b": "Pipes 1257670",
+   "mm": 24.4,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 92,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241591",
+   "b": "Pipes 1257452",
+   "mm": 24.4,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 93,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241604",
+   "b": "Pipes 1258153",
+   "mm": 23.3,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 94,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241589",
+   "b": "Pipes 1257273",
+   "mm": 22.6,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 95,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241609",
+   "b": "Pipes 1257543",
+   "mm": 22.6,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 96,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241591",
+   "b": "Pipes 1257349",
+   "mm": 22.6,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 97,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241611",
+   "b": "Pipes 1257619",
+   "mm": 22.6,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 98,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241596",
+   "b": "Pipes 1258473",
+   "mm": 21.5,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 99,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241590",
+   "b": "Pipes 1258381",
+   "mm": 20.8,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 100,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241610",
+   "b": "Pipes 1258381",
+   "mm": 20.8,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 101,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241604",
+   "b": "Pipes 1258164",
+   "mm": 20.6,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 102,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241589",
+   "b": "Pipes 1257312",
+   "mm": 19.1,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 103,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241590",
+   "b": "Pipes 1258387",
+   "mm": 18.6,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 104,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241589",
+   "b": "Pipes 1258219",
+   "mm": 18.3,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 105,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241609",
+   "b": "Pipes 1258219",
+   "mm": 18.3,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 106,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241589",
+   "b": "Pipes 1257986",
+   "mm": 18.3,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 107,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241611",
+   "b": "Pipes 1257721",
+   "mm": 17.9,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 108,
+   "pair": "Walls x Pipe Fittings",
+   "a": "Walls 1241624",
+   "b": "Pipe Fittings 1257512",
+   "mm": 16.4,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 109,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241611",
+   "b": "Pipes 1257600",
+   "mm": 15.9,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 110,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241591",
+   "b": "Pipes 1257330",
+   "mm": 15.9,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 111,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241589",
+   "b": "Pipes 1257197",
+   "mm": 15.9,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 112,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241609",
+   "b": "Pipes 1257524",
+   "mm": 15.9,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 113,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241609",
+   "b": "Pipes 1257469",
+   "mm": 15.9,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 114,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241624",
+   "b": "Pipes 1257509",
+   "mm": 15.5,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 115,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241611",
+   "b": "Pipes 1257709",
+   "mm": 14.7,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 116,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241591",
+   "b": "Pipes 1257440",
+   "mm": 14.7,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 117,
+   "pair": "Walls x Pipe Fittings",
+   "a": "Walls 1241606",
+   "b": "Pipe Fittings 1257829",
+   "mm": 9.4,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 118,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241609",
+   "b": "Pipes 1258442",
+   "mm": 9.2,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 119,
+   "pair": "Walls x Pipes",
+   "a": "Walls 1241589",
+   "b": "Pipes 1257254",
+   "mm": 9.1,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 120,
+   "pair": "Walls x Pipe Fittings",
+   "a": "Walls 1241597",
+   "b": "Pipe Fittings 1258260",
+   "mm": 9.0,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 121,
+   "pair": "Walls x Pipe Fittings",
+   "a": "Walls 1241624",
+   "b": "Pipe Fittings 1258156",
+   "mm": 8.6,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 122,
+   "pair": "Walls x Pipe Fittings",
+   "a": "Walls 1241590",
+   "b": "Pipe Fittings 1257314",
+   "mm": 6.4,
+   "level": "GF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 123,
+   "pair": "Walls x Pipe Fittings",
+   "a": "Walls 1241610",
+   "b": "Pipe Fittings 1257584",
+   "mm": 6.4,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 124,
+   "pair": "Walls x Pipe Fittings",
+   "a": "Walls 1241604",
+   "b": "Pipe Fittings 1258158",
+   "mm": 5.6,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  },
+  {
+   "no": 125,
+   "pair": "Walls x Ducts",
+   "a": "Walls 1241598",
+   "b": "Ducts 1258524",
+   "mm": 199.2,
+   "level": "FF",
+   "action": "Sleeve / opening at the penetration (no redesign)"
+  }
+ ],
+ "builders_by_level": {
+  "GF": 33,
+  "FF": 65
+ },
+ "builders_in_walls": 73,
+ "design_items": 45,
+ "decisions": [
+  {
+   "pair": "Structural Framing x Pipes",
+   "n": 13,
+   "worst_mm": 94.1,
+   "action": "Re-route below the beam soffit, or sleeve through the beam web with structural approval; never through a column",
+   "action_ar": "تحويل المسار أسفل بطنية الكمرة، أو جلبة في جذع الكمرة باعتماد إنشائي؛ لا تمر أبداً في عمود",
+   "egp_k": 1365,
+   "days": 3
+  },
+  {
+   "pair": "Structural Columns x Pipes",
+   "n": 8,
+   "worst_mm": 46.7,
+   "action": "Re-route below the beam soffit, or sleeve through the beam web with structural approval; never through a column",
+   "action_ar": "تحويل المسار أسفل بطنية الكمرة، أو جلبة في جذع الكمرة باعتماد إنشائي؛ لا تمر أبداً في عمود",
+   "egp_k": 520,
+   "days": 2
+  },
+  {
+   "pair": "Structural Rebar x Pipe Fittings",
+   "n": 7,
+   "worst_mm": 6.3,
+   "action": "Sleeve + trimming bars around the slab penetration",
+   "action_ar": "جلبة مع أسياخ تقوية حول فتحة البلاطة",
+   "egp_k": 61,
+   "days": 0
+  },
+  {
+   "pair": "Structural Rebar x Pipes",
+   "n": 6,
+   "worst_mm": 5.9,
+   "action": "Sleeve + trimming bars around the slab penetration",
+   "action_ar": "جلبة مع أسياخ تقوية حول فتحة البلاطة",
+   "egp_k": 45,
+   "days": 0
+  },
+  {
+   "pair": "Structural Framing x Pipe Fittings",
+   "n": 4,
+   "worst_mm": 9.7,
+   "action": "Re-route below the beam soffit, or sleeve through the beam web with structural approval; never through a column",
+   "action_ar": "تحويل المسار أسفل بطنية الكمرة، أو جلبة في جذع الكمرة باعتماد إنشائي؛ لا تمر أبداً في عمود",
+   "egp_k": 90,
+   "days": 1
+  },
+  {
+   "pair": "Pipes x Ducts",
+   "n": 3,
+   "worst_mm": 39.3,
+   "action": "Drop the pipe under the duct or offset the duct",
+   "action_ar": "إنزال الماسورة أسفل مجرى الهواء أو إزاحة المجرى",
+   "egp_k": 33,
+   "days": 1
+  },
+  {
+   "pair": "Structural Columns x Pipe Fittings",
+   "n": 2,
+   "worst_mm": 14.4,
+   "action": "Re-route below the beam soffit, or sleeve through the beam web with structural approval; never through a column",
+   "action_ar": "تحويل المسار أسفل بطنية الكمرة، أو جلبة في جذع الكمرة باعتماد إنشائي؛ لا تمر أبداً في عمود",
+   "egp_k": 30,
+   "days": 1
+  },
+  {
+   "pair": "Structural Columns x Plumbing Fixtures",
+   "n": 2,
+   "worst_mm": 8.0,
+   "action": "Move the fixture clear of the column face",
+   "action_ar": "إبعاد الجهاز عن وجه العمود",
+   "egp_k": 12,
+   "days": 0
+  }
+ ],
+ "variations": [
+  {
+   "id": "VO-03",
+   "what": "Premium finish upgrade, batch B05 (6 villas)",
+   "what_ar": "ترقية التشطيب إلى ممتاز، الدفعة B05 (٦ فيلات)",
+   "egp_k": 2880,
+   "days": 0
+  },
+  {
+   "id": "VO-04",
+   "what": "Solar water heaters on the roofs, phase 1",
+   "what_ar": "سخانات شمسية على الأسطح، المرحلة ١",
+   "egp_k": 1950,
+   "days": 6
+  },
+  {
+   "id": "VO-05",
+   "what": "Garden-side pergola, villa type 150 B",
+   "what_ar": "برجولة جهة الحديقة، نموذج ١٥٠ ب",
+   "egp_k": 1240,
+   "days": 4
+  }
+ ],
+ "certificate": {
+  "no": 9,
+  "gross_m": 523.72,
+  "due_m": 61.27,
+  "over_m": 6.06
+ },
+ "certify": [
+  {
+   "stage": "Isolated footings",
+   "claimed": 73.6,
+   "measured": 73.6,
+   "value_m": 38.05
+  },
+  {
+   "stage": "Column necks",
+   "claimed": 71.1,
+   "measured": 71.1,
+   "value_m": 12.44
+  },
+  {
+   "stage": "Ground beams",
+   "claimed": 69.9,
+   "measured": 69.9,
+   "value_m": 26.71
+  },
+  {
+   "stage": "Backfill + ground slab",
+   "claimed": 69.9,
+   "measured": 69.9,
+   "value_m": 69.07
+  },
+  {
+   "stage": "Ground floor columns",
+   "claimed": 67.1,
+   "measured": 67.1,
+   "value_m": 28.73
+  },
+  {
+   "stage": "First floor beams",
+   "claimed": 66.1,
+   "measured": 66.1,
+   "value_m": 22.31
+  },
+  {
+   "stage": "First floor slab",
+   "claimed": 71.6,
+   "measured": 65.6,
+   "value_m": 78.76
+  },
+  {
+   "stage": "Ground floor walls",
+   "claimed": 62.8,
+   "measured": 62.8,
+   "value_m": 23.42
+  },
+  {
+   "stage": "First floor columns",
+   "claimed": 61.9,
+   "measured": 61.9,
+   "value_m": 26.41
+  },
+  {
+   "stage": "Roof beams",
+   "claimed": 65.4,
+   "measured": 59.4,
+   "value_m": 22.29
+  },
+  {
+   "stage": "Roof slab",
+   "claimed": 59.4,
+   "measured": 59.4,
+   "value_m": 72.25
+  },
+  {
+   "stage": "First floor walls",
+   "claimed": 56.8,
+   "measured": 56.8,
+   "value_m": 25.79
+  },
+  {
+   "stage": "MEP first fix",
+   "claimed": 54.6,
+   "measured": 54.6,
+   "value_m": 61.02
+  },
+  {
+   "stage": "Doors + windows GF",
+   "claimed": 52.7,
+   "measured": 52.7,
+   "value_m": 50.19
+  },
+  {
+   "stage": "Windows FF",
+   "claimed": 52.7,
+   "measured": 52.7,
+   "value_m": 33.46
+  },
+  {
+   "stage": "Pitched roof",
+   "claimed": 49.0,
+   "measured": 49.0,
+   "value_m": 76.57
+  },
+  {
+   "stage": "MEP second fix",
+   "claimed": 49.0,
+   "measured": 49.0,
+   "value_m": 239.93
+  }
+ ],
+ "inspections": [
+  {
+   "no": "IR-118",
+   "what": "Footing rebar F1 (16 nr)",
+   "what_ar": "تسليح القواعد F1 (١٦ قاعدة)",
+   "batch": "B06",
+   "result": "ok"
+  },
+  {
+   "no": "IR-119",
+   "what": "Column necks NC1-NC16",
+   "what_ar": "رقاب الأعمدة NC1-NC16",
+   "batch": "B06",
+   "result": "ok"
+  },
+  {
+   "no": "IR-120",
+   "what": "Tie beams, ground floor",
+   "what_ar": "الميد، الدور الأرضي",
+   "batch": "B05",
+   "result": "noted"
+  },
+  {
+   "no": "IR-121",
+   "what": "Ground slab rebar and 25 sleeves",
+   "what_ar": "تسليح البلاطة الأرضية و٢٥ جلبة",
+   "batch": "B05",
+   "result": "ok"
+  },
+  {
+   "no": "IR-122",
+   "what": "Ground-floor columns C1-C16",
+   "what_ar": "أعمدة الدور الأرضي C1-C16",
+   "batch": "B04",
+   "result": "ok"
+  },
+  {
+   "no": "NCR-07",
+   "what": "Rebar cover below 25 mm, column C9",
+   "what_ar": "غطاء خرساني أقل من ٢٥ مم، العمود C9",
+   "batch": "B04",
+   "result": "open"
+  },
+  {
+   "no": "IR-123",
+   "what": "First-floor slab formwork and levels",
+   "what_ar": "شدة ومناسيب سقف الدور الأرضي",
+   "batch": "B03",
+   "result": "rej"
+  },
+  {
+   "no": "IR-124",
+   "what": "First-floor slab rebar (re-inspection)",
+   "what_ar": "تسليح سقف الدور الأرضي (إعادة استلام)",
+   "batch": "B03",
+   "result": "ok"
+  },
+  {
+   "no": "IR-125",
+   "what": "Ground-floor block walls, 73 sleeves",
+   "what_ar": "حوائط الدور الأرضي، ٧٣ جلبة",
+   "batch": "B02",
+   "result": "noted"
+  },
+  {
+   "no": "NCR-08",
+   "what": "Pipe through a beam web without approval, villa V-014",
+   "what_ar": "ماسورة تخترق جذع كمرة دون اعتماد، فيلا V-014",
+   "batch": "B02",
+   "result": "open"
+  }
+ ]
+}

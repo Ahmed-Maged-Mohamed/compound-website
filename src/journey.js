@@ -11,10 +11,10 @@ const $ = (id) => document.getElementById(id);
 // exactly ONE part: nothing is shown to two audiences. checkViews() fails loudly in development if that is broken.
 export const FRAME = ['film1', 'contact'];
 export const ROLES = {
-  buyer: ['film1', 'morph', 'units', 'villa', 'gallery', 'film2', 'contact'],      // the home
-  owner: ['film1', 'd5', 'ipc', 'fm', 'contact'],                                   // the client: money and operation
-  consultant: ['film1', 'engineering', 'sheets', 'coord', 'films', 'contact'],      // design, drawings, coordination
-  contractor: ['film1', 'qs', 'd4', 'contact'],                                     // quantities and sequence
+  buyer: ['film1', 'morph', 'units', 'villa', 'track', 'gallery', 'film2', 'contact'],         // the home, and the build of it
+  owner: ['film1', 'overview', 'd5', 'decisions', 'fm', 'contact'],                           // the developer: sales, money, decisions, operation
+  consultant: ['film1', 'engineering', 'coord', 'sheets', 'certify', 'inspections', 'contact'], // review, sign-off, certify, inspect
+  contractor: ['film1', 'd4', 'buildwork', 'qs', 'ipc', 'contact'],                           // what to build next, what to set, order, claim
 };
 export function checkViews(all) {
   const seen = {};

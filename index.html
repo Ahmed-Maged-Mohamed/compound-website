@@ -219,7 +219,7 @@
     <!-- II · SHEETS (real drawing sheets exported from the Revit model; consultant view) -->
     <section id="sheets" class="sec work" style="--h:340vh">
       <div class="sticky">
-        <figure class="sh-stage" id="shStage"><button type="button" id="shOpen" aria-label="Open the sheet"><img id="shImg" alt="" decoding="async" /></button><figcaption id="shCap"></figcaption></figure>
+        <figure class="sh-stage" id="shStage"><button type="button" id="shOpen" aria-label="Open the sheet"><img id="shImg" alt="" decoding="async" /></button><figcaption id="shCap"></figcaption><span class="stamp" id="shStamp"></span></figure>
         <div class="sheet side">
           <p class="kicker" data-i18n="shEyebrow">Drawing sheets · from the model</p>
           <h2 data-i18n-html="shTitle">Drawn<br/><em>by the model.</em></h2>
@@ -299,26 +299,6 @@
     </section>
 
     <!-- II · FILMS (screen recordings of the MCP at work, with AI site shots) -->
-    <section id="films" class="sec work" style="--h:200vh">
-      <div class="sticky">
-        <img class="fm-amb" id="fmAmb" alt="" />
-        <div class="sheet side">
-          <p class="kicker" data-i18n="fmEyebrow2">Recorded, not staged</p>
-          <h2 data-i18n-html="fmTitle2">Watch the AI<br/><em>do the work.</em></h2>
-          <p class="muted" data-i18n="fmLead2">Real screen recordings of Revit and Navisworks while Claude works through the FirstOption MCP.</p>
-          <ol class="fm-list" id="fmList"></ol>
-          <p class="note" data-i18n="fmNote2"></p>
-        </div>
-        <figure class="fm-stage">
-          <video id="fmVideo" playsinline muted preload="metadata"></video>
-          <figcaption>
-            <button id="fmPlay" class="play" type="button" aria-label="Play"><svg class="ic ic-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 2.3v11.4L13.6 8z" fill="currentColor"/></svg><svg class="ic ic-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z" fill="currentColor"/></svg></button>
-            <div class="fm-meta"><b id="fmTitle">—</b><span id="fmLine"></span><div class="fm-bar" id="fmBar"><i></i></div></div>
-            <button id="fmSound" class="chip" type="button" data-i18n="fmSoundOff">Sound off</button>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
 
     <!-- III · 4D (aerial render + model) -->
     <section id="d4" class="sec pin">
@@ -340,6 +320,7 @@
           <b id="stepName">—</b>
           <div class="steps" id="stepDots"></div>
         </div>
+        <div class="look"><small data-i18n="laTitle">Next two weeks on site</small><ol id="laList"></ol></div>
         <details class="pro">
           <summary data-i18n="proSum">For developers & investors</summary>
           <p data-i18n="d4Pro"></p>
@@ -407,6 +388,130 @@
       </div>
     </div>
 
+    <!-- I · TRACK YOUR VILLA (home buyer; the live map at the programme date) -->
+    <section id="track" class="sec pin">
+      <div class="sheet side">
+        <p class="kicker" data-i18n="trEyebrow"></p>
+        <h2 data-i18n-html="trTitle"></h2>
+        <p class="muted" data-i18n="trLead"></p>
+        <div class="kpis">
+          <div><small data-i18n="trKVilla"></small><b id="trMark">—</b></div>
+          <div><small data-i18n="trKBatch"></small><b id="trBatch">—</b></div>
+          <div><small data-i18n="trKPct"></small><b id="trPct">—</b></div>
+          <div><small data-i18n="trKHand"></small><b id="trHand">—</b></div>
+        </div>
+        <div class="tr-steps"><small><span data-i18n="trKToday"></span> · <b id="trDate">—</b></small><ol id="trSteps"></ol></div>
+        <p class="note" data-i18n="trNote"></p>
+      </div>
+    </section>
+    <section id="overview" class="sec work" style="--h:250vh">
+      <div class="sticky">
+        <div class="stills" id="ovStill"></div>
+        <div class="sheet side">
+          <p class="kicker" data-i18n="ovEyebrow"></p>
+          <h2 data-i18n-html="ovTitle"></h2>
+          <p class="muted" data-i18n="ovLead"></p>
+          <div class="kpis">
+            <div><small data-i18n="ovK1"></small><b id="ovSold">—</b></div>
+            <div><small data-i18n="ovK2"></small><b id="ovRes">—</b></div>
+            <div><small data-i18n="ovK3"></small><b id="ovAv">—</b></div>
+            <div><small data-i18n="ovK4"></small><b id="ovSales">—</b></div>
+            <div><small data-i18n="ovK5"></small><b id="ovBuilt">—</b></div>
+            <div><small data-i18n="ovK6"></small><b id="ovPaid">—</b></div>
+            <div><small data-i18n="ovK7"></small><b id="ovDec">—</b></div>
+          </div>
+          <p class="note" data-i18n="ovNote"></p>
+        </div>
+        <div class="sheet terminal wsheet">
+          <div class="term-head"><span data-i18n="ovHead"></span><i></i></div>
+          <div class="wscroll"><table class="wtable" id="ovTable"></table></div>
+        </div>
+      </div>
+    </section>
+    <section id="decisions" class="sec work" style="--h:250vh">
+      <div class="sticky">
+        <div class="stills" id="decStill"></div>
+        <div class="sheet side">
+          <p class="kicker" data-i18n="decEyebrow"></p>
+          <h2 data-i18n-html="decTitle"></h2>
+          <p class="muted" data-i18n="decLead"></p>
+          <div class="kpis">
+            <div><small data-i18n="decK1"></small><b id="decN">—</b></div>
+            <div><small data-i18n="decK2"></small><b id="decV">—</b></div>
+            <div><small data-i18n="decK3"></small><b id="decCost">—</b></div>
+            <div><small data-i18n="decK4"></small><b id="decDays">—</b></div>
+          </div>
+          <p class="note" data-i18n="decNote"></p>
+        </div>
+        <div class="sheet terminal wsheet">
+          <div class="term-head"><span data-i18n="decHead"></span><i class="demo"></i></div>
+          <div class="wscroll"><table class="wtable" id="decTable"></table></div>
+        </div>
+      </div>
+    </section>
+    <section id="certify" class="sec work" style="--h:250vh">
+      <div class="sticky">
+        <div class="stills" id="cerStill"></div>
+        <div class="sheet side">
+          <p class="kicker" data-i18n="cerEyebrow"></p>
+          <h2 data-i18n-html="cerTitle"></h2>
+          <p class="muted" data-i18n="cerLead"></p>
+          <div class="kpis">
+            <div><small data-i18n="cerK1"></small><b id="cerClaim">—</b></div>
+            <div><small data-i18n="cerK2"></small><b id="cerMeas">—</b></div>
+            <div><small data-i18n="cerK3"></small><b id="cerCut">—</b></div>
+            <div><small data-i18n="cerK4"></small><b id="cerDue">—</b></div>
+          </div>
+          <p class="note" data-i18n="cerNote"></p>
+        </div>
+        <div class="sheet terminal wsheet">
+          <div class="term-head"><span data-i18n="cerHead"></span><i class="demo"></i></div>
+          <div class="wscroll"><table class="wtable" id="cerTable"></table></div>
+        </div>
+      </div>
+    </section>
+    <section id="inspections" class="sec work" style="--h:250vh">
+      <div class="sticky">
+        <div class="stills" id="insStill"></div>
+        <div class="sheet side">
+          <p class="kicker" data-i18n="insEyebrow"></p>
+          <h2 data-i18n-html="insTitle"></h2>
+          <p class="muted" data-i18n="insLead"></p>
+          <div class="kpis">
+            <div><small data-i18n="insK1"></small><b id="insN">—</b></div>
+            <div><small data-i18n="insK2"></small><b id="insOk">—</b></div>
+            <div><small data-i18n="insK3"></small><b id="insOpen">—</b></div>
+          </div>
+          <p class="note" data-i18n="insNote"></p>
+        </div>
+        <div class="sheet terminal wsheet">
+          <div class="term-head"><span data-i18n="insHead"></span><i class="demo"></i></div>
+          <div class="wscroll"><table class="wtable" id="insTable"></table></div>
+        </div>
+      </div>
+    </section>
+    <section id="buildwork" class="sec work" style="--h:250vh">
+      <div class="sticky">
+        <div class="stills" id="bwStill"></div>
+        <div class="sheet side">
+          <p class="kicker" data-i18n="bwEyebrow"></p>
+          <h2 data-i18n-html="bwTitle"></h2>
+          <p class="muted" data-i18n="bwLead"></p>
+          <div class="kpis">
+            <div><small data-i18n="bwK1"></small><b id="bwN">—</b></div>
+            <div><small data-i18n="bwK2"></small><b id="bwGF">—</b></div>
+            <div><small data-i18n="bwK3"></small><b id="bwFF">—</b></div>
+            <div><small data-i18n="bwK4"></small><b id="bwWalls">—</b></div>
+          </div>
+          <p class="note" data-i18n="bwNote"></p>
+        </div>
+        <div class="sheet terminal wsheet">
+          <div class="term-head"><span data-i18n="bwHead"></span><i></i></div>
+          <div class="wscroll"><table class="wtable" id="bwTable"></table></div>
+        </div>
+      </div>
+    </section>
+
     <!-- V · FILM: day to night -->
     <section id="film2" class="sec film-sec" style="--h:230vh">
       <div class="sticky">
@@ -466,6 +571,11 @@
   </main>
 
   <div id="shZoom" aria-hidden="true"><button type="button" class="link" id="shZoomClose" data-i18n="close">Close</button><div class="sz-pan" data-lenis-prevent><img alt="" /></div></div>
+  <!-- the films recorded while the AI worked, opened from "Watch the AI do this" in each section (roles.js) -->
+  <div id="filmBox" aria-hidden="true" role="dialog" data-lenis-prevent>
+    <div class="fb-in"><video id="fbVideo" controls playsinline preload="none"></video>
+      <div class="fb-cap"><div><b id="fbTitle"></b><span id="fbLine"></span></div><button type="button" class="link" id="fbClose" data-i18n="close">Close</button></div></div>
+  </div>
   <figure id="lightbox" aria-hidden="true">
     <button type="button" class="lb-step" data-step="-1" aria-label="Previous"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
     <img alt="" />

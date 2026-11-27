@@ -839,3 +839,54 @@ body.menu-open #strip, #veil.on ~ #strip { opacity: 0; }
 /* the summary label in the step header */
 .jh-sum { font: 400 .58rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--brass); margin-inline-end: .35rem; vertical-align: .12em; }
 html[lang=ar] .jh-sum { font: 600 .72rem/1 var(--ui); letter-spacing: 0; }
+
+/* ---------- role screens (27 Nov restructure, src/roles.js) ---------- */
+.wtable td b { display: block; font-weight: 500; color: var(--paper); }
+.wtable td small { display: block; margin-top: .2rem; font-size: .72rem; line-height: 1.4; color: var(--muted); }
+.wtable td small.mono, .wtable td.mono { font-family: var(--mono); font-size: .68rem; letter-spacing: .02em; }
+.wtable td.mono { white-space: nowrap; direction: ltr; }
+.wtable tr.flag td { color: var(--brass); background: rgba(217, 177, 113, .08); }
+.wtable tr.vo td b { color: var(--brass); }
+.pill { display: inline-block; padding: .15rem .5rem; border-radius: 999px; font: 400 .62rem/1.4 var(--mono); letter-spacing: .06em; white-space: nowrap; border: 1px solid currentColor; }
+.pill.ok { color: #8fc79a; } .pill.noted { color: var(--brass); } .pill.rej, .pill.open { color: #e8615a; }
+html[lang=ar] .pill { font: 600 .7rem/1.4 var(--ui); letter-spacing: 0; }
+#overview .kpis { grid-template-columns: repeat(3, 1fr); }
+#overview .kpis > div:nth-child(n+4) { grid-column: span 3; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+#overview .kpis > div:nth-child(n+4) b { font-size: 1.25rem; }
+/* "Watch the AI do this": opens the film that proves the section */
+.watch { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1rem; padding: .55rem .9rem .55rem .6rem; border: 1px solid rgba(217, 177, 113, .45); border-radius: 999px; color: var(--paper); font: 400 .82rem/1 var(--ui); transition: background .2s, border-color .2s; }
+.watch:hover, .watch:focus-visible { background: rgba(217, 177, 113, .14); border-color: var(--brass); }
+.watch i { width: 22px; height: 22px; border-radius: 50%; background: var(--brass); position: relative; flex: none; }
+.watch i::after { content: ''; position: absolute; inset: 0; margin: auto; width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent #0c0a08; transform: translateX(1px); }
+[dir=rtl] .watch i::after { transform: translateX(1px) scaleX(-1); }
+#filmBox { position: fixed; inset: 0; z-index: 40; background: rgba(6, 5, 4, .94); display: grid; place-items: center; padding: 4vh 4vw; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+#filmBox.open { opacity: 1; visibility: visible; transition: opacity .3s, visibility 0s; }
+#filmBox .fb-in { width: min(1400px, 92vw, calc((92vh - 70px) * 16 / 9)); }
+#filmBox video { width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: 3px; display: block; }
+#filmBox .fb-cap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .9rem; }
+#filmBox .fb-cap b { font: 400 1.4rem/1.1 var(--display); color: var(--paper); margin-inline-end: .8rem; }
+#filmBox .fb-cap span { color: var(--muted); font-size: .9rem; }
+/* the consultant's review stamp on the drawing sheet (demo) */
+.sh-stage { position: absolute; }
+.stamp { position: absolute; top: .8rem; inset-inline-end: .8rem; padding: .45rem .8rem; border: 2px solid #8fc79a; color: #8fc79a; font: 600 .7rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; transform: rotate(-4deg); background: rgba(12, 10, 8, .78); pointer-events: none; }
+.stamp.noted { border-color: var(--brass); color: var(--brass); }
+.stamp:empty { display: none; }
+html[lang=ar] .stamp { font: 700 .82rem/1 var(--ui); letter-spacing: 0; }
+/* the contractor's look-ahead in 4D */
+.look { margin-top: 1rem; }
+.look small { font: 400 .6rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+html[lang=ar] .look small { font: 600 .74rem var(--ui); letter-spacing: 0; }
+.look ol { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .3rem; }
+.look li { display: grid; grid-template-columns: 3.2rem 1fr; gap: .5rem; font-size: .82rem; color: var(--muted); }
+.look li b { font: 400 .74rem var(--mono); color: var(--paper); direction: ltr; }
+.look li.none { grid-template-columns: 1fr; }
+/* the buyer's tracker */
+.tr-steps { margin-top: 1rem; }
+.tr-steps small { font: 400 .6rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+html[lang=ar] .tr-steps small { font: 600 .74rem var(--ui); letter-spacing: 0; }
+.tr-steps ol { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .2rem .9rem; }
+.tr-steps li { font-size: .78rem; color: rgba(242, 234, 219, .4); padding-inline-start: 1rem; position: relative; }
+.tr-steps li::before { content: ''; position: absolute; inset-inline-start: 0; top: .45em; width: 6px; height: 6px; border-radius: 50%; border: 1px solid currentColor; }
+.tr-steps li.done { color: var(--muted); } .tr-steps li.done::before { background: var(--brass); border-color: var(--brass); }
+.tr-steps li.now { color: var(--paper); font-weight: 600; } .tr-steps li.now::before { background: var(--paper); box-shadow: 0 0 0 3px rgba(242, 234, 219, .2); }
+@media (max-width: 820px) { #filmBox { padding: 0 8px; } #filmBox .fb-cap { flex-wrap: wrap; } .tr-steps ol { grid-template-columns: 1fr; } }

@@ -17,6 +17,7 @@ import * as V from './villa.js';
 import * as Nav from './nav.js';
 import * as G from './gallery.js';
 import * as W from './works.js';
+import * as RL from './roles.js';
 import { stepsInit, stepsUpdate, stepsReset, stepsFit } from './steps.js';
 import * as J from './journey.js';
 import * as Auto from './autoplay.js';
@@ -43,23 +44,28 @@ document.addEventListener('click', (e) => {
 // ---------- sections ----------
 // layer: 'film' (scroll film canvas) | 'still' (the section brings its own renders) | 'live' (aerial render + model markers)
 const SECTIONS = {
-  // One page in four parts, one per audience, with the chapter card between parts. Each section is in one part only.
-  // I home buyer · II client / owner · III consultant · IV contractor · V the next step
+  // One page in four parts, one per audience (27 Nov restructure): each section answers a question that role asks.
+  // I home buyer · II developer · III consultant · IV contractor · V the next step
   film1: { ch: 1, layer: 'film', seq: 'film1' },
   morph: { ch: 1, layer: 'film', seq: 'morph', progress: morph },
   units: { ch: 1, layer: 'live', enter: () => S.unitsEnter(), leave: () => S.unitsLeave() },
   villa: { ch: 1, layer: 'still', warm: ['/villa/a_dusk.jpg', '/villa/d_dusk.jpg'], enter: V.villaEnter, progress: V.villaProgress, leave: V.villaLeave },
+  track: { ch: 1, layer: 'live', enter: () => TL.trackEnter(), leave: () => TL.trackLeave() },
   gallery: { ch: 1, layer: 'still', warm: ['/gallery/air.jpg', '/villa/a_dusk.jpg'], enter: G.galleryEnter, progress: G.galleryProgress, leave: G.galleryLeave },
   film2: { ch: 1, layer: 'film', seq: 'film2' },
+  overview: { ch: 2, layer: 'still', warm: ['/aerial/day.jpg'], enter: RL.ovEnter },
   d5: { ch: 2, layer: 'live', enter: () => TL.tlEnter('d5') },
-  ipc: { ch: 2, layer: 'still', warm: ['/work/site_pour.jpg'], enter: W.ipcEnter, leave: W.ipcLeave },
+  decisions: { ch: 2, layer: 'still', warm: ['/work/clash/v1_beam.webp'], enter: RL.decEnter },
   fm: { ch: 2, layer: 'live', enter: () => FM.fmEnter(), leave: () => FM.fmLeave() },
   engineering: { ch: 3, layer: 'film', seq: 'eng', enter: E.engEnter, leave: E.engLeave },
-  sheets: { ch: 3, layer: 'still', enter: W.shEnter, progress: W.shProgress, leave: W.shLeave },
   coord: { ch: 3, layer: 'still', warm: ['/work/clash/v0_all.webp'], enter: W.clEnter, progress: W.clProgress },
-  films: { ch: 3, layer: 'still', enter: W.filmsEnter, leave: W.filmsLeave },
-  qs: { ch: 4, layer: 'still', warm: ['/work/qs/s0.webp'], enter: W.qsEnter, progress: W.qsProgress },
+  sheets: { ch: 3, layer: 'still', enter: W.shEnter, progress: W.shProgress, leave: W.shLeave },
+  certify: { ch: 3, layer: 'still', warm: ['/eng/structure.jpg'], enter: RL.cerEnter },
+  inspections: { ch: 3, layer: 'still', warm: ['/work/qs/s2.webp'], enter: RL.insEnter },
   d4: { ch: 4, layer: 'live', enter: () => TL.tlEnter('d4') },
+  buildwork: { ch: 4, layer: 'still', warm: ['/work/clash/v3_slab.webp'], enter: RL.bwEnter },
+  qs: { ch: 4, layer: 'still', warm: ['/work/qs/s0.webp'], enter: W.qsEnter, progress: W.qsProgress },
+  ipc: { ch: 4, layer: 'still', warm: ['/work/site_pour.jpg'], enter: W.ipcEnter, leave: W.ipcLeave },
   contact: { ch: 5, layer: 'film', seq: 'film2', hold: 1 },
 };
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
@@ -124,7 +130,7 @@ function activate(id) {
     if (current !== id || shown === id) return;
     if (cut) { document.body.classList.add('cut'); requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('cut'))); }
     const old = SECTIONS[shown];
-    if ((shown === 'd4' || shown === 'd5') && id !== 'd4' && id !== 'd5' && worldReady) TL.tlLeave();
+    if (['d4', 'd5', 'track'].includes(shown) && id !== 'd4' && id !== 'd5' && worldReady) TL.tlLeave();
     if (old && (old.layer !== 'live' || worldReady)) old.leave?.();
     shown = id;
     document.querySelectorAll('.sec').forEach((el) => el.classList.remove('active'));
@@ -316,7 +322,7 @@ $('leadForm').addEventListener('submit', (e) => {
 const num = { v: 0 };
 const setLoad = (f) => gsap.to(num, { v: f * 100, duration: 0.4, overwrite: true, onUpdate: () => { $('loadnum').textContent = Math.round(num.v); $('loadbar').style.transform = `scaleX(${num.v / 100})`; } });
 
-V.villaInit(); E.engInit(); G.galleryInit(); W.worksInit(); stepsInit();
+V.villaInit(); E.engInit(); G.galleryInit(); W.worksInit(); RL.rolesInit(); stepsInit();
 Nav.navInit({ sections: SECTIONS, goTo: (id) => { Auto.pause(false); goTo(id); }, onMenu: (open) => { if (open) { Auto.pause(false); lenis.stop(); } else lenis.start(); }, onPaths: choosePath, titleOf: (id) => J.title(id) });
 J.journeyInit({ ids: Object.keys(SECTIONS), estimateOf: (id) => Auto.estimate(id), pick: startJourney });
 Auto.autoInit({ lenis, order: () => ORDER, current: () => current || ORDER[0], layer: (id) => SECTIONS[id].layer, onState: (on, byUser) => J.setAuto(on, byUser) });
@@ -325,6 +331,7 @@ $('jhPrev').addEventListener('click', () => Auto.skip(() => Nav.step(-1)));
 $('jhNext').addEventListener('click', () => Auto.skip(() => Nav.step(1)));
 const nums = () => document.querySelectorAll('[data-num]').forEach((el) => { el.textContent = fmtNum(+el.dataset.num); });
 nums(); onLang(nums);
+addEventListener('masar:modal', (e) => { if (e.detail) { Auto.pause(false); lenis.stop(); } else lenis.start(); });
 lenis.stop();
 // Loading (27 Nov: "download most of it in the beginning").
 // 1. The opening screen stays up until the core is in: every 2nd frame of the arrival film, every 4th of the room
@@ -364,7 +371,7 @@ async function preloadRest() {
   await pool(files(['eng', 'work'], pics).map((u) => () => img(u)), 6);                           // engineering, sheets, stills, posters
   await clips.e.rest();                                                                           // the engineering film
   if (filmSmall) return; // phones, slow or data-saving links: videos load when played, not ahead (mobile data)
-  await pool(files(['work'], (u) => u.endsWith('.mp4')).map((u) => () => fetch(u).then((r) => r.blob()).catch(() => {})), 2);
+  await pool(files(['work'], (u) => u.endsWith('.mp4') && !u.includes('/films/')).map((u) => () => fetch(u).then((r) => r.blob()).catch(() => {})), 2); // the 1080p films stream when played
 }
 const film1Loaded = primed.then(preloadRest);
 // registered as soon as the opening screen lifts (not on 'load', which the background downloads keep delaying),

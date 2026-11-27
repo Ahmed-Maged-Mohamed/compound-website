@@ -7,19 +7,34 @@
    "no": "S-101",
    "name": "FOUNDATIONS RFT",
    "element": "Foundations: footing F1 (typical of F1..F16)",
-   "views": ["3D CONC.", "3D RFT", "PLAN", "SEC. A-A", "SEC. B-B", "BBS"],
+   "views": [
+    "3D CONC.",
+    "3D RFT",
+    "PLAN",
+    "SEC. A-A",
+    "SEC. B-B",
+    "BBS"
+   ],
    "scale": "1:7 / 1:15",
    "bars": 49,
-   "kg": 174.8
+   "kg": 174.8,
+   "review": "approved"
   },
   {
    "no": "S-102",
    "name": "COLUMNS RFT",
    "element": "Columns: NC1 + C1, ground floor and L01 groups",
-   "views": ["3D", "ELEV.", "9 SECTIONS", "BBS"],
+   "views": [
+    "3D",
+    "ELEV.",
+    "9 SECTIONS",
+    "BBS"
+   ],
    "scale": "1:8 / 1:12",
    "bars": 1704,
-   "kg": 2675.25
+   "kg": 2675.25,
+   "review": "noted"
   }
- ]
+ ],
+ "review_note": "Review stamps are DEMO."
 }

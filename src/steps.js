@@ -4,7 +4,7 @@ const panels = {}; // section id -> { side, steps: [[el, …], …], dots, label
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const isIntro = (el) => el.matches('.kicker, h2, h1');
-const sticksToPrev = (el) => el.matches('.note, .film-note');          // small print belongs to the block above it
+const sticksToPrev = (el) => el.matches('.note, .film-note, .watch');          // small print belongs to the block above it
 const sticksToNext = (el) => el.matches('p.muted.small, small');        // a label belongs to the block below it
 
 export function stepsInit() {

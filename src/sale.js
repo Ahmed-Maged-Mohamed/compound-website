@@ -91,7 +91,7 @@ function onClick(e) {
   if (u && (filter === 'all' || u.status === filter)) openCard(u, true);
 }
 export function openCard(u, fly) {
-  selected = u; placeBox(u);
+  selected = u; sale.lastPicked = u; placeBox(u); // the tracker (timeline.js) follows the villa the buyer picked
   const ho = handover(u);
   const L = getLang();
   card.innerHTML = `<button class="close" aria-label="close">×</button>
@@ -105,6 +105,7 @@ export function openCard(u, fly) {
       <div><dt>${t('batch')}</dt><dd>${u.batch || '—'}</dd></div>
       <div><dt>${t('handover')}</dt><dd>${ho != null ? fmtMonth(ho, L) : '—'}</dd></div>
       <div class="wide"><dt>${t('price')}</dt><dd class="big">${u.status === 'sold' ? '—' : 'EGP ' + fmtNum(u.price / 1e6, 1) + 'M'}</dd></div>
+      ${u.status !== 'sold' && u.price ? `<div class="wide"><dt>${t('payPlan')}</dt><dd>${t('payDown')} EGP ${fmtNum(u.price * 0.1 / 1e6, 2)}M · ${t('payQ')} EGP ${fmtNum(u.price * 0.9 / 28 / 1e3)}k × 28</dd></div>` : ''}
     </dl>
     <div class="actions">
       ${u.status !== 'sold' ? `<a class="btn small" href="#contact" data-book="${u.mark}">${t('book')}</a>` : ''}

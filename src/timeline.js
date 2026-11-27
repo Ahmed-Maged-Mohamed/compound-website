@@ -1,9 +1,9 @@
 // Sections 3 + 4: 4D construction simulation and 5D cost, sharing one timeline.
 import * as THREE from 'three';
 import gsap from 'gsap';
-import { world, pick, setBackdrop, fromBlender } from './world.js';
+import { world, pick, setBackdrop, fromBlender, focus, unfocus } from './world.js';
 import { t, fmtNum, getLang, onLang } from './i18n.js';
-import { BATCHES, TOTAL_MONTHS, RATES, STEPS, fmtMonth } from './data/project.js';
+import { BATCHES, TOTAL_MONTHS, RATES, STEPS, TODAY, fmtMonth } from './data/project.js';
 import { sale, overUI } from './sale.js';
 
 // One box per villa plot, drawn in one of four ways: the finished picture (built), orange (under construction),
@@ -58,7 +58,7 @@ export function tlInit() {
   g.innerHTML = BATCHES.map((b, i) => `<i data-b="${b.id}" style="left:${(b.start / TOTAL_MONTHS) * 100}%;width:${(b.dur / TOTAL_MONTHS) * 100}%;top:${(i % 12) * 2.8}px"></i>`).join('') + '<b id="gNow"></b>';
   document.querySelectorAll('#stepDots').forEach((d) => { d.innerHTML = '<i></i>'.repeat(15); });
   addEventListener('click', onClick);
-  onLang(() => { setMonth(month); if (selBatch) showBatch(selBatch); });
+  onLang(() => { setMonth(month); if (selBatch && active !== 'track') showBatch(selBatch); if (active === 'track' && trU) trackDraw(trU); });
   setMonth(TOTAL_MONTHS);
 }
 
@@ -106,6 +106,7 @@ export function setMonth(m) {
   el('stepName').textContent = cur ? `${cur.id} · ${STEPS[getLang()][idx]}` : idx === 14 ? STEPS[getLang()][14] + ' ✓' : '—';
   document.querySelectorAll('#stepDots i').forEach((d, i) => d.classList.toggle('on', i <= idx));
   updateMoney(); drawCurve();
+  if (active === 'd4') lookahead(m);
   if (selBatch) showBatch(selBatch, true);
 }
 const b2 = (b) => b;
@@ -191,4 +192,38 @@ export function tlEnter(which) {
 export function tlLeave() {
   active = null; stop(); el('timeline').classList.add('hidden'); el('batchCard').classList.add('hidden');
   selBatch = null; setMonth(TOTAL_MONTHS); setBackdrop('day'); hit.visible = false;
+}
+
+// ----- the contractor's look-ahead (4D): what each batch on site does over the next half month (about two weeks) -----
+function lookahead(m) {
+  const L = getLang(), S = STEPS[L], step = (p) => Math.min(14, Math.floor(p * 15));
+  const rows = BATCHES.map((b) => ({ b, p: bp(b, m), q: bp(b, m + 0.5) })).filter((r) => r.q > 0 && r.p < 1).slice(0, 5);
+  el('laList').innerHTML = rows.length ? rows.map(({ b, p, q }) => {
+    if (b.id === 'SVC') return `<li><b>SVC</b><span>${t('laInfra')} · ${fmtNum(p * 100)}%</span></li>`; // roads and utilities
+    const now = p > 0 ? S[step(p)] : t('laStart'), next = S[step(q)];
+    return `<li><b>${b.id}</b><span>${now}${now !== next ? ` → ${next}` : ''}</span></li>`;
+  }).join('') : `<li class="none"><span>${t('laNone')}</span></li>`;
+}
+
+// ----- track your villa (home buyer): the villa picked on the map, in its batch, at the programme date -----
+let trU = null;
+function trackDraw(u) {
+  const L = getLang(), b = BATCHES.find((x) => x.id === u.batch), p = b ? bp(b, TODAY) : 0, k = Math.min(15, Math.floor(p * 15));
+  el('trMark').textContent = u.mark; el('trBatch').textContent = u.batch || '—'; el('trPct').textContent = `${fmtNum(p * 100)}%`;
+  el('trHand').textContent = b ? fmtMonth(b.start + b.dur, L) : '—'; el('trDate').textContent = fmtMonth(TODAY, L);
+  el('trSteps').innerHTML = STEPS[L].map((s, i) => `<li class="${i < k ? 'done' : i === k && p < 1 ? 'now' : ''}">${s}</li>`).join('');
+}
+export function trackEnter() {
+  active = 'track';
+  el('timeline').classList.add('hidden'); el('batchCard').classList.add('hidden');
+  setBackdrop('empty'); hit.visible = false;
+  // the villa picked on the map; with none picked, a reserved villa whose batch is under way at the programme date
+  const mid = (x) => { const b = BATCHES.find((y) => y.id === x.batch); const p = b ? bp(b, TODAY) : 0; return p > 0.35 && p < 0.8; };
+  trU = sale.lastPicked || sale.units.find((x) => x.status === 'reserved' && mid(x)) || sale.units.find(mid) || sale.units[0];
+  selBatch = trU?.batch || null; setMonth(TODAY);
+  if (trU) { trackDraw(trU); focus(fromBlender(trU.x, trU.y, trU.top ?? 8).add(world.cityInner.position), 2.2); }
+}
+export function trackLeave() {
+  if (active === 'track') { active = null; selBatch = null; setMonth(TOTAL_MONTHS); setBackdrop('day'); }
+  unfocus(0.6);
 }

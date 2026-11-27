@@ -60,22 +60,29 @@ class Clip {
     this.started = true; this.gate = gate;
     return this.done = (async () => { await this.pass(8); await this.pass(4); await this.pass(2); if (!half) await this.pass(1); })();
   }
-  // the two loaded frames around position x (at most 2 apart) and how far x is between them
+  // the two frames around position x (at most 2 apart) and how far x is between them. Frames that are already
+  // decoded come first: drawing one that only just arrived would decode it on the spot and stall the frame.
   pair(x) {
+    const dec = this.pairOf(x, (i) => this.bmp.get(i)); if (dec) return dec;
+    // one decoded frame next to x: hold it for the few milliseconds until its neighbour is decoded
+    const r = Math.round(x), one = this.bmp.get(r) || this.bmp.get(r === Math.floor(x) ? r + 1 : r - 1); if (one) return [one, null, 0];
+    return this.pairOf(x, (i) => this.imgs[i]) || [this.get(r), null, 0];
+  }
+  pairOf(x, at) {
     const i = Math.floor(x);
     for (let lo = i; lo >= Math.max(0, i - 1); lo--) {
-      if (!this.imgs[lo]) continue;
-      for (let hi = lo + 1; hi <= Math.min(this.n - 1, lo + 2); hi++) {
-        if (this.imgs[hi] && hi >= x) return [this.f(lo), this.f(hi), (x - lo) / (hi - lo)];
-      }
+      const a = at(lo); if (!a) continue;
+      if (lo === x) return [a, null, 0];
+      for (let hi = lo + 1; hi <= Math.min(this.n - 1, lo + 2); hi++) { const b = at(hi); if (b && hi >= x) return [a, b, (x - lo) / (hi - lo)]; }
     }
-    return [this.get(Math.round(x)), null, 0];
+    return null;
   }
-  // nearest loaded frame to i
+  // nearest frame to i: a decoded one within 3 frames, else the nearest downloaded one
   get(i) {
+    for (let d = 0; d <= 3; d++) { const b = this.bmp.get(i - d) || this.bmp.get(i + d); if (b) return b; }
     for (let d = 0; d < this.n; d++) {
-      if (this.imgs[i - d]) return this.f(i - d);
-      if (this.imgs[i + d]) return this.f(i + d);
+      if (this.imgs[i - d]) return this.imgs[i - d];
+      if (this.imgs[i + d]) return this.imgs[i + d];
     }
     return null;
   }

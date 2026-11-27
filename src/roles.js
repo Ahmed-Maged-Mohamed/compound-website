@@ -79,7 +79,7 @@ function bwDraw() {
 
 // ---------- the film box ----------
 // the button under each side panel: the full film that proves the section
-const WATCH = { overview: 'F6_showreel', engineering: 'F1_dwg_bim', sheets: 'F2_rebar', coord: 'F4_navis', qs: 'F3_qs', ipc: 'F5_4d_ipc', assets: 'FM_iot' };
+const WATCH = { overview: 'F6_showreel', engineering: 'F1_dwg_bim', sheets: 'F2_rebar', coord: 'F4_navis', qs: 'F3_qs', ipc: 'F5_4d_ipc', assets: 'FM_iot', fm: 'FM_twin' };
 // the card in the corner: the short version (public/work/shorts, film/kit/make_shorts.py) plays muted while the section is on screen
 const CARD = { overview: 'F6_showreel', engineering: 'F1_dwg_bim', coord: 'F4_navis', inspections: 'F2_rebar', qs: 'F3_qs', ipc: 'F5_4d_ipc', fm: 'FM_twin' };
 // engineering films open in full (public/work/films); the platform recordings open as their 1080p short

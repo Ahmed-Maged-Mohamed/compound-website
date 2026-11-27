@@ -68,12 +68,14 @@ There is no chooser and no view switch. Every visitor gets one page with all sec
 
 | Part | Sections (in page order) | The question it answers |
 |---|---|---|
-| I · For the home buyer | film1 → morph → units → villa → gallery → film2 | What will I live in? |
-| II · For the developer | d5 → ipc → fm | Where does the money go, and how does the compound run after handover? |
-| III · For the consultant | engineering → sheets → coord → films | Is the design complete, coordinated and documented? |
-| IV · For the contractor | qs → d4 | What do I build, how much, and in what order? |
+| I · For the home buyer | film1 → morph → units → villa → **track** → gallery → film2 | What will I live in, what will I pay, and how far has my villa got? |
+| II · For the developer | **overview** → d5 → **decisions** → fm | Sales, progress and money on one screen; what is waiting for my decision; how the compound runs after handover. |
+| III · For the consultant | engineering → coord → sheets → **certify** → **inspections** | Is the design coordinated and drawn, is the contractor's claim right, does the work pass inspection? |
+| IV · For the contractor | d4 → **buildwork** → qs → ipc | What do I build in the next two weeks, which sleeves go in before the pour, what do I order, what do I claim? |
 | V · The next step | contact | |
 
+- New role screens (bold) are in `src/roles.js` (overview, decisions, certify, inspections, buildwork; the film box) and `src/timeline.js` (track, the 4D look-ahead). Their data is `public/data/roles.json`, built by `python tools/build_roles_data.py` from the Navisworks clash list and the payment certificates; what is DEMO is said on each screen.
+- The six AI films open from a \"Watch the AI do this\" button in the section each one proves (no separate films screen).
 - The order and the part of each section are `SECTIONS` in `src/main.js` (`ch` = part). `ROLES` in `src/journey.js` says which audience a section serves (its goal text), and `checkViews()` throws at start-up if a section is in two parts or in none.
 - Part names and lines: `ch1`..`ch5`, `sub1`..`sub5` in `src/i18n.js`.
 - Old links with `?for=<role>` still work; they open the whole page.

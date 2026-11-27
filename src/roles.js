@@ -136,10 +136,11 @@ export function rolesInit() {
 }
 
 // ---------- V · the AI at work: the shorts on one player ----------
-// The six engineering films (shortened) and the platform recordings, one after the other. A click on the player,
+// The six engineering films (shortened) and the platform recordings, one after the other: each plays to its end,
+// then the next starts (scrolling does not switch films: on auto-play that cut every film off after a second). A click on the player,
 // or on the name of the film playing, opens it in full with sound.
 const PLAY = ['F6_showreel', 'F1_dwg_bim', 'F2_rebar', 'F3_qs', 'F4_navis', 'F5_4d_ipc', 'FM_twin', 'FM_ai', 'FM_lease'];
-let fsAt = 0, fsScroll = -1;
+let fsAt = 0;
 function fsShow(k, play) {
   fsAt = k; const f = PLAY[k], v = $('fsVideo');
   if (!v.src.endsWith(`/work/shorts/${f}.mp4`)) { v.poster = `/work/shorts/${f}.jpg`; v.src = `/work/shorts/${f}.mp4`; }
@@ -153,10 +154,6 @@ function fsDraw() {
   fsShow(fsAt, false);
 }
 export const fsEnter = () => { if (!$('fsList').children.length) fsDraw(); fsShow(fsAt, true); };
-export function fsProgress(p) { // scrolling through the section moves through the list; a click wins until the next step
-  const k = Math.min(PLAY.length - 1, Math.floor(Math.min(0.999, p / 0.94) * PLAY.length));
-  if (k !== fsScroll) { fsScroll = k; fsShow(k, true); }
-}
 
 export const ovEnter = () => { pic('ovStill', '/aerial/day.jpg'); return load().then(ovDraw); };
 export const decEnter = () => { pic('decStill', '/work/clash/v1_beam.webp'); return load().then(decDraw); };

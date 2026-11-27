@@ -10,7 +10,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { applyLang, getLang, t, onLang, fmtNum } from './i18n.js';
-import { clips, seqClips, setFilm, drawFilm, film, filmMobile, filmSmall } from './film.js';
+import { clips, seqClips, setFilm, drawFilm, filmRest, film, filmMobile, filmSmall } from './film.js';
 import PRELOAD from 'virtual:preload';
 import * as E from './engineering.js';
 import * as V from './villa.js';
@@ -68,7 +68,7 @@ const SECTIONS = {
   buildwork: { ch: 4, layer: 'still', warm: ['/work/clash/v3_slab.webp'], enter: RL.bwEnter },
   qs: { ch: 4, layer: 'still', warm: ['/work/qs/s0.webp'], enter: W.qsEnter, progress: W.qsProgress },
   ipc: { ch: 4, layer: 'still', warm: ['/work/site_pour.jpg'], enter: W.ipcEnter, leave: W.ipcLeave },
-  films: { ch: 5, layer: 'still', enter: RL.fsEnter, progress: RL.fsProgress },  // V · the AI at work: every film on one player
+  films: { ch: 5, layer: 'still', enter: RL.fsEnter },  // V · the AI at work: every film on one player
   contact: { ch: 6, layer: 'film', seq: 'film2', hold: 1 },
 };
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
@@ -88,6 +88,9 @@ function loadLive() {
     await m.loadWorld();
     await S.unitsInit();
     TL.tlInit(); FM.fmInit();
+    // draw the map once now, behind the opening screen: shaders compile and buffers upload here, not on the
+    // first frame of the map screen (that was a 0.3 s freeze)
+    try { world.renderer.render(world.scene, world.camera); } catch (e) { /* the map still draws on its own screen */ }
     worldReady = true;
     pendingEnter?.(); pendingEnter = null;
   }).catch((err) => { console.error(err); $('modelWait').querySelector('span').textContent = t('modelFail'); });
@@ -123,7 +126,7 @@ function activate(id) {
   if (next.seq) {
     const cs = seqClips(next.seq), last = cs[cs.length - 1];
     if (next.hold != null) last.one(last.n - 1); // a held frame (contact): one picture, not the whole clip
-    else cs.reduce((p, c) => p.then(() => c.rest()), Promise.resolve());
+    else afterLoad.then(() => cs.reduce((p, c) => p.then(() => c.rest()), Promise.resolve()));
   }
   if (next.layer === 'live') loadLive();
   warm(ORDER[ORDER.indexOf(id) + 1]);
@@ -139,6 +142,7 @@ function activate(id) {
     document.querySelectorAll('.sec').forEach((el) => el.classList.remove('active'));
     setChapter(next.ch, false);
     document.body.dataset.layer = next.layer;
+    if (next.layer !== 'film') filmRest(); // free the decoded film frames while another layer is on screen
     $(id).classList.add('active');
     world.paused = next.layer !== 'live';
     if (next.layer !== 'live') { next.enter?.(); $('modelWait').classList.add('hidden'); return; }
@@ -334,28 +338,34 @@ $('jhPrev').addEventListener('click', () => Auto.skip(() => Nav.step(-1)));
 $('jhNext').addEventListener('click', () => Auto.skip(() => Nav.step(1)));
 const nums = () => document.querySelectorAll('[data-num]').forEach((el) => { el.textContent = fmtNum(+el.dataset.num); });
 nums(); onLang(nums);
-addEventListener('masar:modal', (e) => { if (e.detail) { Auto.pause(false); lenis.stop(); } else lenis.start(); });
+// a film opened full screen: the tour, the page scroll and the 3D map behind it all stop until it closes
+addEventListener('masar:modal', (e) => { if (e.detail) { Auto.pause(false); lenis.stop(); world.paused = true; } else { lenis.start(); world.paused = SECTIONS[shown]?.layer !== 'live'; } });
 lenis.stop();
-// Loading (27 Nov: "download most of it in the beginning").
-// 1. The opening screen stays up until the core is in: every 2nd frame of the arrival film, every 4th of the room
-//    film, and the map (three.js, the model, the aerial picture). It never waits more than GATE_MAX.
-// 2. Then everything else downloads in the background in page order: the remaining frames, every picture and data
-//    file (virtual:preload), the other films' frames, and last the videos. The screen in view still asks first.
-// 3. public/sw.js keeps it all on the device, so the next visit opens at once.
+// Loading.
+// 1. The opening screen stays up until the core is in: the opening dive (every 2nd frame), a first pass of the rest
+//    of the arrival film and of the room film, and the map. It never waits more than GATE_MAX.
+// 2. Nothing else is requested until the page's load event has fired, so the browser tab stops showing "loading".
+// 3. Then the film on screen loads in full, and everything else downloads quietly in page order: three files at a
+//    time, waiting while a film is playing or the tab is hidden (so playback never fights the downloads).
+// 4. public/sw.js keeps it all on the device, so the next visit opens at once.
 let revealed = false;
 const GATE_MAX = 25000;
 const net = navigator.connection || {}, lean = !!net.saveData || /(^|-)(2g|3g)$/.test(net.effectiveType || '');
 const every = (c, step) => { const r = []; for (let i = 0; i < c.n; i += step) r.push(i); if (!r.includes(c.n - 1)) r.push(c.n - 1); return r; };
 const pool = (fns, conc, each) => { let k = 0; return Promise.all(Array.from({ length: conc }, async () => { while (k < fns.length) { const f = fns[k++]; await f(); each?.(); } })); };
 const gateFrames = [
-  ...['s', 'sa', 'a', 'ab', 'b'].flatMap((id) => every(clips[id], 2).map((i) => () => clips[id].one(i))),
-  ...['m1', 'm2'].flatMap((id) => every(clips[id], 4).map((i) => () => clips[id].one(i))),
+  ...['s', 'sa'].flatMap((id) => every(clips[id], 2).map((i) => () => clips[id].one(i))),
+  ...['a', 'ab', 'b'].flatMap((id) => every(clips[id], 4).map((i) => () => clips[id].one(i))),
+  ...['m1', 'm2'].flatMap((id) => every(clips[id], 8).map((i) => () => clips[id].one(i))),
 ];
 const MAP_UNITS = 30; // the map counts as this many frames on the progress bar
 let gDone = 0; const gTotal = gateFrames.length + MAP_UNITS;
 const tick = (n = 1) => { gDone += n; if (!revealed) setLoad(Math.min(0.99, gDone / gTotal)); };
 const core = Promise.all([pool(gateFrames, 8, tick), loadLive().then(() => tick(MAP_UNITS))]);
 const primed = Promise.race([core, new Promise((r) => setTimeout(r, GATE_MAX))]);
+// the load event, or 5 s after the opening screen lifts if something keeps it from firing
+const pageLoaded = new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })));
+const afterLoad = primed.then(() => Promise.race([pageLoaded, new Promise((r) => setTimeout(r, 5000))]));
 const reveal = () => { revealed = true; setLoad(1); return new Promise((res) => gsap.delayedCall(0.5, () => { $('loader').classList.add('done'); document.body.classList.add('ready'); res(); })); };
 clips.s.one(0).then(() => {
   layout();
@@ -365,18 +375,23 @@ clips.s.one(0).then(() => {
 });
 const img = (u) => new Promise((r) => { const i = new Image(); i.decoding = 'async'; i.onload = i.onerror = r; i.src = u; });
 const files = (dirs, test) => dirs.flatMap((d) => PRELOAD[d] || []).filter(test);
+const filmPlaying = () => [...document.querySelectorAll('#filmBox video, #films video')].some((v) => !v.paused && !v.ended);
+const quiet = async () => { while (document.hidden || filmPlaying()) await new Promise((r) => setTimeout(r, 1500)); };
+const gently = (fns) => pool(fns.map((f) => async () => { await quiet(); await f(); }), 3);
 async function preloadRest() {
-  for (const id of ['s', 'sa', 'a', 'ab', 'b', 'm1', 'm2']) await clips[id].rest();             // the opening films, every frame
+  await afterLoad;
+  for (const id of ['s', 'sa', 'a', 'ab', 'b', 'm1', 'm2']) await clips[id].rest(quiet);        // the opening films, every frame
   const pics = (u) => /\.(jpe?g|webp|png)$/i.test(u) && !(lean && /_full\./.test(u));
-  await pool(files(['villa', 'gallery', 'aerial'], pics).map((u) => () => img(u)), 6);           // part I pictures
-  await clips.c.rest();                                                                           // the evening film
-  await pool(files(['data'], (u) => u.endsWith('.json')).map((u) => () => fetch(u).catch(() => {})), 4);
-  await pool(files(['eng', 'work'], pics).map((u) => () => img(u)), 6);                           // engineering, sheets, stills, posters
-  await clips.e.rest();                                                                           // the engineering film
+  await gently(files(['villa', 'gallery', 'aerial'], pics).map((u) => () => img(u)));            // part I pictures
+  await clips.c.rest(quiet);                                                                      // the evening film
+  await gently(files(['data'], (u) => u.endsWith('.json')).map((u) => () => fetch(u).catch(() => {})));
+  await gently(files(['eng', 'work'], pics).map((u) => () => img(u)));                            // engineering, sheets, stills, posters
+  await clips.e.rest(quiet);                                                                      // the engineering film
   if (filmSmall) return; // phones, slow or data-saving links: videos load when played, not ahead (mobile data)
-  await pool(files(['work'], (u) => u.endsWith('.mp4') && !u.includes('/films/') && !u.includes('_hd')).map((u) => () => fetch(u).then((r) => r.blob()).catch(() => {})), 2); // the 1080p films stream when played
+  // the short films (720p) and the site loop; the full 1080p films stream when played
+  await gently(files(['work'], (u) => u.endsWith('.mp4') && !u.includes('/films/') && !u.includes('_hd')).map((u) => () => fetch(u).then((r) => r.blob()).catch(() => {})));
 }
-const film1Loaded = primed.then(preloadRest);
+const film1Loaded = preloadRest();
 // registered as soon as the opening screen lifts (not on 'load', which the background downloads keep delaying),
 // so the background downloads of this first visit are kept too
 if ('serviceWorker' in navigator && !import.meta.env.DEV) primed.then(() => navigator.serviceWorker.register(`/sw.js?v=${__BUILD__}`).catch(() => {}));

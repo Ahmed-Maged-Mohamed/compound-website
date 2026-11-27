@@ -68,9 +68,10 @@ const SECTIONS = {
   buildwork: { ch: 4, layer: 'still', warm: ['/work/clash/v3_slab.webp'], enter: RL.bwEnter },
   qs: { ch: 4, layer: 'still', warm: ['/work/qs/s0.webp'], enter: W.qsEnter, progress: W.qsProgress },
   ipc: { ch: 4, layer: 'still', warm: ['/work/site_pour.jpg'], enter: W.ipcEnter, leave: W.ipcLeave },
-  contact: { ch: 5, layer: 'film', seq: 'film2', hold: 1 },
+  films: { ch: 5, layer: 'still', enter: RL.fsEnter, progress: RL.fsProgress },  // V · the AI at work: every film on one player
+  contact: { ch: 6, layer: 'film', seq: 'film2', hold: 1 },
 };
-const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
 let current = null, shown = null, worldReady = false, pendingEnter = null, cardTimer = null, jumping = false;
 let ORDER = Object.keys(SECTIONS); // the visitor's path (journey.js); every section until one is chosen
 let triggers = [];

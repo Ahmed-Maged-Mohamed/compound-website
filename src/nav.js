@@ -3,7 +3,7 @@
 // The rail and the menu show the visitor's path (setOrder); the full tour keeps the chapter headings.
 import { t, onLang, getLang, applyLang, fmtNum } from './i18n.js';
 
-const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
 const $ = (id) => document.getElementById(id);
 let order = [], chOf = {}, go = () => {}, current = null, hooks = {}, chapters = true, title = (id) => t('nav_' + id);
 

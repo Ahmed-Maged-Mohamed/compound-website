@@ -920,3 +920,7 @@ html[lang=ar] .v-stage figcaption { font: 600 .76rem var(--ui); letter-spacing: 
   .fcard { display: none; }  /* phones: the Watch button opens the film instead */
   .v-stage { inset-inline: calc(var(--strip) + 8px) 10px; top: var(--jhb, 158px); bottom: auto; height: 30vh; height: 30dvh; }
 }
+
+/* V · the AI at work: the playlist next to the player */
+#films .fm-list button b { font-size: 1.02rem; }
+#films .fm-list button i { min-width: 1.6em; }

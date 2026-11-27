@@ -14,7 +14,8 @@ export const ROLES = {
   buyer: ['film1', 'morph', 'units', 'villa', 'track', 'gallery', 'film2', 'contact'],         // the home, and the build of it
   owner: ['film1', 'overview', 'd5', 'decisions', 'fm', 'assets', 'leasing', 'contact'],                           // the developer: sales, money, decisions, operation
   consultant: ['film1', 'engineering', 'coord', 'sheets', 'certify', 'inspections', 'contact'], // review, sign-off, certify, inspect
-  contractor: ['film1', 'd4', 'buildwork', 'qs', 'ipc', 'contact'],                           // what to build next, what to set, order, claim
+  contractor: ['film1', 'd4', 'buildwork', 'qs', 'ipc', 'contact'],
+  ai: ['film1', 'films', 'contact'],                                                          // everyone: the AI at work                           // what to build next, what to set, order, claim
 };
 export function checkViews(all) {
   const seen = {};

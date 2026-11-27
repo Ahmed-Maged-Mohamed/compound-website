@@ -81,7 +81,7 @@ function bwDraw() {
 // the button under each side panel: the full film that proves the section
 const WATCH = { overview: 'F6_showreel', engineering: 'F1_dwg_bim', sheets: 'F2_rebar', coord: 'F4_navis', qs: 'F3_qs', ipc: 'F5_4d_ipc', assets: 'FM_iot', fm: 'FM_twin' };
 // the card in the corner: the short version (public/work/shorts, film/kit/make_shorts.py) plays muted while the section is on screen
-const CARD = { overview: 'F6_showreel', engineering: 'F1_dwg_bim', coord: 'F4_navis', inspections: 'F2_rebar', qs: 'F3_qs', ipc: 'F5_4d_ipc', fm: 'FM_twin' };
+const CARD = {}; // 27 Nov: no corner cards; the films have their own section (#films)
 // engineering films open in full (public/work/films); the platform recordings open as their 1080p short
 const full = (f) => (f.startsWith('FM_') ? [`/work/shorts/${f}_hd.mp4`, `/work/shorts/${f}.jpg`] : [`/work/films/${f}.mp4`, `/work/films/${f}.jpg`]);
 function openFilm(f) {
@@ -126,10 +126,36 @@ export function rolesInit() {
   });
   const mo = new MutationObserver((ms) => ms.forEach((m) => sync(m.target)));
   document.querySelectorAll('.sec').forEach((sec) => { if (sec.querySelector('video[data-src]')) mo.observe(sec, { attributes: true, attributeFilter: ['class'] }); });
+  $('fsVideo').addEventListener('ended', () => fsShow((fsAt + 1) % PLAY.length, true));
+  $('fsOpen').addEventListener('click', () => openFilm(PLAY[fsAt]));
+  onLang(() => { if ($('fsList').children.length) fsDraw(); });
   $('fbClose').addEventListener('click', closeFilm);
   $('filmBox').addEventListener('click', (e) => { if (e.target.id === 'filmBox') closeFilm(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeFilm(); });
   onLang(() => { ovDraw(); decDraw(); cerDraw(); insDraw(); bwDraw(); fbText(); });
+}
+
+// ---------- V · the AI at work: the shorts on one player ----------
+// The six engineering films (shortened) and the platform recordings, one after the other. A click on the player,
+// or on the name of the film playing, opens it in full with sound.
+const PLAY = ['F6_showreel', 'F1_dwg_bim', 'F2_rebar', 'F3_qs', 'F4_navis', 'F5_4d_ipc', 'FM_twin', 'FM_ai', 'FM_lease'];
+let fsAt = 0, fsScroll = -1;
+function fsShow(k, play) {
+  fsAt = k; const f = PLAY[k], v = $('fsVideo');
+  if (!v.src.endsWith(`/work/shorts/${f}.mp4`)) { v.poster = `/work/shorts/${f}.jpg`; v.src = `/work/shorts/${f}.mp4`; }
+  if (play && $('films').classList.contains('active')) v.play().catch(() => {});
+  const [a, b] = t('film_' + f); $('fsCap').textContent = `${a} · ${b}`;
+  document.querySelectorAll('#fsList button').forEach((x, i) => x.classList.toggle('on', i === k));
+}
+function fsDraw() {
+  $('fsList').innerHTML = PLAY.map((f, i) => `<li><button type="button" data-i="${i}"><i>${String(i + 1).padStart(2, '0')}</i><b>${esc(t('film_' + f)[0])}</b></button></li>`).join('');
+  $('fsList').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { fsShow(+b.dataset.i, true); }));
+  fsShow(fsAt, false);
+}
+export const fsEnter = () => { if (!$('fsList').children.length) fsDraw(); fsShow(fsAt, true); };
+export function fsProgress(p) { // scrolling through the section moves through the list; a click wins until the next step
+  const k = Math.min(PLAY.length - 1, Math.floor(Math.min(0.999, p / 0.94) * PLAY.length));
+  if (k !== fsScroll) { fsScroll = k; fsShow(k, true); }
 }
 
 export const ovEnter = () => { pic('ovStill', '/aerial/day.jpg'); return load().then(ovDraw); };

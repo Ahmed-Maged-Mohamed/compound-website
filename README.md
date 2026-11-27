@@ -69,7 +69,7 @@ There is no chooser and no view switch. Every visitor gets one page with all sec
 | Part | Sections (in page order) | The question it answers |
 |---|---|---|
 | I · For the home buyer | film1 → morph → units → villa → gallery → film2 | What will I live in? |
-| II · For the client | d5 → ipc → fm | Where does the money go, and how does the compound run after handover? |
+| II · For the developer | d5 → ipc → fm | Where does the money go, and how does the compound run after handover? |
 | III · For the consultant | engineering → sheets → coord → films | Is the design complete, coordinated and documented? |
 | IV · For the contractor | qs → d4 | What do I build, how much, and in what order? |
 | V · The next step | contact | |

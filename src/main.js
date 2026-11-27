@@ -93,7 +93,8 @@ function warm(id) {
 function setChapter(ch, announce) {
   document.body.dataset.ch = ch;
   if (J.role) J.setStep(shown);
-  $('chNum').textContent = ROMAN[ch]; $('chName').textContent = t('ch' + ch); // the top bar names the part you are in
+  $('chNum').textContent = ROMAN[ch]; $('chName').textContent = t('ch' + ch);
+  $('stripNo').textContent = ROMAN[ch]; $('stripName').textContent = t('aud' + ch); document.body.dataset.aud = ch; // the top bar names the part you are in
   if (!announce) return;
   $('vcNum').textContent = ROMAN[ch]; $('vcTitle').textContent = t('ch' + ch); $('vcSub').textContent = t('sub' + ch);
 }

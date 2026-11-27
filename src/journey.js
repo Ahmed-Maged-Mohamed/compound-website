@@ -38,6 +38,7 @@ export const pathOf = (r) => (r === 'all' ? allIds : ROLES[r]);
 const arrow = () => (getLang() === 'ar' ? ' ← ' : ' → ');
 export const route = (r = role, skip = false) => (skip ? pathOf(r).slice(1, -1) : pathOf(r)).map((id) => title(id, r)).join(arrow());
 export function goal(id) {
+  const sum = t('sum_' + id); if (sum !== 'sum_' + id) return sum; // voice note 27 Nov: every screen says what it is about
   const r = role === 'all' ? PART[id] : role, k = `g_${r}_${id}`, v = t(k);
   return v !== k ? v : t('g_' + id);
 }
@@ -55,15 +56,19 @@ export function setRole(r) {
 }
 
 // ---------- the screen header: "Step 3 of 7 · Choose your villa" + the goal of that screen ----------
+const measureJh = () => { const jh = $('jh'); if (jh.offsetHeight) document.documentElement.style.setProperty('--jhb', `${Math.ceil(jh.offsetTop + jh.offsetHeight) + 8}px`); };
+addEventListener('resize', () => requestAnimationFrame(measureJh));
 export function setStep(id) {
   if (!role) return;
   at = id;
   const k = steps.indexOf(id);
   $('jhStep').textContent = `${fill(t('jStep'), { k: fmtNum(k + 1), n: fmtNum(steps.length) })} · ${title(id)}`;
-  $('jhGoal').textContent = goal(id);
+  $('jhGoal').innerHTML = `<b class="jh-sum">${t('jhSum')}</b> `; $('jhGoal').append(goal(id));
   if (role !== 'all') { $('chNum').textContent = `${fmtNum(k + 1)}/${fmtNum(steps.length)}`; $('chName').textContent = roleName(); } // the one page shows its part in the top bar (main.js)
   $('jhPrev').disabled = k <= 0; $('jhNext').disabled = k >= steps.length - 1;
   const jh = $('jh'); jh.classList.remove('in'); void jh.offsetWidth; jh.classList.add('in');
+  // the summary can wrap to several lines (phones, Arabic): panels below the header start under it, wherever it ends
+  requestAnimationFrame(measureJh); setTimeout(measureJh, 800); // again once its entry animation has settled
 }
 let barKey = '';
 export function setBar(id, p) {

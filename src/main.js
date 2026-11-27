@@ -367,4 +367,6 @@ async function preloadRest() {
   await pool(files(['work'], (u) => u.endsWith('.mp4')).map((u) => () => fetch(u).then((r) => r.blob()).catch(() => {})), 2);
 }
 const film1Loaded = primed.then(preloadRest);
-if ('serviceWorker' in navigator && !import.meta.env.DEV) addEventListener('load', () => navigator.serviceWorker.register(`/sw.js?v=${__BUILD__}`).catch(() => {}));
+// registered as soon as the opening screen lifts (not on 'load', which the background downloads keep delaying),
+// so the background downloads of this first visit are kept too
+if ('serviceWorker' in navigator && !import.meta.env.DEV) primed.then(() => navigator.serviceWorker.register(`/sw.js?v=${__BUILD__}`).catch(() => {}));

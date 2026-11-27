@@ -245,7 +245,8 @@ function choosePath() { Auto.pause(false); $('menuBtn').click(); } // the part n
 // ---------- transformation: drawing -> structure -> home (text follows the film) ----------
 let moStage = -1;
 function morph(p) {
-  const st = p > 0.7 ? 2 : p > 0.3 ? 1 : 0;
+  // the column-free clips (Manus/Seedance, 27 Nov) are paced evenly: the concrete shows from a third of the way in
+  const st = p > 0.62 ? 2 : p > 0.22 ? 1 : 0;
   if (st === moStage) return;
   moStage = st; const d = t('mo')[st];
   $('moTitle').innerHTML = d[0]; $('moLine').textContent = d[1];

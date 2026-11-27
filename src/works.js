@@ -1,4 +1,4 @@
-// Engineering work from the real model (Omar Raafat, FirstOption MCP): quantity survey, Navisworks coordination,
+// Engineering work from the real model (Omar Raafat, WideVues MCP): quantity survey, Navisworks coordination,
 // drawing sheets and contractor invoicing. (The films open from roles.js.)
 // Each section follows the site's pattern: a full-screen picture or video, one side panel, one compact sheet.
 // Data: public/data/qs.json, clash.json, ipc.json. Media: public/work/.

@@ -1,5 +1,5 @@
 // Chapter II: the villa coming apart is a scroll film (see film.js, sequence 'eng');
-// each discipline has its own render, shown over the film. Plus the FirstOption Revit MCP demo.
+// each discipline has its own render, shown over the film. Plus the WideVues Revit MCP demo.
 import gsap from 'gsap';
 import { t, getLang, onLang, fmtNum } from './i18n.js';
 import { DISCIPLINE, MCP } from './data/project.js';

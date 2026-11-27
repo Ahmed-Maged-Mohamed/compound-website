@@ -30,7 +30,7 @@ The built site is in `dist/`. Host it on any static host.
 | I | `units` | Aerial render + model | Unit picker: 396 villas, status colours on the roofs, click to zoom and open the card |
 | I | `gallery` | Renders | Seven renders on a strip that travels sideways with the scroll; click to enlarge (`public/gallery/`) |
 | I | `villa` | Renders | Villa 150 B, two views × day / golden hour / night (`public/villa/`) |
-| II | `engineering` | Film + renders | The villa coming apart (clip `e`), one render per discipline (`public/eng/`), FirstOption Revit MCP terminal |
+| II | `engineering` | Film + renders | The villa coming apart (clip `e`), one render per discipline (`public/eng/`), WideVues Revit MCP terminal |
 | III | `d4` | Aerial render + model | Construction timeline: built plots show the finished picture over the empty site |
 | IV | `d5` | Aerial render + model | Cost on the timeline, S-curve |
 | V | `film2`, `fm` | Film, then aerial render + model | Day to dusk (clip `c`), then FM asset pins and KPIs over the dusk aerial |
@@ -146,11 +146,11 @@ Set the sales WhatsApp number in `src/main.js` (`WHATSAPP`). Data tools from ver
 
 ## Engineering work from the real model (branch `omar/masar-engineering`)
 
-Five sections and one update, from the Revit / Navisworks model of villa 150 B through the FirstOption MCP. They follow the same pattern as the villa and engineering sections: a full-screen picture or video, one side panel, one terminal-style sheet.
+Five sections and one update, from the Revit / Navisworks model of villa 150 B through the WideVues MCP. They follow the same pattern as the villa and engineering sections: a full-screen picture or video, one side panel, one terminal-style sheet.
 
 | Section | Chapter | Picture | What it shows | Data |
 |---|---|---|---|---|
-| `sheets` · Drawing sheets | II | The sheet itself, lying on the dark background like a print; click to read it full size, or open the PDF | Reinforcement sheets (views, bar tags, bar bending schedule) exported from the Revit model by the FirstOption MCP | `public/data/sheets.json`, `public/work/sheets/` · **real** |
+| `sheets` · Drawing sheets | II | The sheet itself, lying on the dark background like a print; click to read it full size, or open the PDF | Reinforcement sheets (views, bar tags, bar bending schedule) exported from the Revit model by the WideVues MCP | `public/data/sheets.json`, `public/work/sheets/` · **real** |
 | `qs` · Quantities | II | Three drawings of the real model that build with the scroll: concrete, frame bars, every bar (`public/work/qs/s0..s2.webp`) | Bill of quantities for 1 villa or × 239 (concrete 129.2 m³ net, rebar 12.44 t from 5,422 bars, formwork 816 m²), rebar by diameter | `public/data/qs.json` · **real** |
 | `coord` · Coordination | II | Three Navisworks views that change with the scroll: whole villa, pipe × beam, pipe × slab (`public/work/clash/`) | 8 hard clash tests at 5 mm: 149 clashes (98 builder’s work, 45 design decision, 6 by design) | `public/data/clash.json` · **real** |
 | `films` · Watch it work | II | The film itself, lit from behind by its poster | Six films: screen recordings of Revit and Navisworks while the MCP works, with AI site shots (tagged) | `public/work/films/` (720p) |

@@ -37,7 +37,7 @@ export const DISCIPLINE = (step) => {
   return 'structure';
 };
 
-// FirstOption MCP runs on villa 150 B, MEASURED on 26 Nov 2026 (Revit 2026 + Navisworks Manage 2026, recorded on screen).
+// WideVues MCP runs on villa 150 B, MEASURED on 26 Nov 2026 (Revit 2026 + Navisworks Manage 2026, recorded on screen).
 // `mcp` = measured minutes. `manual` = office estimate in hours for the same job by hand (not measured).
 export const MCP = [
   { cmd: 'rc_frame_rebar', label: { en: 'Frame rebar', ar: 'تسليح الهيكل' }, steps: ['S01', 'S03', 'S05'], manual: 40, mcp: 3.5,

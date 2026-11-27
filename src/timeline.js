@@ -184,8 +184,9 @@ export function tlEnter(which) {
   el('timeline').classList.remove('hidden');
   el('batchCard').classList.add('hidden');
   setBackdrop('empty'); hit.visible = true;
-  if (!first) setMonth(month);
-  if (first && which === 'd4') { setMonth(0); gsap.delayedCall(1.2, () => { if (active) play(); }); }
+  // 4D opens on an empty site and plays the build; 5D (and any later visit) shows the month the slider is on.
+  // setMonth must run here either way: it is what draws the villas, and 5D may now be the first of the two the visitor sees.
+  if (first && which === 'd4') { setMonth(0); gsap.delayedCall(1.2, () => { if (active) play(); }); } else setMonth(month);
 }
 export function tlLeave() {
   active = null; stop(); el('timeline').classList.add('hidden'); el('batchCard').classList.add('hidden');

@@ -129,7 +129,7 @@ function shDraw() {
   if (!SH) return;
   $('shList').innerHTML = SH.sheets.map((s, i) => `<li><button type="button" data-i="${i}"><i>${s.no}</i><b>${s.element}</b></button></li>`).join('');
   $('shList').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => shShow(+b.dataset.i)));
-  $('shN').textContent = n(SH.sheets.length); $('shMin').textContent = SH.minutes ? `${n(SH.minutes, 1)} ${t('shMinU')}` : '—';
+  $('shN').textContent = n(SH.sheets.length); $('shMin').textContent = n(SH.sheets.reduce((a, x) => a + (x.bars || 0), 0));
   shShow(shAt);
 }
 function shZoom(open) {

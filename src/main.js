@@ -16,7 +16,7 @@ import * as V from './villa.js';
 import * as Nav from './nav.js';
 import * as G from './gallery.js';
 import * as W from './works.js';
-import { stepsInit, stepsUpdate, stepsReset } from './steps.js';
+import { stepsInit, stepsUpdate, stepsReset, stepsFit } from './steps.js';
 import * as J from './journey.js';
 import * as Auto from './autoplay.js';
 
@@ -97,7 +97,7 @@ function setChapter(ch, announce) {
   if (!announce) return;
   $('vcNum').textContent = ROMAN[ch]; $('vcTitle').textContent = t('ch' + ch); $('vcSub').textContent = t('sub' + ch);
 }
-onLang(() => { if (shown) setChapter(SECTIONS[shown].ch, false); });
+onLang(() => { if (shown) setChapter(SECTIONS[shown].ch, false); requestAnimationFrame(stepsFit); }); // Arabic text runs longer or shorter
 
 // `current` is the section the scroll position is in; `shown` is the one on screen. They differ while a wipe or
 // chapter card is closing: the old section stays exactly as it was until it is covered, then swap() changes everything.

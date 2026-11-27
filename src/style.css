@@ -241,7 +241,8 @@ html[lang=ar] .kpis small { font-size: .76rem; }
 /* contact */
 .contact { height: auto; min-height: 100vh; min-height: 100svh; display: grid; align-content: center; padding: 120px var(--gut) 70px; pointer-events: none; }
 .contact-box { max-width: 34rem; pointer-events: auto; }
-.contact-box h2 { font-size: clamp(3rem, 8vw, 7rem); margin-bottom: 1.2rem; }
+.contact-box h2 { font-size: clamp(2.6rem, min(5.6vw, 7vh), 6rem); margin-bottom: 1rem; } /* sized by height too: the screen must fit without scrolling under the step header */
+.contact-box .kicker { margin-bottom: 1.5rem; } /* the big headline's capitals rise above its line box */
 #leadForm { display: grid; gap: 0; margin-top: 1.8rem; }
 #leadForm input { background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: .5rem 0 .95rem; font-size: 1.05rem; transition: border-color .2s; border-radius: 0; }
 #leadForm input:focus { border-color: var(--brass); }
@@ -365,6 +366,8 @@ input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--
 #leadForm label { font: 400 .72rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(242, 234, 219, .74); }
 html[lang=ar] #leadForm label { font-size: .86rem; }
 #leadForm .field input { width: 100%; min-width: 0; }
+/* short laptop screens: the booking screen still fits in one screen, below the step header */
+@media (min-width: 821px) and (max-height: 860px) { #leadForm .field { padding-top: .45rem; } .contact-box .kicker { margin-bottom: 1rem; } }
 #leadForm .field:focus-within label { color: var(--brass); }
 [dir=rtl] #leadForm input[type=tel] { direction: ltr; text-align: right; }
 
@@ -445,7 +448,9 @@ body.ready #prog { opacity: .9; }
 #index a.on i { background: var(--brass); box-shadow: 0 0 0 4px rgba(217, 177, 113, .18); transform: scale(1.25); }
 #index a b { opacity: 0; transform: translateX(8px); background: rgba(12, 10, 8, .72); padding: .3rem .55rem; border-radius: 2px; pointer-events: none; transition: opacity .3s, transform .3s var(--ease); }
 [dir=rtl] #index a b { transform: translateX(-8px); }
-#index:hover a b, #index:focus-within a b, #index a.on b { opacity: 1; transform: none; }
+/* labels show on hover only: the step header already names the screen, and an always-on label sat on top of the
+   right-hand panels (bill of quantities, cards) */
+#index:hover a b, #index:focus-within a b { opacity: 1; transform: none; }
 #index a.on b { color: var(--paper); }
 #index a:hover b { color: var(--brass); }
 #index a:hover i { transform: scale(1.4); }
@@ -543,7 +548,7 @@ body.settle #film, body.settle #backdrop, body.settle #gl, body.settle .sec.acti
 }
 
 /* ---------- gallery ---------- */
-#gallery .sticky { background: var(--ink); display: grid; grid-template-rows: auto 1fr; align-content: center; padding-top: 84px; overflow: hidden; }
+#gallery .sticky { background: var(--ink); display: grid; grid-template-rows: auto 1fr; align-content: center; padding-top: 84px; overflow: hidden; padding-bottom: 76px; } /* the picture captions stay above the two lines of small print at the bottom */
 .g-head { padding: 0 var(--gut) 1.4rem; }
 .g-head h2 { font-size: clamp(2.4rem, 5vw, 4.6rem); }
 .g-track { display: flex; gap: clamp(14px, 2vw, 30px); padding: 0 var(--gut); align-items: flex-start; will-change: transform; width: max-content; }
@@ -570,6 +575,14 @@ html[lang=ar] #lightbox figcaption { font-size: .9rem; letter-spacing: 0; }
 
 /* ---------- side panels, one block at a time (src/steps.js) ---------- */
 .side.stepped { padding-top: 2.5rem; }
+.side.stepped > h2.st { padding-bottom: .14em; }
+/* Arabic (RTL) on desktop: the timeline, the MCP terminal and the frame counter are set left-to-right inside, so their
+   logical sides do not flip with the page. Mirror them by hand, or they sit on top of the side panel and the captions. */
+@media (min-width: 821px) {
+  [dir=rtl] #timeline { inset-inline-start: calc(var(--gut) + 34px); inset-inline-end: calc(var(--gut) + min(370px, 92vw) + 22px); }
+  [dir=rtl] .terminal:not(.wsheet) { inset-inline-end: auto; inset-inline-start: calc(var(--gut) + 34px); }
+  html[dir=rtl] #slate { inset: auto auto 16px var(--gut); }
+} /* .st clips (overflow: hidden): keep the italic descenders (y, g) */
 .side.stepped > .st { animation: none !important; overflow: hidden; max-height: 640px; transition: opacity .6s ease, max-height .8s var(--ease), margin .6s var(--ease), padding .6s var(--ease), border-color .6s, transform .7s var(--ease), filter .6s; }
 .side.stepped > .st-next { opacity: 0; max-height: 0; margin-block: 0 !important; padding-block: 0 !important; border-color: transparent !important; transform: translateY(14px); pointer-events: none; }
 .side.stepped > .st-past { opacity: .62; filter: saturate(.7); }
@@ -587,6 +600,16 @@ html[lang=ar] #lightbox figcaption { font-size: .9rem; letter-spacing: 0; }
   /* phone sheet is short: earlier blocks other than the headline fold away */
   .side.stepped > .st-past:not([data-st="0"]) { max-height: 0; opacity: 0; margin-block: 0 !important; padding-block: 0 !important; border-color: transparent !important; pointer-events: none; }
   .side.stepped > .st-past[data-st="0"]:not(h2):not(.kicker) { max-height: 0; opacity: 0; margin-block: 0 !important; }
+}
+/* a desktop panel taller than the screen folds the same way (steps.js adds .fold after measuring it) */
+.side.stepped.fold > .st-past:not([data-st="0"]) { max-height: 0; opacity: 0; margin-block: 0 !important; padding-block: 0 !important; border-color: transparent !important; pointer-events: none; }
+.side.stepped.fold > .st-past[data-st="0"]:not(h2):not(.kicker) { max-height: 0; opacity: 0; margin-block: 0 !important; }
+.side.stepped.fold.all > .st-past { max-height: 640px; opacity: 1; pointer-events: auto; }
+/* short desktop screens (and reduced motion, where panels are not stepped): a smaller headline and small print */
+@media (min-width: 821px) and (max-height: 880px) {
+  .side h2 { font-size: clamp(1.75rem, 2.4vw, 2.2rem); margin-bottom: .6rem; }
+  .side .note { font-size: .68rem; line-height: 1.45; }
+  .side .kpis b { font-size: 1.35rem; }
 }
 
 /* ---------- engineering work from the real model (src/works.js) ---------- */
@@ -649,6 +672,7 @@ html[lang=ar] .wtable th { font-size: .74rem; letter-spacing: 0; }
   .work .film-note { display: none; }
   .wsheet .term-foot b { font-size: 1.05rem; }
   .fm-stage { inset-inline: 10px; top: 62px; transform: none; width: auto; }
+  body.journey .fm-stage { top: 158px; } /* below the step header, which covered the top of the film */
   .fm-meta b { font-size: 1.2rem; }
   .work .stills { transform-origin: 50% 35%; }
   #qsStills img, #clStills img { object-position: 62% 30%; height: 62%; }
@@ -745,7 +769,7 @@ body[data-path]:not([data-path~=villa]) a[href="#villa"] { display: none; }
 #veil.on ~ #jh { opacity: 0; pointer-events: none; }
 #veil.on ~ #jh .play, #veil.on ~ #jh .jh-nav button { pointer-events: none; }
 /* contact: room for the step header above the headline, and a dark side so the form reads over the picture */
-body.journey .contact { padding-top: 200px; }
+body.journey .contact { padding-top: 176px; padding-bottom: 36px; }
 .contact { background: linear-gradient(to right, rgba(12, 10, 8, .8), rgba(12, 10, 8, .45) 48%, transparent 78%); }
 [dir=rtl] .contact { background: linear-gradient(to left, rgba(12, 10, 8, .8), rgba(12, 10, 8, .45) 48%, transparent 78%); }
 @media (max-width: 820px) {
@@ -763,7 +787,7 @@ body.journey .contact { padding-top: 200px; }
 }
 /* gallery: its own headline starts below the step header */
 body.journey #gallery .sticky { padding-top: 150px; }
-@media (max-height: 700px) { body.journey .g-head { padding-bottom: .8rem; } body.journey .g-head .kicker { display: none; } body.journey .g-head h2 { font-size: 2.1rem; } body.journey .g-head h2 br { display: none; } }
+@media (max-height: 900px) { body.journey #gallery .sticky { padding-top: 176px; } body.journey .g-head { padding-bottom: .8rem; } body.journey .g-head .kicker { display: none; } body.journey .g-head h2 { font-size: 2.1rem; } body.journey .g-head h2 br { display: none; } body.journey .g-head h2 em { margin-inline-start: .22em; } }
 @media (max-width: 820px) { body.journey #gallery .sticky { padding-top: 162px; } }
 
 /* drawing sheets: the sheet lies on the dark table like a print; click to read it full size */
@@ -772,6 +796,7 @@ body.journey #gallery .sticky { padding-top: 150px; }
 .sh-stage img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .65)); transition: opacity .35s ease; }
 .sh-stage figcaption { font: 400 .68rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-align: center; direction: ltr; }
 html[lang=ar] .sh-stage figcaption { font-size: .8rem; letter-spacing: 0; direction: rtl; }
+body.journey .sh-stage { top: 172px; } /* the step header sits at the top left: the sheet starts below it */
 #sheets .fm-list button i { min-width: 3.4em; }
 #sheets .fm-list button b { font-size: 1rem; }
 #sheets .btn { width: 100%; }

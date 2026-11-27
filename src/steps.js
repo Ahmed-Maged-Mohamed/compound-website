@@ -37,6 +37,7 @@ export function stepsInit() {
     side.addEventListener('focusin', (e) => { if (e.target.closest('.st-next')) side.classList.add('all'); });
     panels[sec.id] = { side, steps, ind, at: -1 };
   });
+  stepsFit();
 }
 
 // p = scroll progress of the section, 0..1
@@ -46,6 +47,10 @@ export function stepsUpdate(id, p) {
   const at = Math.min(n - 1, Math.floor(Math.min(0.999, p / 0.86) * n)); // the last block is open before the section ends
   if (at === P.at) return;
   P.at = at;
+  const max = parseFloat(getComputedStyle(P.side).maxHeight) || innerHeight; // the content may have changed (data loaded)
+  P.side.classList.toggle('fold', natural(P.side) > max - 8);
+  // the estimate can miss (fonts, Arabic line heights): once the blocks have settled, fold if it still does not fit
+  setTimeout(() => { if (P.at === at && P.side.scrollHeight > P.side.clientHeight + 4) P.side.classList.add('fold'); }, 1000);
   P.steps.forEach((group, k) => group.forEach((el) => {
     el.classList.toggle('st-now', k === at); el.classList.toggle('st-past', k < at); el.classList.toggle('st-next', k > at);
   }));
@@ -55,4 +60,25 @@ export function stepsUpdate(id, p) {
     const first = P.steps[at][0]; P.side.scrollTo({ top: Math.max(0, first.offsetTop - 14), behavior: 'smooth' });
   }
 }
+// A panel whose blocks, all open, would not fit the room it has gets .fold: the earlier blocks fold away
+// (as on phones), so nothing is cut off or needs a scrollbar inside the panel.
+function natural(side) {
+  const cs = getComputedStyle(side); let h = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+  [...side.children].forEach((el) => {
+    if (el.classList.contains('side-steps')) return;
+    const c = getComputedStyle(el); if (c.display === 'none' || c.position === 'absolute') return;
+    const m = parseFloat(c.marginTop) + parseFloat(c.marginBottom);
+    h += el.scrollHeight + (el.matches('.st-next, .st-past') ? Math.max(m, 14) : m);
+  });
+  return h;
+}
+export function stepsFit() {
+  Object.values(panels).forEach((P) => {
+    const max = parseFloat(getComputedStyle(P.side).maxHeight) || innerHeight;
+    P.side.classList.toggle('fold', natural(P.side) > max - 8);
+  });
+}
+let fitT = 0;
+addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(stepsFit, 200); });
+document.fonts?.ready.then(() => stepsFit());
 export function stepsReset(id) { const P = panels[id]; if (P) { P.side.classList.remove('all'); } }

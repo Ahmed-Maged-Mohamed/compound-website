@@ -4,10 +4,10 @@ The AI clips of the arrival film end on a framing that is ~10 % off the next cli
 cross-dissolve shows a double exposure. This writes N in-between frames that move the camera from the last
 frame of clip X to the first frame of clip Y (a similarity transform found with SIFT + RANSAC, raised to the
 power t) and morph the remaining parallax with dense optical flow, then cross-fade. The result is a short
-clip (public/film/<name>/001..N.webp and <name>-m/ at half size) that the site plays between the two clips.
+clip (public/film/24fps/<name>/001..N.webp and <name>-m/ at half size) that the site plays between the two clips.
 
-    python tools/film_bridges.py public/film s:061 a:001 sa 12
-    python tools/film_bridges.py public/film a:080 b:001 ab 18
+    python tools/film_bridges.py public/film/24fps s:121 a:001 sa 24
+    python tools/film_bridges.py public/film/24fps a:192 b:001 ab 36
 """
 import os, sys
 import cv2

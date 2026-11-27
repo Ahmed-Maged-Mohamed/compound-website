@@ -44,7 +44,7 @@ The scale dive and the render/BIM lens of the earlier version were removed.
 - `src/film.js` — frame loader (coarse to fine) and the scroll-to-frame mapping (`SEQ`).
 - `src/world.js` — the city layer (see below). `src/sale.js`, `timeline.js`, `fm.js` — what is drawn on it.
 - `src/villa.js`, `src/engineering.js` — the render sections.
-- `public/film/<id>/` — film frames, 1920×1080 WebP. `public/film/<id>-m/` — 960×540 for phones.
+- `public/film/24fps/<id>/` — film frames, 1920×1080 WebP, every frame of the source clip. `public/film/24fps/<id>-m/` — 960×540 for phones.
 - `film-src/` — the source videos (not part of the built site). `tools/film_frames.sh` — turns a video into frames.
 - `tools/hf.sh` — runs one Higgsfield job and downloads the result to `gen/`. `gen/` and `captures/` are working folders.
 
@@ -114,7 +114,11 @@ Check watermark and commercial-use terms in each app before publishing; they wer
 
 1. Generate the clip from renders of the model (first frame, or first + last frame).
 2. Save it as `film-src/<id>.mp4`.
-3. Run `sh tools/film_frames.sh film-src/<id>.mp4 <id> 10` (10 = frames per second kept).
+3. Run `sh tools/film_frames.sh film-src/<id>.mp4 <id> 24` (24 = frames per second kept: every frame of the clip).
+   Clips `s` and `b` take the crop `"crop=1164:654:0:0"` and the sharpen flag, `e` the sharpen flag only
+   (`sh tools/film_frames.sh film-src/s.mp4 s 24 "crop=1164:654:0:0" 1`). The room film is paced by visual change:
+   `python tools/film_retime.py <clip.mp4> m1 121`. After changing `s`, `a` or `b`, make the bridges again:
+   `python tools/film_bridges.py public/film/24fps s:121 a:001 sa 24` and `python tools/film_bridges.py public/film/24fps a:192 b:001 ab 36`.
 4. Set the frame count in `clips` in `src/film.js`, and where it plays in `SEQ`.
 
 Current clips:
@@ -125,7 +129,7 @@ Current clips:
 | `a` | Gemini Omni 1.2 Flash, 1080p, 8 s | `city_lagoon` render → `villa_a` render | |
 | `b` | Kling 4.0, 720p, 5 s | last frame of `a` → `villa_d` render | Cropped 9% to remove the Kling watermark |
 | `c` | Gemini Omni 1.2 Flash, 1080p, 8 s | `city_lagoon` render | Day to dusk |
-| `m1` | Seedance 2.5, 720p, 5 s | room drawing → concrete shell (first + last frame) | Kept at 12 frames per second |
+| `m1` | Seedance 2.5, 720p, 5 s | room drawing → concrete shell (first + last frame) | Paced by visual change (`tools/film_retime.py`) |
 | `m2` | Seedance 2.5, 720p, 5 s | concrete shell → finished room (first + last frame) | Starts on the frame `m1` ends on |
 | `e` | Kling 3.0, 5 s | assembled villa render → exploded render (first + last frame) | Both renders made from captures of the step model |
 

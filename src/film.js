@@ -1,13 +1,15 @@
 // Scroll film: AI-video clips stored as frame sequences and drawn on a canvas, scrubbed by scroll.
 // Frames load coarse-to-fine, so the film is usable after the first few frames arrive.
-// Phones, and any visitor on a slow or data-saving connection, get the half-size frames (960 px instead of 1600).
+// Every frame of the source clips is kept (24 a second), so the film moves smoothly at any scroll speed.
+// Phones, and any visitor on a slow or data-saving connection, get the half-size frames (960 px instead of 1920).
 const net = navigator.connection || {};
 const mobile = matchMedia('(max-width: 820px)').matches;
 const small = mobile || !!net.saveData || /(^|-)(2g|3g)$/.test(net.effectiveType || '');
 export const filmSmall = small;
-// On a slow link (Chrome reports < 6 Mbit/s) or with data saving, only every second frame loads; the film blends the
-// two loaded neighbours, so it still moves smoothly with half the download.
-const half = !!net.saveData || (net.downlink > 0 && net.downlink < 6);
+// On a slow link (Chrome reports < 6 Mbit/s), with data saving, or on a phone whose browser does not report its
+// connection (iPhone), only every second frame loads; the film blends the two loaded neighbours, so it still moves
+// smoothly with half the download.
+const half = !!net.saveData || (net.downlink > 0 ? net.downlink < 6 : small);
 const BITMAPS = typeof createImageBitmap === 'function' && !/[?&]nobmp/.test(location.search); // ?nobmp: A/B switch for measuring
 const canvas = document.getElementById('film');
 const ctx = canvas.getContext('2d', { alpha: false });
@@ -31,7 +33,9 @@ class Clip {
   }
   release() { this.center = -99; for (const b of this.bmp.values()) b.close(); this.bmp.clear(); }
   f(i) { return this.bmp.get(i) || this.imgs[i] || null; }
-  url(i) { return `/film/${this.id}${small ? '-m' : ''}/${String(i + 1).padStart(3, '0')}.webp`; }
+  // The folder is named after the cut (24fps = every source frame). A frame number means a different picture in
+  // a different cut, and browsers and the service worker keep frames by address: a new cut gets a new folder.
+  url(i) { return `/film/24fps/${this.id}${small ? '-m' : ''}/${String(i + 1).padStart(3, '0')}.webp`; }
   one(i) {
     return new Promise((res) => {
       if (this.imgs[i]) return res();
@@ -53,27 +57,28 @@ class Clip {
     const next = async () => { while (idx.length) { if (this.gate && !this.urgent) await this.gate(); await this.one(idx.shift()); onProgress?.(++done / (done + idx.length)); } };
     await Promise.all(Array.from({ length: this.gate && !this.urgent ? 3 : 6 }, next));
   }
-  prime(onProgress) { return this.pass(8, onProgress); }
+  prime(onProgress) { return this.pass(16, onProgress); }
   rest(gate) {
     if (!gate) this.urgent = true; // asked for by the section on screen
     if (this.started) return this.done;
     this.started = true; this.gate = gate;
-    return this.done = (async () => { await this.pass(8); await this.pass(4); await this.pass(2); if (!half) await this.pass(1); })();
+    return this.done = (async () => { await this.pass(16); await this.pass(8); await this.pass(4); await this.pass(2); if (!half) await this.pass(1); })();
   }
-  // the two frames around position x (at most 2 apart) and how far x is between them. Frames that are already
-  // decoded come first: drawing one that only just arrived would decode it on the spot and stall the frame.
+  // the two frames around position x and how far x is between them. Decoded frames at most 2 apart come first:
+  // drawing one that only just arrived would decode it on the spot and stall the frame. While the clip is still
+  // loading coarse to fine, downloaded frames up to 4 apart are blended (a sixth of a second of the source).
   pair(x) {
-    const dec = this.pairOf(x, (i) => this.bmp.get(i)); if (dec) return dec;
+    const dec = this.pairOf(x, (i) => this.bmp.get(i), 2); if (dec) return dec;
     // one decoded frame next to x: hold it for the few milliseconds until its neighbour is decoded
     const r = Math.round(x), one = this.bmp.get(r) || this.bmp.get(r === Math.floor(x) ? r + 1 : r - 1); if (one) return [one, null, 0];
-    return this.pairOf(x, (i) => this.imgs[i]) || [this.get(r), null, 0];
+    return this.pairOf(x, (i) => this.imgs[i], 4) || [this.get(r), null, 0];
   }
-  pairOf(x, at) {
+  pairOf(x, at, gap) {
     const i = Math.floor(x);
-    for (let lo = i; lo >= Math.max(0, i - 1); lo--) {
+    for (let lo = i; lo >= Math.max(0, i - gap + 1); lo--) {
       const a = at(lo); if (!a) continue;
       if (lo === x) return [a, null, 0];
-      for (let hi = lo + 1; hi <= Math.min(this.n - 1, lo + 2); hi++) { const b = at(hi); if (b && hi >= x) return [a, b, (x - lo) / (hi - lo)]; }
+      for (let hi = lo + 1; hi <= Math.min(this.n - 1, lo + gap); hi++) { const b = at(hi); if (b && hi >= x) return [a, b, (x - lo) / (hi - lo)]; }
     }
     return null;
   }
@@ -88,8 +93,9 @@ class Clip {
   }
 }
 
-export const clips = { s: new Clip('s', 61), a: new Clip('a', 80), b: new Clip('b', 61), c: new Clip('c', 80), m1: new Clip('m1', 61), m2: new Clip('m2', 61), e: new Clip('e', 61),
-  sa: new Clip('sa', 12), ab: new Clip('ab', 18) };
+// frame counts: every frame of each source clip (5 s = 121, 8 s = 192); sa / ab are the generated bridges
+export const clips = { s: new Clip('s', 121), a: new Clip('a', 192), b: new Clip('b', 121), c: new Clip('c', 192), m1: new Clip('m1', 121), m2: new Clip('m2', 121), e: new Clip('e', 121),
+  sa: new Clip('sa', 24), ab: new Clip('ab', 36) };
 
 // A sequence maps a section's scroll progress to a frame. Between two segments the first one's last frame
 // dissolves into the next one's first frame.

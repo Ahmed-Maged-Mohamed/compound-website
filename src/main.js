@@ -272,7 +272,7 @@ onLang(() => { moStage = -1; });
 // The film canvas is clipped to a rounded window floating over a dim view of space; it tilts toward the pointer,
 // and grows to fill the screen as the dive starts. Click it (or scroll) to fall to the compound.
 const filmEl = $('film'), spaceEl = $('space'), pBtn = $('portalBtn');
-spaceEl.src = `/film/s${filmSmall ? '-m' : ''}/001.webp`;
+spaceEl.src = `/film/24fps/s${filmSmall ? '-m' : ''}/001.webp`;
 const REST = filmMobile ? { t: 0.1, r: 0.12, b: 0.52, l: 0.12 } : { t: 0.16, r: 0.07, b: 0.2, l: 0.57 };
 const tilt = { x: 0, y: 0, tx: 0, ty: 0 }; let lastG = -1;
 addEventListener('pointermove', (e) => { tilt.tx = e.clientX / innerWidth - 0.5; tilt.ty = e.clientY / innerHeight - 0.5; });
@@ -342,7 +342,7 @@ nums(); onLang(nums);
 addEventListener('masar:modal', (e) => { if (e.detail) { Auto.pause(false); lenis.stop(); world.paused = true; } else { lenis.start(); world.paused = SECTIONS[shown]?.layer !== 'live'; } });
 lenis.stop();
 // Loading.
-// 1. The opening screen stays up until the core is in: the opening dive (every 2nd frame), a first pass of the rest
+// 1. The opening screen stays up until the core is in: the opening dive (every 4th frame), a first pass of the rest
 //    of the arrival film and of the room film, and the map. It never waits more than GATE_MAX.
 // 2. Nothing else is requested until the page's load event has fired, so the browser tab stops showing "loading".
 // 3. Then the film on screen loads in full, and everything else downloads quietly in page order: three files at a
@@ -355,9 +355,9 @@ const net = navigator.connection || {}, lean = !!net.saveData || /(^|-)(2g|3g)$/
 const every = (c, step) => { const r = []; for (let i = 0; i < c.n; i += step) r.push(i); if (!r.includes(c.n - 1)) r.push(c.n - 1); return r; };
 const pool = (fns, conc, each) => { let k = 0; return Promise.all(Array.from({ length: conc }, async () => { while (k < fns.length) { const f = fns[k++]; await f(); each?.(); } })); };
 const gateFrames = [
-  ...['s', 'sa'].flatMap((id) => every(clips[id], 2).map((i) => () => clips[id].one(i))),
-  ...['a', 'ab', 'b'].flatMap((id) => every(clips[id], 4).map((i) => () => clips[id].one(i))),
-  ...['m1', 'm2'].flatMap((id) => every(clips[id], 8).map((i) => () => clips[id].one(i))),
+  ...['s', 'sa'].flatMap((id) => every(clips[id], 4).map((i) => () => clips[id].one(i))),
+  ...['a', 'ab', 'b'].flatMap((id) => every(clips[id], 8).map((i) => () => clips[id].one(i))),
+  ...['m1', 'm2'].flatMap((id) => every(clips[id], 16).map((i) => () => clips[id].one(i))),
 ];
 const MAP_UNITS = 30; // the map counts as this many frames on the progress bar
 let gDone = 0; const gTotal = gateFrames.length + MAP_UNITS;

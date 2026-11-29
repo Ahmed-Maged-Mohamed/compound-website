@@ -76,7 +76,7 @@ inspections = [  # DEMO records, linked to real model element categories and bat
     ('IR-123', 'First-floor slab formwork and levels', 'شدة ومناسيب سقف الدور الأرضي', 'B03', 'rej'),
     ('IR-124', 'First-floor slab rebar (re-inspection)', 'تسليح سقف الدور الأرضي (إعادة استلام)', 'B03', 'ok'),
     ('IR-125', 'Ground-floor block walls, 73 sleeves', 'حوائط الدور الأرضي، ٧٣ جلبة', 'B02', 'noted'),
-    ('NCR-08', 'Pipe through a beam web without approval, villa V-014', 'ماسورة تخترق جذع كمرة دون اعتماد، فيلا V-014', 'B02', 'open'),
+    ('NCR-08', 'Pipe through a beam web without approval, villa 176 W', 'ماسورة تخترق جذع كمرة دون اعتماد، فيلا ١٧٦ غرب', 'B02', 'open'),
 ]
 
 out = {

@@ -20,7 +20,7 @@ let homes = [];
 export function simInit(units) {
   homes = units.map((u) => {
     const R = rng(u.id || 1);
-    const r = R(), size = (u.gfa || 300) / 337;
+    const r = R(), size = (u.gfa || 400) / 400;
     return {
       u, size,
       people: 2 + Math.floor(R() * 5),

@@ -8,9 +8,9 @@
 import { t, getLang, onLang, fmtNum } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
-let D = null, U = null, I = null, loading = null;
-const load = () => loading ??= Promise.all(['roles', 'units', 'ipc'].map((f) => fetch(`/data/${f}.json`).then((r) => r.json())))
-  .then(([d, u, i]) => { D = d; U = u.units || u; I = i; });
+let D = null, U = null, I = null, P = null, loading = null;
+const load = () => loading ??= Promise.all(['roles', 'units', 'ipc', 'masterplan'].map((f) => fetch(`/data/${f}.json`).then((r) => r.json())))
+  .then(([d, u, i, p]) => { D = d; U = u.units || u; I = i; P = p; });
 const n = (v, d = 0) => fmtNum(v, d);
 const M = (v) => `${fmtNum(v, 1)} ${t('u_M')}`; // v in EGP million
 const ar = () => getLang() === 'ar';
@@ -36,6 +36,26 @@ function ovDraw() {
   const comp = {}; U.forEach((u) => { const c = comp[u.compound || '—'] ||= { all: 0, sold: 0, reserved: 0, available: 0 }; c.all++; c[u.status] = (c[u.status] || 0) + 1; });
   $('ovTable').innerHTML = head([['ovC1'], ['ovC2', 1], ['ovC3', 1], ['ovC4', 1], ['ovC5', 1]]) + '<tbody>'
     + Object.entries(comp).sort((a, b) => b[1].all - a[1].all).map(([k, c]) => `<tr><td>${esc(t('cmp_' + k) !== 'cmp_' + k ? t('cmp_' + k) : k)}</td><td class="num">${n(c.all)}</td><td class="num">${n(c.sold)}</td><td class="num">${n(c.reserved)}</td><td class="num">${n(c.available)}</td></tr>`).join('') + '</tbody>';
+  planDraw();
+}
+
+// the approved masterplan: villa mix, land use and services, East and West (public/data/masterplan.json)
+function planDraw() {
+  if (!P) return;
+  const E = P.East, W = P.West, grp = (k) => `<tr class="grp"><td colspan="5">${t(k)}</td></tr>`;
+  const row = (a, e, w, x = '', y = '') => `<tr><td>${a}</td><td class="num">${e}</td><td class="num">${w}</td><td class="num">${x}</td><td class="num">${y}</td></tr>`;
+  const types = ['Villa 150 A', 'Villa 150 B', 'Villa 200', 'Villa 250'];
+  const ty = (k) => (ar() ? k.replace('Villa', 'فيلا').replace(' A', ' أ').replace(' B', ' ب') : k);
+  const v = (c, k) => (c.villas[k] ? n(c.villas[k][0]) : '—');
+  const lu = (k) => row(t('mp_' + k), `${n(E.landuse[k][1], 2)}<small>${n(E.landuse[k][2], 1)}%</small>`, `${n(W.landuse[k][1], 2)}<small>${n(W.landuse[k][2], 1)}%</small>`);
+  const svc = (c) => c.services.map((s) => `<p>${esc(ar() ? s[1] : s[0])}<small>${n(s[2])} m²</small></p>`).join('');
+  $('ovPlan').innerHTML = head([['mpC1'], ['mpC2', 1], ['mpC3', 1], ['mpC4', 1], ['mpC5', 1]]) + '<tbody>'
+    + types.map((k) => { const d = E.villas[k] || W.villas[k]; return row(ty(k), v(E, k), v(W, k), n(d[1]), n(d[2], 2)); }).join('')
+    + row(`<b>${t('mpAll')}</b>`, `<b>${n(E.units)}</b>`, `<b>${n(W.units)}</b>`)
+    + grp('mpLand') + row(t('mpGross'), n(E.gross_fd, 2), n(W.gross_fd, 2)) + row(t('mpNet'), n(E.net_fd, 2), n(W.net_fd, 2))
+    + ['villas', 'services', 'roads', 'green'].map(lu).join('') + row(t('mpRes'), n(E.residents), n(W.residents))
+    + grp('mpSvc') + `<tr><td colspan="5"><div class="svc2"><div><b>${t('mpC2')}</b>${svc(E)}</div><div><b>${t('mpC3')}</b>${svc(W)}</div></div></td></tr>`
+    + grp('mpRules') + `<tr><td colspan="5" class="svc">${t('mpRuleTxt')}</td></tr>` + '</tbody>';
 }
 
 // ---------- developer · decisions ----------

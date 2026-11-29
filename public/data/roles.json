@@ -989,112 +989,112 @@
  ],
  "certificate": {
   "no": 9,
-  "gross_m": 523.72,
+  "gross_m": 519.93,
   "due_m": 61.27,
-  "over_m": 6.06
+  "over_m": 6.04
  },
  "certify": [
   {
    "stage": "Isolated footings",
-   "claimed": 73.6,
-   "measured": 73.6,
-   "value_m": 38.05
+   "claimed": 73.5,
+   "measured": 73.5,
+   "value_m": 37.89
   },
   {
    "stage": "Column necks",
-   "claimed": 71.1,
-   "measured": 71.1,
-   "value_m": 12.44
+   "claimed": 71.0,
+   "measured": 71.0,
+   "value_m": 12.39
   },
   {
    "stage": "Ground beams",
-   "claimed": 69.9,
-   "measured": 69.9,
-   "value_m": 26.71
+   "claimed": 69.7,
+   "measured": 69.7,
+   "value_m": 26.6
   },
   {
    "stage": "Backfill + ground slab",
-   "claimed": 69.9,
-   "measured": 69.9,
-   "value_m": 69.07
+   "claimed": 69.7,
+   "measured": 69.7,
+   "value_m": 68.78
   },
   {
    "stage": "Ground floor columns",
-   "claimed": 67.1,
-   "measured": 67.1,
-   "value_m": 28.73
+   "claimed": 66.9,
+   "measured": 66.9,
+   "value_m": 28.61
   },
   {
    "stage": "First floor beams",
-   "claimed": 66.1,
-   "measured": 66.1,
-   "value_m": 22.31
+   "claimed": 66.0,
+   "measured": 66.0,
+   "value_m": 22.22
   },
   {
    "stage": "First floor slab",
-   "claimed": 71.6,
-   "measured": 65.6,
-   "value_m": 78.76
+   "claimed": 71.5,
+   "measured": 65.5,
+   "value_m": 78.43
   },
   {
    "stage": "Ground floor walls",
-   "claimed": 62.8,
-   "measured": 62.8,
-   "value_m": 23.42
+   "claimed": 62.6,
+   "measured": 62.6,
+   "value_m": 23.32
   },
   {
    "stage": "First floor columns",
-   "claimed": 61.9,
-   "measured": 61.9,
-   "value_m": 26.41
+   "claimed": 61.8,
+   "measured": 61.8,
+   "value_m": 26.3
   },
   {
    "stage": "Roof beams",
-   "claimed": 65.4,
-   "measured": 59.4,
-   "value_m": 22.29
+   "claimed": 65.2,
+   "measured": 59.2,
+   "value_m": 22.2
   },
   {
    "stage": "Roof slab",
-   "claimed": 59.4,
-   "measured": 59.4,
-   "value_m": 72.25
+   "claimed": 59.2,
+   "measured": 59.2,
+   "value_m": 71.95
   },
   {
    "stage": "First floor walls",
-   "claimed": 56.8,
-   "measured": 56.8,
-   "value_m": 25.79
+   "claimed": 56.6,
+   "measured": 56.6,
+   "value_m": 25.68
   },
   {
    "stage": "MEP first fix",
-   "claimed": 54.6,
-   "measured": 54.6,
-   "value_m": 61.02
+   "claimed": 54.4,
+   "measured": 54.4,
+   "value_m": 60.77
   },
   {
    "stage": "Doors + windows GF",
-   "claimed": 52.7,
-   "measured": 52.7,
-   "value_m": 50.19
+   "claimed": 52.5,
+   "measured": 52.5,
+   "value_m": 49.98
   },
   {
    "stage": "Windows FF",
-   "claimed": 52.7,
-   "measured": 52.7,
-   "value_m": 33.46
+   "claimed": 52.5,
+   "measured": 52.5,
+   "value_m": 33.32
   },
   {
    "stage": "Pitched roof",
-   "claimed": 49.0,
-   "measured": 49.0,
-   "value_m": 76.57
+   "claimed": 48.7,
+   "measured": 48.7,
+   "value_m": 76.25
   },
   {
    "stage": "MEP second fix",
-   "claimed": 49.0,
-   "measured": 49.0,
-   "value_m": 239.93
+   "claimed": 48.7,
+   "measured": 48.7,
+   "value_m": 238.93
   }
  ],
  "inspections": [
@@ -1163,8 +1163,8 @@
   },
   {
    "no": "NCR-08",
-   "what": "Pipe through a beam web without approval, villa V-014",
-   "what_ar": "ماسورة تخترق جذع كمرة دون اعتماد، فيلا V-014",
+   "what": "Pipe through a beam web without approval, villa 176 W",
+   "what_ar": "ماسورة تخترق جذع كمرة دون اعتماد، فيلا ١٧٦ غرب",
    "batch": "B02",
    "result": "open"
   }

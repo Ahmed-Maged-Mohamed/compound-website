@@ -101,6 +101,7 @@ export function openCard(u, fly) {
       <div><dt>${t('type')}</dt><dd>${u.type}</dd></div>
       <div><dt>${t('area')}</dt><dd>${fmtNum(u.gfa)} m²</dd></div>
       <div><dt>${t('plot')}</dt><dd>${fmtNum(u.plot)} m²</dd></div>
+      <div><dt>${t('fpArea')}</dt><dd>${fmtNum(u.footprint)} m²</dd></div>
       <div><dt>${t('floors')}</dt><dd>G+1</dd></div>
       <div><dt>${t('batch')}</dt><dd>${u.batch || '—'}</dd></div>
       <div><dt>${t('handover')}</dt><dd>${ho != null ? fmtMonth(ho, L) : '—'}</dd></div>

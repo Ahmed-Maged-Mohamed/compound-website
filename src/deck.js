@@ -69,7 +69,8 @@ const MEDIA = {
   track: [SHOT],
   gallery: [...['air', 'lagoon', 'lagoon-side', 'living', 'model'].map((f) => I(`/gallery/${f}.jpg`)), SHOT],
   film2: [V('/work/deck/evening.mp4', '/work/deck/evening.jpg'), SHOT],
-  overview: [SHOT], d5: [SHOT],
+  // the approved masterplan sheets (Insight Land Designs), West and East
+  overview: [SHOT, { k: 'draw', src: '/work/masterplan/west.jpg', full: '/work/masterplan/west.jpg', no: 'West · 25-27' }, { k: 'draw', src: '/work/masterplan/east.jpg', full: '/work/masterplan/east.jpg', no: 'East · 26-28' }], d5: [SHOT],
   engineering: [V('/work/deck/villa_apart.mp4', '/work/deck/villa_apart.jpg'), ...['structure', 'mep', 'infra'].map((f) => I(`/eng/${f}.jpg`)), SHOT],
   design: [...DRAW.map(D), SHOT],
   coord: [SHOT, ...['v0_all', 'v1_beam', 'v3_slab'].map((f) => I(`/work/clash/${f}.webp`)), V('/work/shorts/F4_navis.mp4', '/work/shorts/F4_navis.jpg')],

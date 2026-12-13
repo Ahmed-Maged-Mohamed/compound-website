@@ -1,0 +1,323 @@
+{
+ "living": {
+  "arrows": { "family": [-2.56, 0.91] },
+  "from": "living.png",
+  "size": [
+   1774,
+   887
+  ],
+  "big": true,
+  "from8": "living.jpg",
+  "fin": [
+   "A",
+   "B"
+  ],
+  "fin8": [
+   "A",
+   "B"
+  ]
+ },
+ "formal": {
+  "from": "formal.png",
+  "size": [
+   1774,
+   887
+  ],
+  "big": true,
+  "from8": "formal.jpg",
+  "fin": [
+   "A",
+   "B"
+  ],
+  "fin8": [
+   "A",
+   "B"
+  ]
+ },
+ "hall": {
+  "from": "hall.png",
+  "size": [
+   1774,
+   887
+  ],
+  "big": true,
+  "from8": "hall.jpg",
+  "fin": [
+   "A",
+   "B"
+  ],
+  "fin8": [
+   "A",
+   "B"
+  ]
+ },
+ "bath2": {
+  "from": "bath2.png",
+  "size": [
+   1774,
+   887
+  ],
+  "big": true,
+  "from8": "bath2.jpg",
+  "fin": [
+   "A",
+   "B"
+  ],
+  "fin8": [
+   "A",
+   "B"
+  ]
+ },
+ "bed2": {
+  "from": "bed2.png",
+  "size": [
+   1774,
+   887
+  ],
+  "big": true,
+  "from8": "bed2.jpg",
+  "fin": [
+   "A",
+   "B"
+  ],
+  "fin8": [
+   "A",
+   "B"
+  ]
+ },
+ "bed3": {
+  "from": "bed3.png",
+  "size": [
+   1774,
+   887
+  ],
+  "big": true,
+  "from8": "bed3.jpg",
+  "fin": [
+   "A",
+   "B"
+  ],
+  "fin8": [
+   "A",
+   "B"
+  ]
+ },
+ "dining": {
+  "from": "dining.png",
+  "size": [
+   1774,
+   887
+  ],
+  "big": true,
+  "from8": "dining.jpg",
+  "fin": [
+   "A",
+   "B"
+  ],
+  "fin8": [
+   "A",
+   "B"
+  ]
+ },
+ "dressing": {
+  "from": "dressing.png",
+  "size": [
+   1774,
+   887
+  ],
+  "big": true,
+  "from8": "dressing.jpg",
+  "fin": [
+   "A",
+   "B"
+  ],
+  "fin8": [
+   "A",
+   "B"
+  ]
+ },
+ "family": {
+  "from": "family.png",
+  "size": [
+   1774,
+   887
+  ],
+  "big": true,
+  "from8": "family.jpg",
+  "fin": [
+   "A",
+   "B"
+  ],
+  "fin8": [
+   "A",
+   "B"
+  ]
+ },
+ "kitchenette": {
+  "from": "kitchenette.png",
+  "size": [
+   1774,
+   887
+  ],
+  "big": true,
+  "from8": "kitchenette.jpg",
+  "fin": [
+   "A",
+   "B"
+  ],
+  "fin8": [
+   "A",
+   "B"
+  ]
+ },
+ "master": {
+  "from": "master.png",
+  "size": [
+   1774,
+   887
+  ],
+  "big": true,
+  "from8": "master.jpg",
+  "fin": [
+   "A",
+   "B"
+  ],
+  "fin8": [
+   "A",
+   "B"
+  ]
+ },
+ "master_bath": {
+  "from": "master_bath.png",
+  "size": [
+   1774,
+   887
+  ],
+  "big": true,
+  "from8": "master_bath.jpg",
+  "fin": [
+   "A",
+   "B"
+  ],
+  "fin8": [
+   "A",
+   "B"
+  ]
+ },
+ "office": {
+  "from": "office.png",
+  "size": [
+   1774,
+   887
+  ],
+  "big": true,
+  "from8": "office.jpg",
+  "fin": [
+   "A",
+   "B"
+  ],
+  "fin8": [
+   "A",
+   "B"
+  ]
+ },
+ "porch": {
+  "from": "porch.png",
+  "size": [
+   1774,
+   887
+  ],
+  "big": true,
+  "from8": "porch.jpg"
+ },
+ "street": {
+  "from": "street.png",
+  "size": [
+   1774,
+   887
+  ],
+  "big": true,
+  "from8": "street.jpg"
+ },
+ "landing": {
+  "from": "landing.png",
+  "size": [
+   1774,
+   887
+  ],
+  "fin": [
+   "A",
+   "B"
+  ],
+  "fin8": [
+   "A",
+   "B"
+  ]
+ },
+ "kitchen": {
+  "from": "kitchen.png",
+  "size": [
+   1774,
+   887
+  ],
+  "fin": [
+   "A",
+   "B"
+  ],
+  "fin8": [
+   "A",
+   "B"
+  ]
+ },
+ "upper_lounge": {
+  "from": "upper_lounge.png",
+  "size": [
+   1774,
+   887
+  ],
+  "fin": [
+   "A",
+   "B"
+  ],
+  "fin8": [
+   "A",
+   "B"
+  ]
+ },
+ "guest_bath": {
+  "from": "guest_bath.png",
+  "size": [
+   1774,
+   887
+  ]
+ },
+ "guest_suite": {
+  "from": "guest_suite.png",
+  "size": [
+   1774,
+   887
+  ],
+  "fin": [
+   "A",
+   "B"
+  ],
+  "fin8": [
+   "A",
+   "B"
+  ]
+ },
+ "garden": {
+  "from": "garden.png",
+  "size": [
+   1774,
+   887
+  ]
+ },
+ "office_bath": {
+  "from": "office_bath.png",
+  "size": [
+   1774,
+   887
+  ]
+ }
+}
